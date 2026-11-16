@@ -1,0 +1,261 @@
+text,intent
+pon música,PLAY_MUSIC
+reproduce música,PLAY_MUSIC
+quiero escuchar música,PLAY_MUSIC
+pon una canción,PLAY_MUSIC
+dale play,PLAY_MUSIC
+empieza la música,PLAY_MUSIC
+quiero música,PLAY_MUSIC
+reproduce algo,PLAY_MUSIC
+pon mi música,PLAY_MUSIC
+quiero escuchar algo,PLAY_MUSIC
+activa la música,PLAY_MUSIC
+empieza a reproducir,PLAY_MUSIC
+reproduce una canción,PLAY_MUSIC
+quiero escuchar una canción,PLAY_MUSIC
+pon algo de música,PLAY_MUSIC
+inicia la música,PLAY_MUSIC
+comienza a reproducir música,PLAY_MUSIC
+haz sonar música,PLAY_MUSIC
+pon música por favor,PLAY_MUSIC
+quiero música ahora,PLAY_MUSIC
+pausa la música,PAUSE_MUSIC
+detén la música,PAUSE_MUSIC
+para la música,PAUSE_MUSIC
+quiero pausar la música,PAUSE_MUSIC
+pausa la canción,PAUSE_MUSIC
+detén la canción,PAUSE_MUSIC
+para la canción,PAUSE_MUSIC
+pon la música en pausa,PAUSE_MUSIC
+deja de reproducir,PAUSE_MUSIC
+detén la reproducción,PAUSE_MUSIC
+quiero detener la música,PAUSE_MUSIC
+pausa lo que está sonando,PAUSE_MUSIC
+deja la música en pausa,PAUSE_MUSIC
+para lo que está sonando,PAUSE_MUSIC
+detén la reproducción de música,PAUSE_MUSIC
+pausa esto,PAUSE_MUSIC
+para esto,PAUSE_MUSIC
+deja de reproducir música,PAUSE_MUSIC
+quiero parar la música,PAUSE_MUSIC
+apaga la reproducción,PAUSE_MUSIC
+siguiente canción,NEXT_SONG
+cambia de canción,NEXT_SONG
+pon la siguiente canción,NEXT_SONG
+siguiente,NEXT_SONG
+pasa a la siguiente,NEXT_SONG
+quiero otra canción,NEXT_SONG
+cambia la canción,NEXT_SONG
+salta a la siguiente,NEXT_SONG
+reproduce la siguiente,NEXT_SONG
+pon otra canción,NEXT_SONG
+siguiente pista,NEXT_SONG
+cambia de pista,NEXT_SONG
+pasa la canción,NEXT_SONG
+salta esta canción,NEXT_SONG
+quiero escuchar la siguiente,NEXT_SONG
+ve a la siguiente canción,NEXT_SONG
+continúa con la siguiente,NEXT_SONG
+otra canción,NEXT_SONG
+siguiente tema,NEXT_SONG
+cambia al siguiente tema,NEXT_SONG
+canción anterior,PREVIOUS_SONG
+pon la canción anterior,PREVIOUS_SONG
+vuelve a la anterior,PREVIOUS_SONG
+regresa a la canción anterior,PREVIOUS_SONG
+reproduce la anterior,PREVIOUS_SONG
+quiero la canción anterior,PREVIOUS_SONG
+vuelve a la canción anterior,PREVIOUS_SONG
+regresa a la anterior,PREVIOUS_SONG
+pon la anterior,PREVIOUS_SONG
+pista anterior,PREVIOUS_SONG
+tema anterior,PREVIOUS_SONG
+vuelve atrás en la música,PREVIOUS_SONG
+retrocede una canción,PREVIOUS_SONG
+quiero volver a la anterior,PREVIOUS_SONG
+pasa a la canción anterior,PREVIOUS_SONG
+regresa a la canción anterior,PREVIOUS_SONG
+vuelve una canción,PREVIOUS_SONG
+pon el tema anterior,PREVIOUS_SONG
+escucha la anterior,PREVIOUS_SONG
+reproduce la canción anterior,PREVIOUS_SONG
+sube el volumen,VOLUME_UP
+aumenta el volumen,VOLUME_UP
+más volumen,VOLUME_UP
+sube el sonido,VOLUME_UP
+aumenta el sonido,VOLUME_UP
+quiero más volumen,VOLUME_UP
+pon el volumen más alto,VOLUME_UP
+sube el audio,VOLUME_UP
+aumenta el audio,VOLUME_UP
+hazlo más fuerte,VOLUME_UP
+quiero escuchar más fuerte,VOLUME_UP
+sube un poco el volumen,VOLUME_UP
+sube el volumen por favor,VOLUME_UP
+aumenta el volumen un poco,VOLUME_UP
+más sonido,VOLUME_UP
+quiero más sonido,VOLUME_UP
+incrementa el volumen,VOLUME_UP
+incrementa el sonido,VOLUME_UP
+haz que suene más fuerte,VOLUME_UP
+pon más volumen,VOLUME_UP
+baja el volumen,VOLUME_DOWN
+disminuye el volumen,VOLUME_DOWN
+menos volumen,VOLUME_DOWN
+baja el sonido,VOLUME_DOWN
+disminuye el sonido,VOLUME_DOWN
+quiero menos volumen,VOLUME_DOWN
+pon el volumen más bajo,VOLUME_DOWN
+baja el audio,VOLUME_DOWN
+reduce el audio,VOLUME_DOWN
+hazlo más bajo,VOLUME_DOWN
+quiero escuchar más bajo,VOLUME_DOWN
+baja un poco el volumen,VOLUME_DOWN
+baja el volumen por favor,VOLUME_DOWN
+reduce el volumen,VOLUME_DOWN
+menos sonido,VOLUME_DOWN
+quiero menos sonido,VOLUME_DOWN
+disminuye el audio,VOLUME_DOWN
+reduce el sonido,VOLUME_DOWN
+haz que suene más bajo,VOLUME_DOWN
+pon menos volumen,VOLUME_DOWN
+llama a Daniel,CALL_CONTACT
+quiero llamar a Daniel,CALL_CONTACT
+haz una llamada a Daniel,CALL_CONTACT
+comunícame con Daniel,CALL_CONTACT
+llama a mamá,CALL_CONTACT
+quiero hablar con mamá,CALL_CONTACT
+marca a Juan,CALL_CONTACT
+haz una llamada,CALL_CONTACT
+quiero hacer una llamada,CALL_CONTACT
+llama a mi mamá,CALL_CONTACT
+llama a mi papá,CALL_CONTACT
+marca a Daniel,CALL_CONTACT
+quiero llamar a Juan,CALL_CONTACT
+comunícame con Juan,CALL_CONTACT
+haz una llamada a mamá,CALL_CONTACT
+llama a mi hermano,CALL_CONTACT
+llama a mi hermana,CALL_CONTACT
+marca a mi amigo,CALL_CONTACT
+quiero hablar con Juan,CALL_CONTACT
+realiza una llamada,CALL_CONTACT
+envía un WhatsApp,SEND_WHATSAPP
+manda un WhatsApp,SEND_WHATSAPP
+quiero enviar un mensaje,SEND_WHATSAPP
+envía un mensaje,SEND_WHATSAPP
+manda un mensaje,SEND_WHATSAPP
+quiero mandar un WhatsApp,SEND_WHATSAPP
+envía un mensaje por WhatsApp,SEND_WHATSAPP
+manda un mensaje por WhatsApp,SEND_WHATSAPP
+quiero escribir por WhatsApp,SEND_WHATSAPP
+envía un WhatsApp a Daniel,SEND_WHATSAPP
+manda un mensaje a Daniel,SEND_WHATSAPP
+quiero enviarle un mensaje a Juan,SEND_WHATSAPP
+envía un mensaje a mamá,SEND_WHATSAPP
+manda un WhatsApp a mi hermano,SEND_WHATSAPP
+quiero mandar un mensaje,SEND_WHATSAPP
+envía un texto,SEND_WHATSAPP
+manda un texto por WhatsApp,SEND_WHATSAPP
+quiero enviar un WhatsApp,SEND_WHATSAPP
+necesito mandar un mensaje,SEND_WHATSAPP
+quiero enviar un mensaje por WhatsApp,SEND_WHATSAPP
+llévame a casa,NAVIGATION
+quiero ir a casa,NAVIGATION
+cómo llego a casa,NAVIGATION
+navega hasta casa,NAVIGATION
+llévame a Bogotá,NAVIGATION
+cómo llego a Bogotá,NAVIGATION
+busca una estación de gasolina,NAVIGATION
+encuentra una gasolinera,NAVIGATION
+llévame a la estación de servicio más cercana,NAVIGATION
+busca una gasolinera cercana,NAVIGATION
+necesito llegar a casa,NAVIGATION
+inicia la navegación,NAVIGATION
+abre la navegación,NAVIGATION
+quiero una ruta a casa,NAVIGATION
+dame la ruta a casa,NAVIGATION
+busca una ruta,NAVIGATION
+cómo llego al centro,NAVIGATION
+llévame al centro,NAVIGATION
+quiero llegar a mi destino,NAVIGATION
+inicia una ruta,NAVIGATION
+cuánta batería tengo,BATTERY
+cómo está la batería,BATTERY
+qué batería tengo,BATTERY
+cuánta carga queda,BATTERY
+dime el porcentaje de batería,BATTERY
+cuál es el nivel de batería,BATTERY
+revisa mi batería,BATTERY
+cómo está mi celular de batería,BATTERY
+cuánta batería queda,BATTERY
+dime cuánto tengo de batería,BATTERY
+qué porcentaje de batería tengo,BATTERY
+cuánta carga tiene el celular,BATTERY
+cómo está la carga,BATTERY
+revisa el nivel de batería,BATTERY
+quiero saber mi batería,BATTERY
+dime la batería,BATTERY
+cuánto le queda al celular,BATTERY
+qué nivel de batería tengo,BATTERY
+mi batería está baja,BATTERY
+cuánta batería queda en el teléfono,BATTERY
+qué hora es,TIME
+dime la hora,TIME
+qué hora tenemos,TIME
+me dices la hora,TIME
+puedes decirme la hora,TIME
+cuál es la hora,TIME
+qué hora es ahora,TIME
+dime qué hora es,TIME
+quiero saber la hora,TIME
+necesito saber la hora,TIME
+qué hora tenemos ahora,TIME
+me dices qué hora es,TIME
+dime la hora actual,TIME
+cuál es la hora actual,TIME
+qué hora marca el teléfono,TIME
+sabes qué hora es,TIME
+puedes decirme qué hora tenemos,TIME
+quiero conocer la hora,TIME
+dime la hora por favor,TIME
+qué hora es en este momento,TIME
+cancela,CANCEL
+cancelar,CANCEL
+no,CANCEL
+olvídalo,CANCEL
+déjalo,CANCEL
+no quiero,CANCEL
+cancela eso,CANCEL
+detén la acción,CANCEL
+no hagas eso,CANCEL
+mejor no,CANCEL
+cancela la operación,CANCEL
+quiero cancelar,CANCEL
+para,CANCEL
+déjalo así,CANCEL
+no lo hagas,CANCEL
+cancelar acción,CANCEL
+ya no,CANCEL
+no quiero hacerlo,CANCEL
+olvida eso,CANCEL
+cancela por favor,CANCEL
+qué tiempo hace mañana,UNKNOWN
+cuéntame un chiste,UNKNOWN
+quién ganó el partido,UNKNOWN
+cómo preparo arroz,UNKNOWN
+qué películas hay,UNKNOWN
+quiero aprender inglés,UNKNOWN
+cuál es la capital de Francia,UNKNOWN
+dime algo interesante,UNKNOWN
+cuéntame una historia,UNKNOWN
+qué significa esta palabra,UNKNOWN
+cómo está el clima,UNKNOWN
+qué noticias hay,UNKNOWN
+quién es el presidente,UNKNOWN
+recomiéndame una película,UNKNOWN
+quiero cocinar,UNKNOWN
+cómo hago una torta,UNKNOWN
+qué canción es esta,UNKNOWN
+cuéntame algo,UNKNOWN
+qué puedo hacer hoy,UNKNOWN
+dime un dato curioso,UNKNOWN

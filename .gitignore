@@ -1,0 +1,19 @@
+# Android / Gradle
+.gradle/
+**/build/
+.kotlin/
+local.properties
+
+# Python
+**/.venv/
+__pycache__/
+*.py[cod]
+
+# Local agent tooling
+.agents/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

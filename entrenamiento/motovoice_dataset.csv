@@ -1,0 +1,326 @@
+﻿text,intent
+consulta la carga del teléfono,BATTERY
+cuál es el nivel de batería,BATTERY
+cuánta batería queda,BATTERY
+cuánta batería queda en el teléfono,BATTERY
+cuánta batería tengo,BATTERY
+cuánta carga queda,BATTERY
+cuánta carga tiene el celular,BATTERY
+cuánto le queda al celular,BATTERY
+cuánto porcentaje tiene mi teléfono,BATTERY
+cómo está la batería,BATTERY
+cómo está la carga,BATTERY
+cómo está mi celular de batería,BATTERY
+dime cuánta batería le queda a mi celular,BATTERY
+dime cuánto tengo de batería,BATTERY
+dime el porcentaje de batería,BATTERY
+dime la batería,BATTERY
+mi batería está baja,BATTERY
+mi celular tiene cuánta batería,BATTERY
+quiero revisar el porcentaje de carga,BATTERY
+quiero saber mi batería,BATTERY
+qué batería tengo,BATTERY
+qué nivel de batería tengo,BATTERY
+qué porcentaje de batería tengo,BATTERY
+revisa el nivel de batería,BATTERY
+revisa mi batería,BATTERY
+comunícame con Daniel,CALL_CONTACT
+comunícame con Juan,CALL_CONTACT
+comunícame por teléfono con mi hermano,CALL_CONTACT
+haz una llamada,CALL_CONTACT
+haz una llamada a Daniel,CALL_CONTACT
+haz una llamada a mamá,CALL_CONTACT
+haz una llamada con Juan,CALL_CONTACT
+llama a Daniel,CALL_CONTACT
+llama a mamá,CALL_CONTACT
+llama a mi hermana,CALL_CONTACT
+llama a mi hermano,CALL_CONTACT
+llama a mi mamá,CALL_CONTACT
+llama a mi papá,CALL_CONTACT
+llama por teléfono a mi mamá,CALL_CONTACT
+marca a Daniel,CALL_CONTACT
+marca a Juan,CALL_CONTACT
+marca a mi amigo,CALL_CONTACT
+necesito llamar a un contacto,CALL_CONTACT
+quiero hablar con Juan,CALL_CONTACT
+quiero hablar con mamá,CALL_CONTACT
+quiero hacer una llamada,CALL_CONTACT
+quiero llamar a Daniel,CALL_CONTACT
+quiero llamar a Juan,CALL_CONTACT
+quiero marcarle a Daniel,CALL_CONTACT
+realiza una llamada,CALL_CONTACT
+cancela,CANCEL
+cancela eso,CANCEL
+cancela la operación,CANCEL
+cancela lo que te pedí,CANCEL
+cancela por favor,CANCEL
+cancelar,CANCEL
+cancelar acción,CANCEL
+detén la acción,CANCEL
+detén lo que ibas a hacer,CANCEL
+déjalo,CANCEL
+déjalo así,CANCEL
+mejor cancela la solicitud,CANCEL
+mejor no,CANCEL
+no,CANCEL
+no continúes con eso,CANCEL
+no hagas eso,CANCEL
+no lo hagas,CANCEL
+no quiero,CANCEL
+no quiero hacerlo,CANCEL
+olvida eso,CANCEL
+olvídalo,CANCEL
+para,CANCEL
+quiero cancelar,CANCEL
+quiero detener esta acción,CANCEL
+ya no,CANCEL
+abre la navegación,NAVIGATION
+busca cómo llegar al trabajo,NAVIGATION
+busca una estación de gasolina,NAVIGATION
+busca una gasolinera cercana,NAVIGATION
+busca una ruta,NAVIGATION
+cómo llego a Bogotá,NAVIGATION
+cómo llego a casa,NAVIGATION
+cómo llego al centro,NAVIGATION
+dame la ruta a casa,NAVIGATION
+encuentra una gasolinera,NAVIGATION
+guíame hasta mi casa,NAVIGATION
+inicia la navegación,NAVIGATION
+inicia una ruta,NAVIGATION
+llévame a Bogotá,NAVIGATION
+llévame a casa,NAVIGATION
+llévame a la estación de servicio más cercana,NAVIGATION
+llévame a la gasolinera más cercana,NAVIGATION
+llévame al centro,NAVIGATION
+navega hasta casa,NAVIGATION
+necesito llegar a casa,NAVIGATION
+necesito navegación hasta el centro,NAVIGATION
+quiero ir a casa,NAVIGATION
+quiero llegar a mi destino,NAVIGATION
+quiero una ruta a casa,NAVIGATION
+traza una ruta hasta Bogotá,NAVIGATION
+avanza a otra canción,NEXT_SONG
+cambia al siguiente tema,NEXT_SONG
+cambia al tema que sigue,NEXT_SONG
+cambia de canción,NEXT_SONG
+cambia de pista,NEXT_SONG
+cambia la canción,NEXT_SONG
+continúa con la siguiente,NEXT_SONG
+otra canción,NEXT_SONG
+pasa a la siguiente,NEXT_SONG
+pasa la canción,NEXT_SONG
+pon la próxima canción,NEXT_SONG
+pon la siguiente canción,NEXT_SONG
+pon otra canción,NEXT_SONG
+quiero escuchar la siguiente,NEXT_SONG
+quiero otra canción,NEXT_SONG
+quiero pasar al siguiente tema,NEXT_SONG
+reproduce la siguiente,NEXT_SONG
+salta a la próxima pista,NEXT_SONG
+salta a la siguiente,NEXT_SONG
+salta esta canción,NEXT_SONG
+siguiente,NEXT_SONG
+siguiente canción,NEXT_SONG
+siguiente pista,NEXT_SONG
+siguiente tema,NEXT_SONG
+ve a la siguiente canción,NEXT_SONG
+apaga la reproducción,PAUSE_MUSIC
+deja de reproducir,PAUSE_MUSIC
+deja de reproducir música,PAUSE_MUSIC
+deja de sonar la canción,PAUSE_MUSIC
+deja la música en pausa,PAUSE_MUSIC
+detén la canción,PAUSE_MUSIC
+detén la canción que suena,PAUSE_MUSIC
+detén la música,PAUSE_MUSIC
+detén la reproducción,PAUSE_MUSIC
+detén la reproducción de música,PAUSE_MUSIC
+para esto,PAUSE_MUSIC
+para la canción,PAUSE_MUSIC
+para la música,PAUSE_MUSIC
+para la reproducción ahora,PAUSE_MUSIC
+para lo que está sonando,PAUSE_MUSIC
+pausa esto,PAUSE_MUSIC
+pausa la canción,PAUSE_MUSIC
+pausa la música,PAUSE_MUSIC
+pausa lo que estoy escuchando,PAUSE_MUSIC
+pausa lo que está sonando,PAUSE_MUSIC
+pon la música en pausa,PAUSE_MUSIC
+quiero detener la música,PAUSE_MUSIC
+quiero parar la música,PAUSE_MUSIC
+quiero pausar la música,PAUSE_MUSIC
+quiero poner la música en pausa,PAUSE_MUSIC
+activa la música,PLAY_MUSIC
+arranca la música,PLAY_MUSIC
+comienza a reproducir música,PLAY_MUSIC
+dale play,PLAY_MUSIC
+empieza a reproducir,PLAY_MUSIC
+empieza la música,PLAY_MUSIC
+haz sonar música,PLAY_MUSIC
+inicia la música,PLAY_MUSIC
+pon a sonar una canción,PLAY_MUSIC
+pon algo de música,PLAY_MUSIC
+pon mi música,PLAY_MUSIC
+pon música,PLAY_MUSIC
+pon música por favor,PLAY_MUSIC
+pon una canción,PLAY_MUSIC
+pon una canción para escuchar,PLAY_MUSIC
+quiero escuchar algo,PLAY_MUSIC
+quiero escuchar música,PLAY_MUSIC
+quiero escuchar una canción,PLAY_MUSIC
+quiero música,PLAY_MUSIC
+quiero música ahora,PLAY_MUSIC
+quiero poner música,PLAY_MUSIC
+reproduce algo,PLAY_MUSIC
+reproduce algo de música,PLAY_MUSIC
+reproduce música,PLAY_MUSIC
+reproduce una canción,PLAY_MUSIC
+canción anterior,PREVIOUS_SONG
+escucha la anterior,PREVIOUS_SONG
+pasa a la canción anterior,PREVIOUS_SONG
+pista anterior,PREVIOUS_SONG
+pon el tema anterior,PREVIOUS_SONG
+pon la anterior,PREVIOUS_SONG
+pon la canción anterior,PREVIOUS_SONG
+pon la pista que sonaba antes,PREVIOUS_SONG
+quiero escuchar el tema previo,PREVIOUS_SONG
+quiero la canción anterior,PREVIOUS_SONG
+quiero volver a la anterior,PREVIOUS_SONG
+regresa a la anterior,PREVIOUS_SONG
+regresa a la canción anterior,PREVIOUS_SONG
+regresa al tema previo,PREVIOUS_SONG
+reproduce la anterior,PREVIOUS_SONG
+reproduce la canción anterior,PREVIOUS_SONG
+retrocede a la pista anterior,PREVIOUS_SONG
+retrocede una canción,PREVIOUS_SONG
+tema anterior,PREVIOUS_SONG
+vuelve a la anterior,PREVIOUS_SONG
+vuelve a la canción anterior,PREVIOUS_SONG
+vuelve a la canción que estaba antes,PREVIOUS_SONG
+vuelve a la pista que iba antes,PREVIOUS_SONG
+vuelve atrás en la música,PREVIOUS_SONG
+vuelve una canción,PREVIOUS_SONG
+envía un mensaje,SEND_WHATSAPP
+envía un mensaje a mamá,SEND_WHATSAPP
+envía un mensaje por WhatsApp,SEND_WHATSAPP
+envía un texto,SEND_WHATSAPP
+envía un WhatsApp,SEND_WHATSAPP
+envía un WhatsApp a Daniel,SEND_WHATSAPP
+envíale un mensaje a mi mamá por WhatsApp,SEND_WHATSAPP
+escribe un mensaje de WhatsApp,SEND_WHATSAPP
+manda un mensaje,SEND_WHATSAPP
+manda un mensaje a Daniel,SEND_WHATSAPP
+manda un mensaje por WhatsApp,SEND_WHATSAPP
+manda un texto por WhatsApp,SEND_WHATSAPP
+manda un WhatsApp,SEND_WHATSAPP
+manda un WhatsApp a mi hermano,SEND_WHATSAPP
+necesito mandar un mensaje,SEND_WHATSAPP
+prepara un WhatsApp para Daniel,SEND_WHATSAPP
+quiero comunicarme por WhatsApp con un contacto,SEND_WHATSAPP
+quiero enviar un mensaje,SEND_WHATSAPP
+quiero enviar un mensaje por WhatsApp,SEND_WHATSAPP
+quiero enviar un WhatsApp,SEND_WHATSAPP
+quiero enviarle un mensaje a Juan,SEND_WHATSAPP
+quiero escribir por WhatsApp,SEND_WHATSAPP
+quiero mandar un mensaje,SEND_WHATSAPP
+quiero mandar un WhatsApp,SEND_WHATSAPP
+quiero mandar un WhatsApp a Juan,SEND_WHATSAPP
+consulta la hora por favor,TIME
+cuál es la hora,TIME
+cuál es la hora actual,TIME
+dime la hora,TIME
+dime la hora actual,TIME
+dime la hora por favor,TIME
+dime qué hora es,TIME
+dime qué hora marca ahora,TIME
+me dices la hora,TIME
+me dices qué hora es,TIME
+me puedes decir la hora actual,TIME
+necesito saber la hora,TIME
+puedes decirme la hora,TIME
+puedes decirme qué hora tenemos,TIME
+quiero conocer la hora,TIME
+quiero conocer qué hora es,TIME
+quiero saber la hora,TIME
+qué hora es,TIME
+qué hora es ahora,TIME
+qué hora es en este instante,TIME
+qué hora es en este momento,TIME
+qué hora marca el teléfono,TIME
+qué hora tenemos,TIME
+qué hora tenemos ahora,TIME
+sabes qué hora es,TIME
+ayúdame con una receta de pasta,UNKNOWN
+busca información sobre los planetas,UNKNOWN
+cuál es el clima de hoy,UNKNOWN
+cuál es la capital de Francia,UNKNOWN
+cuéntame algo,UNKNOWN
+cuéntame un chiste,UNKNOWN
+cuéntame una historia,UNKNOWN
+cómo está el clima,UNKNOWN
+cómo hago una torta,UNKNOWN
+cómo preparo arroz,UNKNOWN
+dime algo interesante,UNKNOWN
+dime un dato curioso,UNKNOWN
+ponme las noticias de hoy,UNKNOWN
+quiero aprender inglés,UNKNOWN
+quiero cocinar,UNKNOWN
+quién es el presidente,UNKNOWN
+quién ganó el partido,UNKNOWN
+qué canción es esta,UNKNOWN
+qué noticias hay,UNKNOWN
+qué películas hay,UNKNOWN
+qué puedo hacer hoy,UNKNOWN
+qué significa esta palabra,UNKNOWN
+qué tiempo hace mañana,UNKNOWN
+recomiéndame una película,UNKNOWN
+recuérdame una película para ver,UNKNOWN
+baja el audio,VOLUME_DOWN
+baja el sonido,VOLUME_DOWN
+baja el volumen,VOLUME_DOWN
+baja el volumen por favor,VOLUME_DOWN
+baja un poco el volumen,VOLUME_DOWN
+bájale un poco al sonido,VOLUME_DOWN
+disminuye el audio,VOLUME_DOWN
+disminuye el sonido,VOLUME_DOWN
+disminuye el volumen,VOLUME_DOWN
+disminuye un poco la música,VOLUME_DOWN
+haz que se escuche más suave,VOLUME_DOWN
+haz que suene más bajo,VOLUME_DOWN
+hazlo más bajo,VOLUME_DOWN
+menos sonido,VOLUME_DOWN
+menos volumen,VOLUME_DOWN
+pon el sonido más bajito,VOLUME_DOWN
+pon el volumen más bajo,VOLUME_DOWN
+pon menos volumen,VOLUME_DOWN
+quiero bajar el audio,VOLUME_DOWN
+quiero escuchar más bajo,VOLUME_DOWN
+quiero menos sonido,VOLUME_DOWN
+quiero menos volumen,VOLUME_DOWN
+reduce el audio,VOLUME_DOWN
+reduce el sonido,VOLUME_DOWN
+reduce el volumen,VOLUME_DOWN
+aumenta el audio,VOLUME_UP
+aumenta el sonido,VOLUME_UP
+aumenta el volumen,VOLUME_UP
+aumenta el volumen un poco,VOLUME_UP
+aumenta un poco la música,VOLUME_UP
+dale más duro al volumen,VOLUME_UP
+haz que se escuche más alto,VOLUME_UP
+haz que suene más fuerte,VOLUME_UP
+hazlo más fuerte,VOLUME_UP
+incrementa el sonido,VOLUME_UP
+incrementa el volumen,VOLUME_UP
+más sonido,VOLUME_UP
+más volumen,VOLUME_UP
+pon el volumen más alto,VOLUME_UP
+pon más volumen,VOLUME_UP
+quiero escuchar más fuerte,VOLUME_UP
+quiero más sonido,VOLUME_UP
+quiero más volumen,VOLUME_UP
+quiero subir el audio,VOLUME_UP
+sube el audio,VOLUME_UP
+sube el sonido,VOLUME_UP
+sube el volumen,VOLUME_UP
+sube el volumen por favor,VOLUME_UP
+sube un poco el sonido,VOLUME_UP
+sube un poco el volumen,VOLUME_UP

@@ -1,0 +1,95 @@
+package com.motovoice.ai
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.provider.ContactsContract
+import android.net.Uri
+import androidx.core.content.ContextCompat
+import java.text.Normalizer
+import java.util.Locale
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+data class ResolvedContact(
+    val id: Long,
+    val displayName: String,
+    val phoneNumber: String,
+)
+
+sealed interface ContactLookupResult {
+    data class Unique(val contact: ResolvedContact) : ContactLookupResult
+    data class Multiple(val contacts: List<ResolvedContact>) : ContactLookupResult
+    data object NotFound : ContactLookupResult
+    data object PermissionRequired : ContactLookupResult
+}
+
+object ContactsManager {
+    /** Searches only on demand and keeps the phone's address book on device. */
+    fun resolve(context: Context, spokenName: String, aliases: List<ContactAlias> = emptyList()): ContactLookupResult {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+            return ContactLookupResult.PermissionRequired
+        }
+        val target = aliases.firstOrNull { normalize(it.nickname) == normalize(spokenName) }?.contactName ?: spokenName
+        val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_FILTER_URI, Uri.encode(target))
+        val projection = arrayOf(
+            ContactsContract.Contacts._ID,
+            ContactsContract.Contacts.DISPLAY_NAME_PRIMARY,
+            ContactsContract.Contacts.HAS_PHONE_NUMBER,
+        )
+        val matches = runCatching {
+            context.contentResolver.query(uri, projection, null, null, ContactsContract.Contacts.DISPLAY_NAME_PRIMARY + " COLLATE NOCASE ASC")?.use { cursor ->
+                buildList {
+                    val idColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts._ID)
+                    val nameColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME_PRIMARY)
+                    val hasPhoneColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.HAS_PHONE_NUMBER)
+                    while (cursor.moveToNext() && size < MAX_MATCHES) {
+                        if (cursor.getInt(hasPhoneColumn) == 0) continue
+                        val id = cursor.getLong(idColumn)
+                        val name = cursor.getString(nameColumn).orEmpty()
+                        val phone = firstPhone(context, id) ?: continue
+                        add(ResolvedContact(id, name, phone))
+                    }
+                }
+            }.orEmpty()
+        }.getOrDefault(emptyList())
+
+        val normalizedTarget = normalize(target)
+        val exact = matches.filter { normalize(it.displayName) == normalizedTarget }
+        val ranked = (if (exact.isNotEmpty()) exact else matches).distinctBy { it.id }
+        return when (ranked.size) {
+            0 -> ContactLookupResult.NotFound
+            1 -> ContactLookupResult.Unique(ranked.first())
+            else -> ContactLookupResult.Multiple(ranked.take(MAX_MATCHES))
+        }
+    }
+
+    private fun firstPhone(context: Context, contactId: Long): String? {
+        val projection = arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER)
+        val selection = "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?"
+        return runCatching {
+            context.contentResolver.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                projection,
+                selection,
+                arrayOf(contactId.toString()),
+                null,
+            )?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0)?.trim()?.takeIf(String::isNotEmpty) else null }
+        }.getOrNull()
+    }
+
+    private fun normalize(value: String): String = Normalizer.normalize(value.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .replace(Regex("\\s+"), " ")
+
+    private const val MAX_MATCHES = 8
+}
+
+object ContactPermissionRequest {
+    private val mutableState = MutableStateFlow(ContactPermissionPrompt())
+    val state = mutableState.asStateFlow()
+    fun request(callPermissionNeeded: Boolean = false) { mutableState.value = ContactPermissionPrompt(true, callPermissionNeeded) }
+    fun consume() { mutableState.value = ContactPermissionPrompt() }
+}
+
+data class ContactPermissionPrompt(val active: Boolean = false, val callPermissionNeeded: Boolean = false)

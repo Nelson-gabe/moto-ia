@@ -1,0 +1,37 @@
+# Tasks
+
+## 1. Base Android y experiencia de conducción
+
+- [x] 1.1 Crear proyecto Kotlin/Jetpack Compose, configuración de compilación y estructura modular; verificar que compile y abra la pantalla inicial en emulador.
+- [x] 1.2 Implementar tema oscuro, estados de permiso/sesión/audio, botón grande de iniciar/detener y ajustes fuera de sesión; verificar visualmente en teléfono que el estado sea legible sin controles pequeños.
+- [x] 1.3 Implementar almacenamiento local de preferencias y apodos con opciones para editar/eliminar; verificar persistencia tras cerrar y volver a abrir la app.
+
+## 2. Sesión de voz y respuestas habladas
+
+- [x] 2.1 Solicitar micrófono con explicación contextual y manejar aceptación/denegación; verificar que denegar no active el indicador de escucha.
+- [x] 2.2 Implementar Foreground Service de tipo microphone iniciado desde actividad visible, notificación persistente y acción detener; verificar en pantalla bloqueada que la sesión iniciada continúe o informe su detención de forma fiel.
+- [x] 2.3 Integrar reconocimiento en español y TTS del sistema con estados explícitos de disponible, escuchando, procesando y error; verificar comandos hablados y que un fallo no ejecute acciones.
+- [x] 2.4 Implementar máquina de diálogo con cancelación, timeout, baja confianza y reglas de confirmación; verificar que silencio, negativa y ambigüedad nunca ejecuten una acción sensible.
+
+## 3. Audio Bluetooth y multimedia
+
+- [ ] 3.1 Observar rutas/dispositivos de audio que Android expone y reflejar entrada/salida disponible; verificar con auricular Bluetooth, intercomunicador genérico y sin dispositivo externo.
+- [ ] 3.2 Implementar controles multimedia estándar y volumen con confirmación hablada; verificar reproducir/pausar/siguiente/anterior con sesiones compatibles y respuesta honesta sin sesión activa.
+- [x] 3.3 Documentar en la app ayuda de compatibilidad basada en perfiles/rutas detectados; verificar que no aparezcan promesas específicas para modelos no probados.
+
+## 4. Contactos y llamadas
+
+- [ ] 4.1 Solicitar permiso de contactos al invocar llamada/mensaje y resolver nombres/apodos sin subir la agenda; verificar contacto único, permiso denegado y coincidencias múltiples.
+- [ ] 4.2 Implementar llamada saliente con lectura del contacto, confirmación afirmativa explícita y alternativa de marcador cuando no se pueda llamar; verificar afirmación, negativa, cancelación, silencio y permiso denegado.
+
+## 5. Borradores WhatsApp
+
+- [ ] 5.1 Implementar diálogo de destinatario, dictado, modificación, cancelación y lectura completa del borrador; verificar que cada modificación se vuelva a leer antes de confirmar.
+- [ ] 5.2 Generar enlace Click to Chat con número internacional y texto codificado; verificar casos con tildes, signos, saltos y número no válido.
+- [ ] 5.3 Abrir WhatsApp desde contexto visible o publicar acción de continuación cuando Android bloquee el salto desde segundo plano; verificar que el estado diga “borrador listo” y nunca “enviado” antes de la acción del usuario dentro de WhatsApp.
+
+## 6. Integración y entrega MVP
+
+- [ ] 6.1 Revisar permisos, notificación persistente, estados de error y respuestas cortas en todos los flujos; verificar con recorridos manuales usando teléfono bloqueado y desbloqueado.
+- [ ] 6.2 Probar en una matriz de teléfonos Android y audífonos/intercomunicadores disponibles, registrando versión, perfil y limitaciones observadas; verificar que el informe no generalice resultados a dispositivos no probados.
+- [x] 6.3 Preparar instrucciones de instalación, inicio de sesión de voz, permisos, compatibilidad y limitaciones de WhatsApp; verificar que una persona pueda completar los flujos sin una explicación externa.

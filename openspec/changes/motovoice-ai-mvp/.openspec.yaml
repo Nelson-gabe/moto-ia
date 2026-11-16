@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-11-02
+goal: Entregar una primera versión Android útil basada en comandos por voz,
+  control multimedia, llamadas confirmadas y preparación de mensajes WhatsApp
+  con confirmación humana final

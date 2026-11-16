@@ -1,0 +1,688 @@
+package com.motovoice.ai
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Intent
+import android.net.Uri
+import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
+import android.content.ActivityNotFoundException
+import android.os.Bundle
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.IBinder
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var recognizer: SpeechRecognizer? = null
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+    private var recognizerReady = false
+    private var recognitionLanguage = "es-CO"
+    private var triedStandardSpanishFallback = false
+    private var greeted = false
+    private var started = false
+    private var retries = 0
+    private var pendingContactCommand: String? = null
+    private var contactPermissionActionVisible = false
+    private var callPermissionGranted = false
+    private var pendingContactChoices: List<ResolvedContact> = emptyList()
+    private var pendingContactIntent: String? = null
+    private var pendingDialNumber: String? = null
+    private var callContactAfterConfirmation: ResolvedContact? = null
+    private val whatsAppManager = WhatsAppManager()
+    private var pendingWhatsAppUri: String? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        createNotificationChannel()
+        tts = TextToSpeech(this, this)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -> stopSession()
+            ACTION_START -> startSession()
+            ACTION_CONTACT_PERMISSION_RESULT -> onContactPermissionResult(
+                intent.getBooleanExtra(EXTRA_PERMISSION_GRANTED, false),
+                intent.getBooleanExtra(EXTRA_CALL_PERMISSION_GRANTED, false),
+            )
+            else -> stopSelf(startId)
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun startSession() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            VoiceSessionStatus.stopped("Permiso requerido · asistente detenido")
+            stopSelf()
+            return
+        }
+
+        val notification = buildNotification()
+        callPermissionGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+        try {
+            val serviceType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            } else {
+                0
+            }
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, serviceType)
+            started = true
+            VoiceSessionStatus.started()
+            initializeRecognizer()
+        } catch (_: SecurityException) {
+            VoiceSessionStatus.stopped("Android no permitió iniciar el micrófono")
+            stopSelf()
+        } catch (_: RuntimeException) {
+            VoiceSessionStatus.stopped("No se pudo iniciar el servicio de voz")
+            stopSelf()
+        }
+    }
+
+    override fun onInit(result: Int) {
+        if (result != TextToSpeech.SUCCESS) {
+            failVoice("Voz hablada no disponible en este teléfono")
+            return
+        }
+        val languageStatus = tts?.setLanguage(Locale("es", "CO")) ?: TextToSpeech.LANG_NOT_SUPPORTED
+        if (languageStatus == TextToSpeech.LANG_MISSING_DATA || languageStatus == TextToSpeech.LANG_NOT_SUPPORTED) {
+            failVoice("Falta instalar la voz en español del sistema")
+            return
+        }
+        ttsReady = true
+        readyIfPossible()
+    }
+
+    private fun initializeRecognizer() {
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            failVoice("Reconocimiento de voz no disponible")
+            return
+        }
+        try {
+            // The on-device factory can exist while Spanish packs are missing; use the system
+            // recognizer and let Android choose its available path. Offline is only a preference.
+            recognizer = SpeechRecognizer.createSpeechRecognizer(this)
+                .also { it.setRecognitionListener(recognitionListener) }
+            recognizerReady = true
+            readyIfPossible()
+        } catch (_: RuntimeException) {
+            failVoice("No se pudo iniciar el reconocimiento")
+        }
+    }
+
+    private fun readyIfPossible() {
+        if (!started) return
+        if (recognizerReady && ttsReady && !greeted) {
+            greeted = true
+            speak("Hola, estoy listo")
+        } else if (recognizerReady && !ttsReady) {
+            VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Reconocimiento disponible · preparando voz")
+        }
+    }
+
+    private val recognitionListener = object : RecognitionListener {
+        override fun onReadyForSpeech(params: Bundle?) {
+            retries = 0
+            VoiceSessionStatus.update(VoicePhase.LISTENING, "Escuchando un comando")
+        }
+        override fun onBeginningOfSpeech() { VoiceSessionStatus.update(VoicePhase.LISTENING, "Escuchando") }
+        override fun onRmsChanged(rmsdB: Float) = Unit
+        override fun onBufferReceived(buffer: ByteArray?) = Unit
+        override fun onEndOfSpeech() { VoiceSessionStatus.update(VoicePhase.PROCESSING, "Procesando voz") }
+        override fun onError(error: Int) {
+            if (!started) return
+            if ((error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) &&
+                recognitionLanguage == "es-CO" && !triedStandardSpanishFallback
+            ) {
+                triedStandardSpanishFallback = true
+                recognitionLanguage = "es-ES"
+                speak("No encuentro el paquete de español colombiano. Probaré español estándar")
+                return
+            }
+            if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
+                retries++
+                if (retries <= MAX_RETRIES) mainHandler.postDelayed({ startListening() }, RETRY_DELAY_MS)
+                else failVoice("No se reconoció voz; toca para reintentar")
+            } else {
+                failVoice(recognitionErrorMessage(error))
+            }
+        }
+        override fun onResults(results: Bundle?) {
+            if (!started) return
+            val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()
+            if (spoken.isNullOrBlank()) {
+                if (SecurityManager.isAwaitingConfirmation) SecurityManager.handleUtterance("", 0f)
+                else speak("No entendí. Intenta de nuevo")
+            } else if (isCancellation(spoken)) {
+                val confirmationWasPending = SecurityManager.isAwaitingConfirmation
+                SecurityManager.cancel()
+                whatsAppManager.cancel()
+                pendingContactChoices = emptyList()
+                pendingContactIntent = null
+                pendingContactCommand = null
+                contactPermissionActionVisible = false
+                pendingDialNumber = null
+                pendingWhatsAppUri = null
+                updateNotification()
+                if (!confirmationWasPending) speak("Acción cancelada")
+            } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_CONFIRMATION && isRecipientRevision(spoken)) {
+                SecurityManager.dismiss()
+                whatsAppManager.requestRecipientRevision()
+                speak("¿A quién quieres enviar el mensaje?")
+            } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_CONFIRMATION && isRevisionRequest(spoken)) {
+                SecurityManager.dismiss()
+                whatsAppManager.requestRevision()
+                speak("¿Qué mensaje quieres enviar en su lugar?")
+            } else if (SecurityManager.isAwaitingConfirmation) {
+                val confidence = results.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)?.firstOrNull()
+                when (SecurityManager.handleUtterance(spoken, confidence)) {
+                    ConfirmationResult.CONFIRMED -> when {
+                        callContactAfterConfirmation != null -> {
+                            val contact = callContactAfterConfirmation!!
+                            callContactAfterConfirmation = null
+                            speak("Llamando a ${contact.displayName}") {
+                                if (CallManager.placeConfirmedCall(this@VoiceCaptureService, contact.phoneNumber)) {
+                                    stopSession()
+                                } else {
+                                    pendingDialNumber = contact.phoneNumber
+                                    updateNotification()
+                                    speak("No pude iniciar la llamada. Toca Abrir marcador")
+                                }
+                            }
+                        }
+                        pendingWhatsAppUri != null -> speak("Borrador listo. Toca Continuar en WhatsApp y pulsa Enviar")
+                        else -> speak("Confirmado. Abre el marcador desde la notificación y toca llamar")
+                    }
+                    ConfirmationResult.CANCELLED, ConfirmationResult.AMBIGUOUS -> Unit
+                    else -> speak("No hay una acción pendiente")
+                }
+            } else if (pendingContactChoices.isNotEmpty()) {
+                selectContact(spoken)
+            } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_MESSAGE ||
+                whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_REVISION) {
+                whatsAppManager.acceptMessage(spoken)
+                confirmWhatsAppDraft()
+            } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_RECIPIENT) {
+                resolveWhatsAppRecipient(spoken)
+            } else if (isContactCommand(spoken)) {
+                val needsContactPermission = ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED
+                val needsCallPermission = isCallCommand(spoken) && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED
+                if (!needsContactPermission && !needsCallPermission) {
+                    resolveContactCommand(spoken)
+                } else {
+                    pendingContactCommand = spoken
+                    pendingDialNumber = null
+                    pendingWhatsAppUri = null
+                    contactPermissionActionVisible = true
+                    updateNotification()
+                    speak("Para buscar el contacto, detente y toca Permitir contactos en la notificación")
+                }
+            } else {
+                val musicResponse = MusicManager.handle(this@VoiceCaptureService, spoken)
+                speak(musicResponse ?: "Ese comando todavía no está disponible. Repite o di cancelar")
+            }
+        }
+        override fun onPartialResults(partialResults: Bundle?) = Unit
+        override fun onEvent(eventType: Int, params: Bundle?) = Unit
+    }
+
+    private fun startListening() {
+        if (!started || !recognizerReady || !ttsReady || recognizer == null) return
+        try {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, recognitionLanguage)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, recognitionLanguage)
+                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+                putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+                // Let the system use its network recognizer when an offline language pack
+                // is missing. The offline-only request made Spanish fail on many devices.
+                putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false)
+            }
+            recognizer?.startListening(intent)
+        } catch (_: ActivityNotFoundException) {
+            failVoice("No hay un servicio de reconocimiento compatible")
+        } catch (_: RuntimeException) {
+            failVoice("No se pudo escuchar el comando")
+        }
+    }
+
+    private fun speak(text: String, afterDone: (() -> Unit)? = null) {
+        if (!started) return
+        val engine = tts
+        if (!ttsReady || engine == null) {
+            VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Motor disponible · respuestas habladas no listas")
+            if (afterDone != null) afterDone() else startListening()
+            return
+        }
+        VoiceSessionStatus.update(VoicePhase.SPEAKING, "Respondiendo")
+        engine.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) {
+                mainHandler.post {
+                    if (started) {
+                        if (afterDone != null) afterDone() else startListening()
+                    }
+                }
+            }
+            @Deprecated("Deprecated by Android")
+            override fun onError(utteranceId: String?) {
+                mainHandler.post {
+                    if (started) {
+                        if (afterDone != null) afterDone() else startListening()
+                    }
+                }
+            }
+        })
+        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE_ID)
+    }
+
+    private fun recognitionErrorMessage(error: Int): String = when (error) {
+        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Permiso de micrófono requerido"
+        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "No hay paquete de español disponible. Conéctate a Internet o instala el reconocimiento de voz en español en Android"
+        SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Sin conexión al reconocimiento. Conéctate a Internet o instala el paquete español offline"
+        SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Motor de voz ocupado"
+        else -> "Reconocimiento de voz detenido por Android"
+    }
+
+    private fun failVoice(message: String) {
+        if (!started) {
+            VoiceSessionStatus.stopped(message)
+            return
+        }
+        started = false
+        SecurityManager.dismiss()
+        whatsAppManager.cancel()
+        pendingContactCommand = null
+        pendingContactChoices = emptyList()
+        pendingContactIntent = null
+        pendingDialNumber = null
+        pendingWhatsAppUri = null
+        VoiceSessionStatus.update(VoicePhase.ERROR, message)
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, buildErrorNotification(message))
+        stopSelf()
+    }
+
+    private fun stopSession() {
+        started = false
+        mainHandler.removeCallbacksAndMessages(null)
+        recognizer?.cancel()
+        recognizer?.destroy()
+        recognizer = null
+        tts?.stop()
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+        VoiceSessionStatus.stopped()
+        stopSelf()
+    }
+
+    private fun buildErrorNotification(message: String) = NotificationCompat.Builder(this, CHANNEL_ID)
+        .setSmallIcon(android.R.drawable.ic_dialog_alert)
+        .setContentTitle("MotoVoice AI pausado")
+        .setContentText(message)
+        .setCategory(NotificationCompat.CATEGORY_ERROR)
+        .setAutoCancel(true)
+        .setOnlyAlertOnce(true)
+        .setContentIntent(
+            PendingIntent.getActivity(
+                this,
+                REQUEST_OPEN_APP,
+                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        .addAction(
+            android.R.drawable.ic_menu_view,
+            "Abrir MotoVoice",
+            PendingIntent.getActivity(
+                this,
+                REQUEST_OPEN_APP,
+                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        .build()
+
+    private fun buildNotification() = NotificationCompat.Builder(this, CHANNEL_ID)
+        .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+        .setContentTitle("MotoVoice AI activo")
+        .setContentText(when {
+            pendingWhatsAppUri != null -> "Borrador listo · toca para revisar en WhatsApp"
+            pendingDialNumber != null -> "Llamada confirmada · abre el marcador para continuar"
+            contactPermissionActionVisible -> "Toca Permitir contactos para continuar"
+            else -> "Modo conducción activo · toca para detener"
+        })
+        .setCategory(NotificationCompat.CATEGORY_SERVICE)
+        .setOngoing(true)
+        .setOnlyAlertOnce(true)
+        .setContentIntent(
+            PendingIntent.getActivity(
+                this,
+                REQUEST_OPEN_APP,
+                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        .addAction(
+            android.R.drawable.ic_media_pause,
+            "Detener",
+            PendingIntent.getService(
+                this,
+                REQUEST_STOP_SERVICE,
+                Intent(this, VoiceCaptureService::class.java).setAction(ACTION_STOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        .apply {
+            if (contactPermissionActionVisible) {
+                addAction(
+                    android.R.drawable.ic_menu_info_details,
+                    if (isCallCommand(pendingContactCommand.orEmpty()) && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) "Permitir acceso" else "Permitir contactos",
+                    PendingIntent.getActivity(
+                        this@VoiceCaptureService,
+                        REQUEST_CONTACTS_PERMISSION,
+                        Intent(this@VoiceCaptureService, MainActivity::class.java)
+                            .setAction(MainActivity.ACTION_REQUEST_CONTACTS)
+                            .putExtra(MainActivity.EXTRA_REQUEST_CALL_PERMISSION, isCallCommand(pendingContactCommand.orEmpty()))
+                            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+            pendingDialNumber?.let { phone ->
+                addAction(
+                    android.R.drawable.ic_menu_call,
+                    "Abrir marcador",
+                    PendingIntent.getActivity(
+                        this@VoiceCaptureService,
+                        REQUEST_OPEN_DIALER,
+                        CallManager.createDialerIntent(phone),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+            pendingWhatsAppUri?.let { url ->
+                addAction(
+                    android.R.drawable.ic_menu_send,
+                    "Continuar en WhatsApp",
+                    PendingIntent.getActivity(
+                        this@VoiceCaptureService,
+                        REQUEST_OPEN_WHATSAPP,
+                        Intent(Intent.ACTION_VIEW, Uri.parse(url)),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+        }
+        .build()
+
+    private fun updateNotification() {
+        if (started) getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, buildNotification())
+    }
+
+    private fun isContactCommand(utterance: String): Boolean {
+        val normalized = utterance.lowercase()
+        return normalized.startsWith("llama ") || normalized.startsWith("llama a ") ||
+            normalized.contains("whatsapp")
+    }
+
+    private fun isCallCommand(utterance: String): Boolean = utterance.trim().lowercase(Locale.ROOT).startsWith("llama")
+
+    private fun isWhatsAppCommand(utterance: String): Boolean = utterance.contains("whatsapp", ignoreCase = true)
+
+    private fun isCancellation(utterance: String): Boolean = utterance.trim().lowercase(Locale.ROOT) in
+        setOf("cancelar", "cancela", "cancélalo", "cancelalo", "detener", "olvídalo", "olvidalo")
+
+    private fun isRevisionRequest(utterance: String): Boolean {
+        val value = utterance.lowercase(Locale.ROOT)
+        return value.contains("cambia") || value.contains("modifica") || value.contains("corrige")
+    }
+
+    private fun isRecipientRevision(utterance: String): Boolean {
+        val value = utterance.lowercase(Locale.ROOT)
+        return (value.contains("cambia") || value.contains("corrige") || value.contains("modifica")) &&
+            (value.contains("destinatario") || value.contains("contacto"))
+    }
+
+    private fun confirmWhatsAppDraft() {
+        val draft = whatsAppManager.draft
+        val recipient = draft.recipient ?: return
+        SecurityManager.requestConfirmation(
+            "WhatsApp para ${recipient.displayName}",
+            onConfirmed = {
+                pendingWhatsAppUri = whatsAppManager.markReady()
+                if (pendingWhatsAppUri != null) updateNotification()
+                else {
+                    whatsAppManager.cancel()
+                    speak("No pude preparar el borrador. Revisa que el contacto tenga número internacional con código de país")
+                }
+            },
+            onFinished = { outcome ->
+                if (outcome != ConfirmationResult.CONFIRMED) whatsAppManager.cancel()
+                if (outcome == ConfirmationResult.TIMED_OUT) speak("Tiempo agotado. No preparé el mensaje")
+                else if (outcome == ConfirmationResult.AMBIGUOUS) speak("No confirmé. No preparé el mensaje")
+                else if (outcome == ConfirmationResult.CANCELLED) speak("Mensaje cancelado")
+            },
+        )
+        speak("Enviarás a ${recipient.displayName}: ${draft.message}. ¿Confirmas? Di sí para confirmar, cambiar o cancelar")
+    }
+
+    private fun onContactPermissionResult(granted: Boolean, callPermission: Boolean) {
+        contactPermissionActionVisible = false
+        callPermissionGranted = callPermission || ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+        updateNotification()
+        val command = pendingContactCommand
+        pendingContactCommand = null
+        if (!granted || command == null) {
+            pendingContactChoices = emptyList()
+            pendingContactIntent = null
+            speak("Sin permiso no puedo consultar contactos")
+            return
+        }
+        if (command.startsWith(WHATSAPP_RECIPIENT_PERMISSION_PREFIX)) {
+            resolveWhatsAppRecipient(command.removePrefix(WHATSAPP_RECIPIENT_PERMISSION_PREFIX))
+        } else {
+            resolveContactCommand(command)
+        }
+    }
+
+    private fun resolveContactCommand(command: String) {
+        val whatsappTarget = Regex(".*\\bwhatsapp\\s+(?:a|para)\\s+(.+)$", RegexOption.IGNORE_CASE)
+            .find(command)?.groupValues?.getOrNull(1)
+        val targetBeforeWhatsApp = Regex(".*\\b(?:a|para)\\s+(.+?)\\s+(?:por\\s+)?whatsapp\\b.*", RegexOption.IGNORE_CASE)
+            .find(command)?.groupValues?.getOrNull(1)
+        val callTarget = Regex("^llama(?:r)?(?: a)?\\s+(.+)$", RegexOption.IGNORE_CASE)
+            .find(command)?.groupValues?.getOrNull(1)
+        val target = (whatsappTarget ?: targetBeforeWhatsApp ?: callTarget).orEmpty().trim().trimEnd('.', ',', '!', '?')
+        if (target.isBlank()) {
+            speak("¿A qué contacto buscas?")
+            return
+        }
+        serviceScope.launch {
+            val aliases = runCatching { SettingsRepository(this@VoiceCaptureService).settings.first().aliases }.getOrDefault(emptyList())
+            val result = withContext(Dispatchers.Main) { ContactsManager.resolve(this@VoiceCaptureService, target, aliases) }
+            when (result) {
+                is ContactLookupResult.Unique -> handleResolvedContact(result.contact, command)
+                is ContactLookupResult.Multiple -> {
+                    pendingContactChoices = result.contacts
+                    pendingContactIntent = command
+                    val options = result.contacts.take(3).joinToString(separator = "; ") { contact ->
+                        "${contact.displayName}, termina en ${contact.phoneNumber.filter(Char::isDigit).takeLast(4)}"
+                    }
+                    speak("Hay varios contactos: $options. Di el nombre y los últimos cuatro números")
+                }
+                ContactLookupResult.NotFound -> speak("No encontré ese contacto con teléfono")
+                ContactLookupResult.PermissionRequired -> speak("Falta el permiso de contactos. Toca Permitir contactos en la notificación")
+            }
+        }
+    }
+
+    private fun selectContact(utterance: String) {
+        val normalized = utterance.trim().lowercase(Locale.ROOT)
+        val digits = utterance.filter(Char::isDigit)
+        val matches = if (digits.length >= 4) {
+            pendingContactChoices.filter { it.phoneNumber.filter(Char::isDigit).endsWith(digits.takeLast(4)) }
+        } else {
+            pendingContactChoices.filter { normalizeContactName(it.displayName) == normalizeContactName(normalized) }
+        }
+        when (matches.size) {
+            1 -> {
+                pendingContactChoices = emptyList()
+                val command = pendingContactIntent
+                pendingContactIntent = null
+                if (command == WHATSAPP_RECIPIENT_REVISION) {
+                    whatsAppManager.replaceRecipient(matches.first())
+                    confirmWhatsAppDraft()
+                } else if (command != null) handleResolvedContact(matches.first(), command)
+                else speak("Seleccionaste a ${matches.first().displayName}")
+            }
+            else -> speak("No pude distinguir el contacto. Di el nombre y los últimos cuatro números")
+        }
+    }
+
+    private fun resolveWhatsAppRecipient(spokenName: String) {
+        val target = spokenName.trim()
+        if (target.isBlank()) {
+            speak("Dime el nombre del contacto")
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+            pendingContactCommand = WHATSAPP_RECIPIENT_PERMISSION_PREFIX + target
+            contactPermissionActionVisible = true
+            updateNotification()
+            speak("Para cambiar el destinatario, toca Permitir contactos en la notificación")
+            return
+        }
+        serviceScope.launch {
+            val aliases = runCatching { SettingsRepository(this@VoiceCaptureService).settings.first().aliases }.getOrDefault(emptyList())
+            val result = withContext(Dispatchers.Main) { ContactsManager.resolve(this@VoiceCaptureService, target, aliases) }
+            when (result) {
+                is ContactLookupResult.Unique -> {
+                    whatsAppManager.replaceRecipient(result.contact)
+                    confirmWhatsAppDraft()
+                }
+                is ContactLookupResult.Multiple -> {
+                    pendingContactChoices = result.contacts
+                    pendingContactIntent = WHATSAPP_RECIPIENT_REVISION
+                    val options = result.contacts.take(3).joinToString(separator = "; ") { contact ->
+                        "${contact.displayName}, termina en ${contact.phoneNumber.filter(Char::isDigit).takeLast(4)}"
+                    }
+                    speak("Hay varios contactos: $options. Di el nombre y los últimos cuatro números")
+                }
+                ContactLookupResult.NotFound -> speak("No encontré ese contacto. Intenta otro nombre o di cancelar")
+                ContactLookupResult.PermissionRequired -> speak("Falta permiso de contactos. Di cancelar y vuelve a intentarlo")
+            }
+        }
+    }
+
+    private fun handleResolvedContact(contact: ResolvedContact, command: String) {
+        if (isWhatsAppCommand(command)) {
+            if (WhatsAppManager.internationalDigits(contact.phoneNumber) == null) {
+                speak("El número de ${contact.displayName} debe incluir el código internacional")
+            } else {
+                pendingDialNumber = null
+                whatsAppManager.begin(contact)
+                speak("Encontré a ${contact.displayName}. ¿Qué mensaje quieres enviarle?")
+            }
+        } else if (isCallCommand(command)) {
+            pendingWhatsAppUri = null
+            pendingDialNumber = null
+            SecurityManager.requestConfirmation(
+                "Llamada a ${contact.displayName}",
+                onConfirmed = {
+                    if (callPermissionGranted) callContactAfterConfirmation = contact
+                    else {
+                        pendingDialNumber = contact.phoneNumber
+                        updateNotification()
+                    }
+                },
+                onFinished = { outcome ->
+                    if (outcome == ConfirmationResult.TIMED_OUT) speak("Tiempo agotado. No hice la llamada")
+                    else if (outcome == ConfirmationResult.CANCELLED) speak("Llamada cancelada")
+                    else if (outcome == ConfirmationResult.AMBIGUOUS) speak("No confirmé. No hice la llamada")
+                },
+            )
+            speak("Encontré a ${contact.displayName}. ¿Confirmas la llamada? Di sí para confirmar o cancelar")
+        } else {
+            speak("Encontré a ${contact.displayName}")
+        }
+    }
+
+    private fun normalizeContactName(value: String): String = java.text.Normalizer
+        .normalize(value.lowercase(Locale.ROOT), java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .replace(Regex("\\s+"), " ")
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "Sesión de conducción",
+                NotificationManager.IMPORTANCE_LOW,
+            ).apply {
+                description = "Muestra y permite detener la sesión activa de MotoVoice AI"
+                setShowBadge(false)
+            }
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    override fun onDestroy() {
+        val wasRunning = started
+        started = false
+        mainHandler.removeCallbacksAndMessages(null)
+        recognizer?.cancel()
+        recognizer?.destroy()
+        recognizer = null
+        tts?.stop()
+        tts?.shutdown()
+        tts = null
+        serviceScope.cancel()
+        if (wasRunning) VoiceSessionStatus.stopped()
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    companion object {
+        const val ACTION_START = "com.motovoice.ai.action.START_VOICE"
+        const val ACTION_STOP = "com.motovoice.ai.action.STOP_VOICE"
+        private const val CHANNEL_ID = "driving_voice_session"
+        private const val NOTIFICATION_ID = 1001
+        private const val REQUEST_OPEN_APP = 1002
+        private const val REQUEST_STOP_SERVICE = 1003
+        private const val REQUEST_CONTACTS_PERMISSION = 1004
+        private const val REQUEST_OPEN_DIALER = 1005
+        private const val REQUEST_OPEN_WHATSAPP = 1006
+        private const val UTTERANCE_ID = "motovoice-response"
+        private const val MAX_RETRIES = 3
+        private const val RETRY_DELAY_MS = 800L
+        const val ACTION_CONTACT_PERMISSION_RESULT = "com.motovoice.ai.action.CONTACT_PERMISSION_RESULT"
+        const val EXTRA_PERMISSION_GRANTED = "permission_granted"
+        const val EXTRA_CALL_PERMISSION_GRANTED = "call_permission_granted"
+        private const val WHATSAPP_RECIPIENT_REVISION = "__whatsapp_recipient_revision__"
+        private const val WHATSAPP_RECIPIENT_PERMISSION_PREFIX = "__whatsapp_recipient_permission__:"
+    }
+}
