@@ -20,6 +20,18 @@ La aplicación SHALL solicitar el permiso de micrófono y SHALL iniciar la sesi�
 ### Requirement: Comandos básicos en español
 La aplicación SHALL reconocer los comandos soportados en español durante la sesión activa y SHALL responder con frases habladas breves que indiquen resultado o falta de comprensión.
 
+#### Scenario: Clasificación local con confianza suficiente
+- **WHEN** el reconocedor entrega texto de un comando y el clasificador local LSTM supera el umbral de confianza
+- **THEN** la aplicación enruta la intención a su acción disponible sin enviar el texto a un servicio externo
+
+#### Scenario: Clasificación local ambigua
+- **WHEN** la confianza del clasificador queda bajo el umbral
+- **THEN** la aplicación no ejecuta una acción nueva y solicita repetir el comando
+
+#### Scenario: Acción sensible clasificada
+- **WHEN** el clasificador detecta una llamada o un borrador de WhatsApp
+- **THEN** la aplicación conserva la resolución de contacto y las confirmaciones explícitas existentes antes de cualquier paso sensible
+
 #### Scenario: Comando reconocido
 - **WHEN** el usuario pronuncia un comando compatible durante la sesión activa
 - **THEN** la aplicación procesa el comando y confirma verbalmente el resultado o el siguiente paso requerido

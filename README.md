@@ -24,10 +24,13 @@ Aplicación Android nativa para iniciar una sesión de voz de conducción y cont
 
 ## Acciones del MVP
 
+Los comandos se clasifican con una LSTM pequeña que corre localmente en el teléfono. Si la confianza es baja, MotoVoice pide repetir. La clasificación no reemplaza las confirmaciones para llamadas y WhatsApp.
+
 - **Música:** “reproduce música”, “pausa la música”, “siguiente canción”, “canción anterior”, “sube el volumen” y “baja el volumen”. Reproduce, pausa y cambio de pista se entregan al control multimedia del sistema. Para playlists o búsquedas, MotoVoice informa que esa selección todavía no está disponible.
 - **Llamada:** “llama a [nombre]”. MotoVoice busca el contacto localmente, repite el nombre y exige un “sí” hablado. Con permiso de llamadas y telefonía disponible, entrega la llamada a Android; si falta permiso o capacidad, la notificación ofrece **Abrir marcador** para continuar allí.
 - **WhatsApp:** “envía un WhatsApp a [nombre]”, dicta el mensaje y escucha el texto completo antes de pedir un “sí” explícito. Puedes pedir cambiar el mensaje o destinatario; MotoVoice vuelve a leer la propuesta antes de confirmarla. El borrador se prepara con el enlace público Click to Chat. Toca **Continuar en WhatsApp**, revisa el texto y pulsa **Enviar** dentro de WhatsApp. MotoVoice nunca afirma que el mensaje se envió por abrir el enlace.
 - **Cancelar:** di “cancelar” o “no” durante un flujo pendiente. Si la respuesta no se entiende, la acción sensible no se ejecuta.
+- **Hora y batería:** MotoVoice puede decir la hora local y el nivel de batería. La navegación GPS aún no está disponible.
 
 Los contactos se consultan localmente bajo demanda. Los apodos se pueden guardar y editar en **Ajustes**; deben apuntar al nombre tal como aparece en la agenda.
 

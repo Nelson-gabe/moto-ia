@@ -4,6 +4,8 @@ import argparse
 import json
 import random
 import re
+import shutil
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -18,8 +20,9 @@ SEED = 42
 
 
 def normalize(text: str) -> str:
-    text = text.lower().strip()
-    text = re.sub(r"[^\w\sáéíóúüñ]", " ", text, flags=re.UNICODE)
+    text = unicodedata.normalize("NFD", text.lower().strip())
+    text = "".join(character for character in text if unicodedata.category(character) != "Mn")
+    text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
     return re.sub(r"\s+", " ", text)
 
 
@@ -98,7 +101,6 @@ def main() -> None:
     x_train_ids = vectorizer(tf.constant(x_train.tolist())).numpy()
     x_val_ids = vectorizer(tf.constant(x_val.tolist())).numpy()
     x_test_ids = vectorizer(tf.constant(x_test.tolist())).numpy()
-    x_test_ids = vectorizer(tf.constant(x_test.tolist())).numpy()
     model = build_model(len(vocabulary), len(class_names), max_length)
     model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
@@ -134,8 +136,17 @@ def main() -> None:
     (args.output / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     converter = tf.lite.TFLiteConverter.from_keras_model(best)
     tflite_model = converter.convert()
-    (args.output / "motovoice_intent_lstm.tflite").write_bytes(tflite_model)
+    tflite_path = args.output / "motovoice_intent_lstm.tflite"
+    metadata_path = args.output / "metadata.json"
+    tflite_path.write_bytes(tflite_model)
+
+    # Keep the Android app wired to every newly trained model by default.
+    android_assets = ROOT.parent / "app" / "src" / "main" / "assets"
+    android_assets.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(tflite_path, android_assets / "motovoice_intent_lstm.tflite")
+    shutil.copy2(metadata_path, android_assets / "intent_metadata.json")
     print(f"Artefactos guardados en: {args.output.resolve()}")
+    print(f"Modelo y tokenizer exportados a: {android_assets.resolve()}")
 
 
 if __name__ == "__main__":

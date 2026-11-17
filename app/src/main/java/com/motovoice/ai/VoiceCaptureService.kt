@@ -44,6 +44,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private var started = false
     private var retries = 0
     private var pendingContactCommand: String? = null
+    private var pendingContactMode: ContactMode? = null
+    private var awaitingContactTargetMode: ContactMode? = null
     private var contactPermissionActionVisible = false
     private var callPermissionGranted = false
     private var pendingContactChoices: List<ResolvedContact> = emptyList()
@@ -52,10 +54,12 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private var callContactAfterConfirmation: ResolvedContact? = null
     private val whatsAppManager = WhatsAppManager()
     private var pendingWhatsAppUri: String? = null
+    private var intentClassifier: IntentClassifier? = null
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        intentClassifier = runCatching { IntentClassifier(this) }.getOrNull()
         tts = TextToSpeech(this, this)
     }
 
@@ -181,6 +185,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 pendingContactChoices = emptyList()
                 pendingContactIntent = null
                 pendingContactCommand = null
+                pendingContactMode = null
+                awaitingContactTargetMode = null
                 contactPermissionActionVisible = false
                 pendingDialNumber = null
                 pendingWhatsAppUri = null
@@ -225,26 +231,97 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 confirmWhatsAppDraft()
             } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_RECIPIENT) {
                 resolveWhatsAppRecipient(spoken)
-            } else if (isContactCommand(spoken)) {
-                val needsContactPermission = ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED
-                val needsCallPermission = isCallCommand(spoken) && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED
-                if (!needsContactPermission && !needsCallPermission) {
-                    resolveContactCommand(spoken)
-                } else {
-                    pendingContactCommand = spoken
-                    pendingDialNumber = null
-                    pendingWhatsAppUri = null
-                    contactPermissionActionVisible = true
-                    updateNotification()
-                    speak("Para buscar el contacto, detente y toca Permitir contactos en la notificación")
-                }
+            } else if (awaitingContactTargetMode != null) {
+                val mode = awaitingContactTargetMode!!
+                awaitingContactTargetMode = null
+                startContactLookup(spoken, mode)
             } else {
-                val musicResponse = MusicManager.handle(this@VoiceCaptureService, spoken)
-                speak(musicResponse ?: "Ese comando todavía no está disponible. Repite o di cancelar")
+                handleNewCommand(spoken)
             }
         }
         override fun onPartialResults(partialResults: Bundle?) = Unit
         override fun onEvent(eventType: Int, params: Bundle?) = Unit
+    }
+
+    private fun handleNewCommand(utterance: String) {
+        val classifier = intentClassifier
+        val prediction = classifier?.predict(utterance)
+        if (classifier == null || prediction == null || prediction.confidence < classifier.confidenceThreshold) {
+            // Keep legacy exact-phrase commands available if model loading or confidence fails.
+            if (isContactCommand(utterance)) {
+                beginContactFlow(utterance, if (isCallCommand(utterance)) ContactMode.CALL else ContactMode.WHATSAPP)
+                return
+            }
+            speak(MusicManager.handle(this, utterance) ?: "No entendí el comando. Repite o di cancelar")
+            return
+        }
+
+        when (prediction.label) {
+            "CALL_CONTACT" -> beginContactFlow(utterance, ContactMode.CALL)
+            "SEND_WHATSAPP" -> beginContactFlow(utterance, ContactMode.WHATSAPP)
+            "PLAY_MUSIC", "PAUSE_MUSIC", "NEXT_SONG", "PREVIOUS_SONG", "VOLUME_UP", "VOLUME_DOWN" ->
+                speak(MusicManager.handleIntent(this, prediction.label) ?: "No pude controlar el reproductor")
+            "TIME" -> {
+                val time = java.text.SimpleDateFormat("h:mm a", Locale("es", "CO")).format(java.util.Date())
+                speak("Son las $time")
+            }
+            "BATTERY" -> {
+                val battery = registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+                val level = battery?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+                val scale = battery?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
+                if (level >= 0 && scale > 0) speak("La batería está al ${(level * 100) / scale} por ciento")
+                else speak("No pude consultar la batería")
+            }
+            "NAVIGATION" -> speak("La navegación todavía no está disponible")
+            "CANCEL" -> speak("No hay una acción pendiente para cancelar")
+            "UNKNOWN" -> speak("Ese comando todavía no está disponible. Repite o di cancelar")
+            else -> speak("No entendí el comando. Repite o di cancelar")
+        }
+    }
+
+    private fun beginContactFlow(utterance: String, mode: ContactMode) {
+        val target = extractContactTarget(utterance, mode)
+        if (target.isNullOrBlank() || target in setOf("un contacto", "alguien", "contacto")) {
+            awaitingContactTargetMode = mode
+            speak(if (mode == ContactMode.CALL) "¿A quién quieres llamar?" else "¿A quién quieres enviar el WhatsApp?")
+            return
+        }
+        startContactLookup(target, mode)
+    }
+
+    private fun startContactLookup(target: String, mode: ContactMode) {
+        val normalizedTarget = target.trim().trimEnd('.', ',', '!', '?')
+        if (normalizedTarget.isBlank()) {
+            awaitingContactTargetMode = mode
+            speak(if (mode == ContactMode.CALL) "¿A quién quieres llamar?" else "¿A quién quieres enviar el WhatsApp?")
+            return
+        }
+        val command = if (mode == ContactMode.CALL) "llama a $normalizedTarget" else "envía un WhatsApp a $normalizedTarget"
+        pendingContactMode = mode
+        val needsContactPermission = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED
+        val needsCallPermission = mode == ContactMode.CALL && ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED
+        if (!needsContactPermission && !needsCallPermission) {
+            resolveContactCommand(command, mode)
+        } else {
+            pendingContactCommand = command
+            pendingDialNumber = null
+            pendingWhatsAppUri = null
+            contactPermissionActionVisible = true
+            updateNotification()
+            speak("Para buscar el contacto, detente y toca Permitir contactos en la notificación")
+        }
+    }
+
+    private fun extractContactTarget(utterance: String, mode: ContactMode): String? {
+        val pattern = if (mode == ContactMode.CALL) {
+            Regex("\\b(?:a|con)\\s+(.+)$", RegexOption.IGNORE_CASE)
+        } else {
+            Regex("\\b(?:a|para)\\s+(.+)$", RegexOption.IGNORE_CASE)
+        }
+        val target = pattern.find(utterance)?.groupValues?.getOrNull(1)
+            ?.replace(Regex("\\s+(por favor|porfa)$", RegexOption.IGNORE_CASE), "")
+            ?.trim()?.trimEnd('.', ',', '!', '?')
+        return target?.takeIf { it.isNotBlank() }
     }
 
     private fun startListening() {
@@ -315,6 +392,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         SecurityManager.dismiss()
         whatsAppManager.cancel()
         pendingContactCommand = null
+        pendingContactMode = null
+        awaitingContactTargetMode = null
         pendingContactChoices = emptyList()
         pendingContactIntent = null
         pendingDialNumber = null
@@ -399,13 +478,13 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             if (contactPermissionActionVisible) {
                 addAction(
                     android.R.drawable.ic_menu_info_details,
-                    if (isCallCommand(pendingContactCommand.orEmpty()) && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) "Permitir acceso" else "Permitir contactos",
+                    if (pendingContactMode == ContactMode.CALL && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) "Permitir acceso" else "Permitir contactos",
                     PendingIntent.getActivity(
                         this@VoiceCaptureService,
                         REQUEST_CONTACTS_PERMISSION,
                         Intent(this@VoiceCaptureService, MainActivity::class.java)
                             .setAction(MainActivity.ACTION_REQUEST_CONTACTS)
-                            .putExtra(MainActivity.EXTRA_REQUEST_CALL_PERMISSION, isCallCommand(pendingContactCommand.orEmpty()))
+                            .putExtra(MainActivity.EXTRA_REQUEST_CALL_PERMISSION, pendingContactMode == ContactMode.CALL)
                             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                     ),
@@ -450,8 +529,6 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private fun isCallCommand(utterance: String): Boolean = utterance.trim().lowercase(Locale.ROOT).startsWith("llama")
 
-    private fun isWhatsAppCommand(utterance: String): Boolean = utterance.contains("whatsapp", ignoreCase = true)
-
     private fun isCancellation(utterance: String): Boolean = utterance.trim().lowercase(Locale.ROOT) in
         setOf("cancelar", "cancela", "cancélalo", "cancelalo", "detener", "olvídalo", "olvidalo")
 
@@ -494,37 +571,39 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         callPermissionGranted = callPermission || ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
         updateNotification()
         val command = pendingContactCommand
+        val mode = pendingContactMode
         pendingContactCommand = null
         if (!granted || command == null) {
             pendingContactChoices = emptyList()
             pendingContactIntent = null
+            pendingContactMode = null
             speak("Sin permiso no puedo consultar contactos")
             return
         }
         if (command.startsWith(WHATSAPP_RECIPIENT_PERMISSION_PREFIX)) {
+            pendingContactMode = null
             resolveWhatsAppRecipient(command.removePrefix(WHATSAPP_RECIPIENT_PERMISSION_PREFIX))
         } else {
-            resolveContactCommand(command)
+            resolveContactCommand(command, mode ?: if (isCallCommand(command)) ContactMode.CALL else ContactMode.WHATSAPP)
         }
     }
 
-    private fun resolveContactCommand(command: String) {
-        val whatsappTarget = Regex(".*\\bwhatsapp\\s+(?:a|para)\\s+(.+)$", RegexOption.IGNORE_CASE)
-            .find(command)?.groupValues?.getOrNull(1)
-        val targetBeforeWhatsApp = Regex(".*\\b(?:a|para)\\s+(.+?)\\s+(?:por\\s+)?whatsapp\\b.*", RegexOption.IGNORE_CASE)
-            .find(command)?.groupValues?.getOrNull(1)
-        val callTarget = Regex("^llama(?:r)?(?: a)?\\s+(.+)$", RegexOption.IGNORE_CASE)
-            .find(command)?.groupValues?.getOrNull(1)
-        val target = (whatsappTarget ?: targetBeforeWhatsApp ?: callTarget).orEmpty().trim().trimEnd('.', ',', '!', '?')
+    private fun resolveContactCommand(command: String, mode: ContactMode) {
+        pendingContactMode = mode
+        val target = extractContactTarget(command, mode).orEmpty()
         if (target.isBlank()) {
-            speak("¿A qué contacto buscas?")
+            awaitingContactTargetMode = mode
+            speak(if (mode == ContactMode.CALL) "¿A quién quieres llamar?" else "¿A quién quieres enviar el WhatsApp?")
             return
         }
         serviceScope.launch {
             val aliases = runCatching { SettingsRepository(this@VoiceCaptureService).settings.first().aliases }.getOrDefault(emptyList())
             val result = withContext(Dispatchers.Main) { ContactsManager.resolve(this@VoiceCaptureService, target, aliases) }
             when (result) {
-                is ContactLookupResult.Unique -> handleResolvedContact(result.contact, command)
+                is ContactLookupResult.Unique -> {
+                    pendingContactMode = null
+                    handleResolvedContact(result.contact, mode)
+                }
                 is ContactLookupResult.Multiple -> {
                     pendingContactChoices = result.contacts
                     pendingContactIntent = command
@@ -552,10 +631,12 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 pendingContactChoices = emptyList()
                 val command = pendingContactIntent
                 pendingContactIntent = null
+                val mode = pendingContactMode
+                pendingContactMode = null
                 if (command == WHATSAPP_RECIPIENT_REVISION) {
                     whatsAppManager.replaceRecipient(matches.first())
                     confirmWhatsAppDraft()
-                } else if (command != null) handleResolvedContact(matches.first(), command)
+                } else if (command != null) handleResolvedContact(matches.first(), mode ?: if (isCallCommand(command)) ContactMode.CALL else ContactMode.WHATSAPP)
                 else speak("Seleccionaste a ${matches.first().displayName}")
             }
             else -> speak("No pude distinguir el contacto. Di el nombre y los últimos cuatro números")
@@ -597,8 +678,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    private fun handleResolvedContact(contact: ResolvedContact, command: String) {
-        if (isWhatsAppCommand(command)) {
+    private fun handleResolvedContact(contact: ResolvedContact, mode: ContactMode) {
+        if (mode == ContactMode.WHATSAPP) {
             if (WhatsAppManager.internationalDigits(contact.phoneNumber) == null) {
                 speak("El número de ${contact.displayName} debe incluir el código internacional")
             } else {
@@ -606,7 +687,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 whatsAppManager.begin(contact)
                 speak("Encontré a ${contact.displayName}. ¿Qué mensaje quieres enviarle?")
             }
-        } else if (isCallCommand(command)) {
+        } else {
             pendingWhatsAppUri = null
             pendingDialNumber = null
             SecurityManager.requestConfirmation(
@@ -625,8 +706,6 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 },
             )
             speak("Encontré a ${contact.displayName}. ¿Confirmas la llamada? Di sí para confirmar o cancelar")
-        } else {
-            speak("Encontré a ${contact.displayName}")
         }
     }
 
@@ -659,6 +738,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         tts?.stop()
         tts?.shutdown()
         tts = null
+        intentClassifier?.close()
+        intentClassifier = null
         serviceScope.cancel()
         if (wasRunning) VoiceSessionStatus.stopped()
         super.onDestroy()
@@ -686,3 +767,5 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         private const val WHATSAPP_RECIPIENT_PERMISSION_PREFIX = "__whatsapp_recipient_permission__:"
     }
 }
+
+private enum class ContactMode { CALL, WHATSAPP }

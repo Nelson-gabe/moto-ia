@@ -8,6 +8,29 @@ import android.view.KeyEvent
 import android.os.SystemClock
 
 object MusicManager {
+    /** Executes a classified media intent while retaining the existing system capability checks. */
+    fun handleIntent(context: Context, intent: String): String? {
+        val audio = context.getSystemService(AudioManager::class.java) ?: return null
+        return when (intent) {
+            "PLAY_MUSIC" -> {
+                sendMediaKey(audio, KeyEvent.KEYCODE_MEDIA_PLAY)
+                "Envié la orden de reproducir al reproductor"
+            }
+            "PAUSE_MUSIC" -> sendIfPlaying(context, audio, KeyEvent.KEYCODE_MEDIA_PAUSE, "No detecto música activa para pausar")
+            "NEXT_SONG" -> sendIfPlaying(context, audio, KeyEvent.KEYCODE_MEDIA_NEXT, "No detecto un reproductor activo")
+            "PREVIOUS_SONG" -> sendIfPlaying(context, audio, KeyEvent.KEYCODE_MEDIA_PREVIOUS, "No detecto un reproductor activo")
+            "VOLUME_UP" -> {
+                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, 0)
+                "Subí el volumen"
+            }
+            "VOLUME_DOWN" -> {
+                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, 0)
+                "Bajé el volumen"
+            }
+            else -> null
+        }
+    }
+
     /** Returns a short spoken response when the utterance is a supported music command. */
     fun handle(context: Context, utterance: String): String? {
         val command = utterance.lowercase().trim()

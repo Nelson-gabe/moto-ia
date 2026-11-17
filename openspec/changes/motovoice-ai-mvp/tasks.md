@@ -12,6 +12,7 @@
 - [x] 2.2 Implementar Foreground Service de tipo microphone iniciado desde actividad visible, notificación persistente y acción detener; verificar en pantalla bloqueada que la sesión iniciada continúe o informe su detención de forma fiel.
 - [x] 2.3 Integrar reconocimiento en español y TTS del sistema con estados explícitos de disponible, escuchando, procesando y error; verificar comandos hablados y que un fallo no ejecute acciones.
 - [x] 2.4 Implementar máquina de diálogo con cancelación, timeout, baja confianza y reglas de confirmación; verificar que silencio, negativa y ambigüedad nunca ejecuten una acción sensible.
+- [x] 2.5 Integrar el clasificador LSTM local con tokenizer alineado al entrenamiento, umbral de confianza y rutas de acción; verificar que las acciones sensibles sigan bajo confirmación explícita.
 
 ## 3. Audio Bluetooth y multimedia
 

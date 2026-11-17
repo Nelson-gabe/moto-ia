@@ -6,7 +6,7 @@ Esta carpeta contiene un dataset balanceado y un entrenamiento reproducible de u
 
 - `motovoice_dataset.csv`: 325 frases, 25 por intención; UTF-8 con encabezados `text,intent`.
 - `prepare_dataset.py`: reconstruye el CSV a partir del original de la raíz, elimina duplicados exactos y agrega las paráfrasis revisadas.
-- `train_rnn.py`: divide los datos de forma estratificada, entrena una LSTM, muestra reporte y matriz de confusión, y guarda el modelo Keras, TFLite y metadatos.
+- `train_rnn.py`: divide los datos de forma estratificada, entrena una LSTM, muestra reporte y matriz de confusión, guarda el modelo Keras/TFLite y metadatos, y copia automáticamente el modelo y tokenizer a `app/src/main/assets/`.
 - `requirements.txt`: dependencias del entrenamiento.
 
 ## Preparar y entrenar
