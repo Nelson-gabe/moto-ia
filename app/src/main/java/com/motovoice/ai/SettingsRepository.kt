@@ -14,7 +14,12 @@ private val Context.motoVoiceDataStore by preferencesDataStore(name = "motovoice
 private const val DEFAULT_WAKE_PHRASE_ONE = "Hola Moto"
 private const val DEFAULT_WAKE_PHRASE_TWO = "Oye Moto"
 
-data class ContactAlias(val nickname: String, val contactName: String)
+data class ContactAlias(
+    val nickname: String,
+    val contactName: String,
+    val contactId: Long? = null,
+    val phoneNumber: String? = null,
+)
 
 data class AssistantSettings(
     val safeMode: Boolean = true,
@@ -55,15 +60,15 @@ class SettingsRepository(context: Context) {
         }
     }
 
-    suspend fun saveAlias(nickname: String, contactName: String) {
+    suspend fun saveAlias(nickname: String, contact: ResolvedContact) {
         val cleanNickname = nickname.trim()
-        val cleanContact = contactName.trim()
-        if (cleanNickname.isBlank() || cleanContact.isBlank()) return
+        val cleanContact = contact.displayName.trim()
+        if (cleanNickname.isBlank() || cleanContact.isBlank() || contact.id <= 0L || contact.phoneNumber.isBlank()) return
 
         dataStore.edit { preferences ->
             val current = decodeAliases(preferences[ALIASES])
             val updated = current.filterNot { it.nickname.equals(cleanNickname, ignoreCase = true) } +
-                ContactAlias(cleanNickname, cleanContact)
+                ContactAlias(cleanNickname, cleanContact, contact.id, contact.phoneNumber)
             preferences[ALIASES] = encodeAliases(updated)
         }
     }
@@ -84,8 +89,10 @@ class SettingsRepository(context: Context) {
                 val item = array.getJSONObject(index)
                 val nickname = item.optString("nickname").trim()
                 val contactName = item.optString("contactName").trim()
+                val contactId = item.optLong("contactId").takeIf { it > 0L }
+                val phoneNumber = item.optString("phoneNumber").trim().takeIf { it.isNotEmpty() }
                 if (nickname.isNotEmpty() && contactName.isNotEmpty()) {
-                    add(ContactAlias(nickname, contactName))
+                    add(ContactAlias(nickname, contactName, contactId, phoneNumber))
                 }
             }
         }
@@ -93,7 +100,10 @@ class SettingsRepository(context: Context) {
 
     private fun encodeAliases(aliases: List<ContactAlias>): String = JSONArray().apply {
         aliases.sortedBy { it.nickname.lowercase() }.forEach { alias ->
-            put(JSONObject().put("nickname", alias.nickname).put("contactName", alias.contactName))
+                put(JSONObject().put("nickname", alias.nickname)
+                    .put("contactName", alias.contactName)
+                    .put("contactId", alias.contactId)
+                    .put("phoneNumber", alias.phoneNumber))
         }
     }.toString()
 

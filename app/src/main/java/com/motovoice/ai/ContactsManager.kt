@@ -25,12 +25,52 @@ sealed interface ContactLookupResult {
 }
 
 object ContactsManager {
+    /** Lists phone numbers for a local contact picker. The address book remains on device. */
+    fun listPhoneContacts(context: Context): List<ResolvedContact> {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+            return emptyList()
+        }
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+            ContactsContract.CommonDataKinds.Phone.NUMBER,
+        )
+        return runCatching {
+            context.contentResolver.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                projection,
+                null,
+                null,
+                ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " COLLATE NOCASE ASC",
+            )?.use { cursor ->
+                buildList {
+                    val idColumn = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.CONTACT_ID)
+                    val nameColumn = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+                    val numberColumn = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+                    val seen = mutableSetOf<String>()
+                    while (cursor.moveToNext() && size < MAX_PICKER_CONTACTS) {
+                        val id = cursor.getLong(idColumn)
+                        val name = cursor.getString(nameColumn).orEmpty().trim()
+                        val number = cursor.getString(numberColumn).orEmpty().trim()
+                        if (id > 0L && name.isNotEmpty() && number.isNotEmpty() && seen.add("$id|$number")) {
+                            add(ResolvedContact(id, name, number))
+                        }
+                    }
+                }
+            }.orEmpty()
+        }.getOrNull().orEmpty()
+    }
+
     /** Searches only on demand and keeps the phone's address book on device. */
     fun resolve(context: Context, spokenName: String, aliases: List<ContactAlias> = emptyList()): ContactLookupResult {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
             return ContactLookupResult.PermissionRequired
         }
-        val target = aliases.firstOrNull { normalize(it.nickname) == normalize(spokenName) }?.contactName ?: spokenName
+        val alias = aliases.firstOrNull { normalize(it.nickname) == normalize(spokenName) }
+        if (alias?.contactId != null && alias.phoneNumber != null) {
+            return resolveSelected(context, alias.contactId, alias.phoneNumber)
+        }
+        val target = alias?.contactName ?: spokenName
         val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_FILTER_URI, Uri.encode(target))
         val projection = arrayOf(
             ContactsContract.Contacts._ID,
@@ -64,6 +104,33 @@ object ContactsManager {
         }
     }
 
+    private fun resolveSelected(context: Context, contactId: Long, savedNumber: String): ContactLookupResult {
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+            ContactsContract.CommonDataKinds.Phone.NUMBER,
+        )
+        val selection = "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?"
+        val currentNumbers = runCatching {
+            context.contentResolver.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                projection,
+                selection,
+                arrayOf(contactId.toString()),
+                null,
+            )?.use { cursor ->
+                buildList {
+                    while (cursor.moveToNext()) add(
+                        ResolvedContact(contactId, cursor.getString(0).orEmpty(), cursor.getString(1).orEmpty()),
+                    )
+                }
+            }
+        }.getOrNull().orEmpty()
+        val savedDigits = savedNumber.filter(Char::isDigit)
+        val exactSavedNumber = currentNumbers.firstOrNull { it.phoneNumber.filter(Char::isDigit) == savedDigits }
+        val selected = exactSavedNumber ?: currentNumbers.singleOrNull()
+        return selected?.let(ContactLookupResult::Unique) ?: ContactLookupResult.NotFound
+    }
+
     private fun firstPhone(context: Context, contactId: Long): String? {
         val projection = arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER)
         val selection = "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?"
@@ -83,6 +150,7 @@ object ContactsManager {
         .replace(Regex("\\s+"), " ")
 
     private const val MAX_MATCHES = 8
+    private const val MAX_PICKER_CONTACTS = 2_000
 }
 
 object ContactPermissionRequest {

@@ -27,10 +27,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -50,6 +53,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -85,6 +89,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val Ink = Color(0xFF080B11)
 private val Panel = Color(0xFF111722)
@@ -153,13 +159,37 @@ private fun MotoVoiceApp() {
     }
     var pendingVoiceStart by rememberSaveable { mutableStateOf(false) }
     var showContactsRationale by rememberSaveable { mutableStateOf(false) }
+    var showContactsSettingsPrompt by rememberSaveable { mutableStateOf(false) }
     var showCallRationale by rememberSaveable { mutableStateOf(false) }
+    var showCallSettingsPrompt by rememberSaveable { mutableStateOf(false) }
+    var showPhoneStateRationale by rememberSaveable { mutableStateOf(false) }
     var pendingCallPermissionPrompt by rememberSaveable { mutableStateOf(false) }
+    var pendingContactPermissionForVoice by rememberSaveable { mutableStateOf(false) }
+    var hasShownContactPermissionIntro by rememberSaveable { mutableStateOf(false) }
+    var hasShownCallPermissionIntro by rememberSaveable { mutableStateOf(false) }
+    var hasShownPhoneStateIntro by rememberSaveable { mutableStateOf(false) }
+    var permissionPromptRefresh by rememberSaveable { mutableStateOf(0) }
+    var phoneContacts by remember { mutableStateOf(emptyList<ResolvedContact>()) }
     var hasContactsPermission by rememberSaveable {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED)
     }
     var hasCallPermission by rememberSaveable {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED)
+    }
+    var hasPhoneStatePermission by rememberSaveable {
+        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED)
+    }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                hasContactsPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+                hasCallPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+                hasPhoneStatePermission = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     fun sendContactPermissionResult(contactsGranted: Boolean, callGranted: Boolean) {
         context.startService(
@@ -171,21 +201,94 @@ private fun MotoVoiceApp() {
     }
     val callPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         hasCallPermission = granted
-        sendContactPermissionResult(hasContactsPermission, granted)
+        if (granted) assistantStatus = "Permiso para llamadas directas activado"
+        else assistantStatus = "Llamadas directas no autorizadas · se ofrecerá el marcador"
+        if (!granted && context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                .getBoolean("calls_permission_requested_once", false) &&
+            (context as? androidx.activity.ComponentActivity)
+                ?.shouldShowRequestPermissionRationale(Manifest.permission.CALL_PHONE) == false
+        ) showCallSettingsPrompt = true
+        if (pendingContactPermissionForVoice) {
+            pendingContactPermissionForVoice = false
+            sendContactPermissionResult(hasContactsPermission, granted)
+        }
+        permissionPromptRefresh++
+    }
+    val phoneStatePermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        hasPhoneStatePermission = granted
+        context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+            .edit().putBoolean("call_state_intro_seen", true).apply()
+        assistantStatus = if (granted) "Reactivación automática tras llamadas activada" else "Sin permiso para detectar el fin de llamadas"
     }
     val contactsPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         hasContactsPermission = granted
-        if (!granted) sendContactPermissionResult(false, false)
-        else if (pendingCallPermissionPrompt && !hasCallPermission) showCallRationale = true
-        else sendContactPermissionResult(true, hasCallPermission)
+        if (granted) assistantStatus = "Contactos permitidos"
+        else assistantStatus = "Sin permiso de contactos · habilítalo para llamar o preparar WhatsApp"
+        if (!granted && context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                .getBoolean("contacts_permission_requested_once", false) &&
+            (context as? androidx.activity.ComponentActivity)
+                ?.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) == false
+        ) showContactsSettingsPrompt = true
+        if (pendingContactPermissionForVoice) {
+            pendingContactPermissionForVoice = false
+            if (!granted) sendContactPermissionResult(false, false)
+            else if (pendingCallPermissionPrompt && !hasCallPermission) showCallRationale = true
+            else sendContactPermissionResult(true, hasCallPermission)
+        }
+    }
+    fun requestContactsPermission() {
+        val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+        val activity = context as? androidx.activity.ComponentActivity
+        if (prefs.getBoolean("contacts_permission_requested_once", false) &&
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) == false
+        ) {
+            showContactsSettingsPrompt = true
+        } else {
+            showContactsRationale = true
+        }
+    }
+    fun requestCallPermission() {
+        val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+        val activity = context as? androidx.activity.ComponentActivity
+        if (prefs.getBoolean("calls_permission_requested_once", false) &&
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.CALL_PHONE) == false
+        ) {
+            showCallSettingsPrompt = true
+        } else {
+            showCallRationale = true
+        }
+    }
+    LaunchedEffect(hasContactsPermission, hasCallPermission, hasPhoneStatePermission, permissionPromptRefresh) {
+        phoneContacts = if (hasContactsPermission) {
+            withContext(Dispatchers.IO) { ContactsManager.listPhoneContacts(context) }
+        } else emptyList()
+        if (!hasContactsPermission && !hasShownContactPermissionIntro) {
+            hasShownContactPermissionIntro = true
+            val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("contacts_intro_seen", false)) showContactsRationale = true
+        }
+        if (hasContactsPermission && !hasCallPermission && !hasShownCallPermissionIntro) {
+            hasShownCallPermissionIntro = true
+            val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("calls_intro_seen", false)) requestCallPermission()
+        }
+        else if (hasContactsPermission && !hasPhoneStatePermission && !hasShownPhoneStateIntro) {
+            hasShownPhoneStateIntro = true
+            val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+            if (!prefs.getBoolean("call_state_intro_seen", false)) showPhoneStateRationale = true
+        }
     }
     LaunchedEffect(contactPermissionRequest) {
         if (!contactPermissionRequest.active) return@LaunchedEffect
         pendingCallPermissionPrompt = contactPermissionRequest.callPermissionNeeded
+        pendingContactPermissionForVoice = true
         ContactPermissionRequest.consume()
-        if (!hasContactsPermission) showContactsRationale = true
+        if (!hasContactsPermission) requestContactsPermission()
         else if (pendingCallPermissionPrompt && !hasCallPermission) showCallRationale = true
-        else sendContactPermissionResult(true, hasCallPermission)
+        else {
+            pendingContactPermissionForVoice = false
+            sendContactPermissionResult(true, hasCallPermission)
+        }
     }
 
     fun startVoiceService() {
@@ -275,6 +378,7 @@ private fun MotoVoiceApp() {
                 safeMode = settings.safeMode,
                 hasMicrophonePermission = hasMicrophonePermission,
                 audioRoute = audioRoute,
+                downloadProgress = session.downloadProgress,
                 modifier = Modifier.padding(innerPadding),
                 onToggle = {
                     if (session.isActive) {
@@ -291,6 +395,8 @@ private fun MotoVoiceApp() {
                 safeMode = settings.safeMode,
                 pauseForDirections = settings.pauseForDirections,
                 aliases = settings.aliases,
+                contacts = phoneContacts,
+                hasContactsPermission = hasContactsPermission,
                 wakePhraseOne = settings.wakePhraseOne,
                 wakePhraseTwo = settings.wakePhraseTwo,
                 audioRoute = audioRoute,
@@ -298,8 +404,9 @@ private fun MotoVoiceApp() {
                 onSafeModeChange = { enabled -> coroutineScope.launch { settingsRepository.setSafeMode(enabled) } },
                 onPauseForDirectionsChange = { enabled -> coroutineScope.launch { settingsRepository.setPauseForDirections(enabled) } },
                 onSaveWakePhrases = { first, second -> coroutineScope.launch { settingsRepository.saveWakePhrases(first, second) } },
-                onSaveAlias = { nickname, contactName -> coroutineScope.launch { settingsRepository.saveAlias(nickname, contactName) } },
+                onSaveAlias = { nickname, contact -> coroutineScope.launch { settingsRepository.saveAlias(nickname, contact) } },
                 onRemoveAlias = { nickname -> coroutineScope.launch { settingsRepository.removeAlias(nickname) } },
+                onRequestContactsPermission = { requestContactsPermission() },
             )
         }
     }
@@ -357,21 +464,64 @@ private fun MotoVoiceApp() {
 
     if (showContactsRationale) {
         AlertDialog(
-            onDismissRequest = { showContactsRationale = false },
+            onDismissRequest = {
+                showContactsRationale = false
+                context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                    .edit().putBoolean("contacts_intro_seen", true).apply()
+                if (pendingContactPermissionForVoice) {
+                    pendingContactPermissionForVoice = false
+                    sendContactPermissionResult(false, false)
+                }
+            },
             containerColor = PanelRaised,
             title = { Text("Acceso a contactos", color = TextPrimary) },
-            text = { Text("MotoVoice buscará solo el nombre solicitado en tus contactos del teléfono. La agenda no se envía a ningún servicio.", color = TextMuted) },
+            text = { Text("MotoVoice necesita leer tus contactos para que los selecciones al crear apodos y para preparar llamadas o WhatsApp. La agenda permanece en el teléfono. Puedes seguir usando la música si eliges Ahora no.", color = TextMuted) },
             confirmButton = {
                 TextButton(onClick = {
                     showContactsRationale = false
-                    contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                    val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                    val hasRequestedBefore = prefs.getBoolean("contacts_permission_requested_once", false)
+                    val activity = context as? androidx.activity.ComponentActivity
+                    prefs.edit().putBoolean("contacts_intro_seen", true).apply()
+                    if (hasRequestedBefore && activity?.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) == false) {
+                        showContactsSettingsPrompt = true
+                    } else {
+                        prefs.edit().putBoolean("contacts_permission_requested_once", true).apply()
+                        contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                    }
                 }) { Text("Continuar", color = ElectricBlue) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showContactsRationale = false
-                    sendContactPermissionResult(false, false)
+                    context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                        .edit().putBoolean("contacts_intro_seen", true).apply()
+                    if (pendingContactPermissionForVoice) {
+                        pendingContactPermissionForVoice = false
+                        sendContactPermissionResult(false, false)
+                    }
                 }) { Text("Ahora no", color = TextMuted) }
+            },
+        )
+    }
+
+    if (showContactsSettingsPrompt) {
+        AlertDialog(
+            onDismissRequest = { showContactsSettingsPrompt = false },
+            containerColor = PanelRaised,
+            title = { Text("Habilitar contactos", color = TextPrimary) },
+            text = { Text("Android no permite volver a mostrar el permiso. Abre los ajustes de MotoVoice y activa Contactos para usar apodos, llamadas y WhatsApp.", color = TextMuted) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showContactsSettingsPrompt = false
+                    context.startActivity(Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:${context.packageName}"),
+                    ))
+                }) { Text("Abrir ajustes", color = ElectricBlue) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showContactsSettingsPrompt = false }) { Text("Ahora no", color = TextMuted) }
             },
         )
     }
@@ -380,21 +530,92 @@ private fun MotoVoiceApp() {
         AlertDialog(
             onDismissRequest = {
                 showCallRationale = false
-                sendContactPermissionResult(hasContactsPermission, false)
+                context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                    .edit().putBoolean("calls_intro_seen", true).apply()
+                if (pendingContactPermissionForVoice) {
+                    pendingContactPermissionForVoice = false
+                    sendContactPermissionResult(hasContactsPermission, false)
+                }
+                permissionPromptRefresh++
             },
             containerColor = PanelRaised,
-            title = { Text("Permitir llamadas", color = TextPrimary) },
-            text = { Text("Tras tu confirmación verbal, MotoVoice puede solicitar la llamada a Android. Si no concedes este permiso, abrirá el marcador para que completes la llamada.", color = TextMuted) },
+            title = { Text("Llamadas directas", color = TextPrimary) },
+            text = { Text("MotoVoice solicita este permiso al abrir la app para evitar interrumpir el flujo de voz después. Cada llamada seguirá necesitando tu confirmación verbal. Si no lo concedes, la app ofrecerá el marcador.", color = TextMuted) },
             confirmButton = {
                 TextButton(onClick = {
                     showCallRationale = false
-                    callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
+                    val prefs = context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                    val hasRequestedBefore = prefs.getBoolean("calls_permission_requested_once", false)
+                    val activity = context as? androidx.activity.ComponentActivity
+                    prefs.edit().putBoolean("calls_intro_seen", true).apply()
+                    if (hasRequestedBefore && activity?.shouldShowRequestPermissionRationale(Manifest.permission.CALL_PHONE) == false) {
+                        showCallSettingsPrompt = true
+                    } else {
+                        prefs.edit().putBoolean("calls_permission_requested_once", true).apply()
+                        callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
+                    }
                 }) { Text("Continuar", color = ElectricBlue) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showCallRationale = false
-                    sendContactPermissionResult(hasContactsPermission, false)
+                    context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                        .edit().putBoolean("calls_intro_seen", true).apply()
+                    if (pendingContactPermissionForVoice) {
+                        pendingContactPermissionForVoice = false
+                        sendContactPermissionResult(hasContactsPermission, false)
+                    }
+                    permissionPromptRefresh++
+                }) { Text("Ahora no", color = TextMuted) }
+            },
+        )
+    }
+
+    if (showCallSettingsPrompt) {
+        AlertDialog(
+            onDismissRequest = { showCallSettingsPrompt = false },
+            containerColor = PanelRaised,
+            title = { Text("Habilitar llamadas directas", color = TextPrimary) },
+            text = { Text("Android ya no muestra el permiso. Abre los ajustes de MotoVoice y activa Teléfono. Si lo dejas desactivado, después de confirmar la llamada se abrirá el marcador.", color = TextMuted) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showCallSettingsPrompt = false
+                    context.startActivity(Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:${context.packageName}"),
+                    ))
+                }) { Text("Abrir ajustes", color = ElectricBlue) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCallSettingsPrompt = false }) { Text("Ahora no", color = TextMuted) }
+            },
+        )
+    }
+
+    if (showPhoneStateRationale) {
+        AlertDialog(
+            onDismissRequest = {
+                showPhoneStateRationale = false
+                context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                    .edit().putBoolean("call_state_intro_seen", true).apply()
+            },
+            containerColor = PanelRaised,
+            title = { Text("Reactivar después de una llamada", color = TextPrimary) },
+            text = { Text("MotoVoice necesita conocer solo si hay una llamada activa o si terminó para volver a escuchar automáticamente. No lee números, historial ni contenido de llamadas.", color = TextMuted) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showPhoneStateRationale = false
+                    context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                        .edit().putBoolean("call_state_intro_seen", true).apply()
+                    phoneStatePermissionLauncher.launch(Manifest.permission.READ_PHONE_STATE)
+                }) { Text("Continuar", color = ElectricBlue) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showPhoneStateRationale = false
+                    context.getSharedPreferences("motovoice_permissions", android.content.Context.MODE_PRIVATE)
+                        .edit().putBoolean("call_state_intro_seen", true).apply()
+                    assistantStatus = "La reactivación automática requiere el permiso Estado del teléfono"
                 }) { Text("Ahora no", color = TextMuted) }
             },
         )
@@ -409,6 +630,7 @@ private fun DrivingHome(
     safeMode: Boolean,
     hasMicrophonePermission: Boolean,
     audioRoute: AudioRouteState,
+    downloadProgress: Float?,
     modifier: Modifier = Modifier,
     onToggle: () -> Unit,
 ) {
@@ -422,7 +644,7 @@ private fun DrivingHome(
     ) {
         Header(safeMode)
         Spacer(Modifier.height(20.dp))
-        StatusBadge(status = status, active = isActive)
+        StatusBadge(status = status, active = isActive, downloadProgress = downloadProgress)
         Spacer(Modifier.height(10.dp))
         Text(
             text = if (isActive) "Modo conducción activo" else "Tu voz, tu camino.",
@@ -518,17 +740,40 @@ private fun Header(safeMode: Boolean) {
 }
 
 @Composable
-private fun StatusBadge(status: String, active: Boolean) {
-    Row(
+private fun StatusBadge(status: String, active: Boolean, downloadProgress: Float?) {
+    Column(
         modifier = Modifier
-            .clip(CircleShape)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
             .background(if (active) Color(0xFF10271F) else Panel)
-            .padding(horizontal = 13.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(horizontal = 13.dp, vertical = 10.dp),
     ) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(if (active) NeonGreen else TextMuted))
-        Spacer(Modifier.width(8.dp))
-        Text(status, color = if (active) NeonGreen else TextMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(7.dp).clip(CircleShape).background(if (active) NeonGreen else TextMuted))
+            Spacer(Modifier.width(8.dp))
+            Text(status, color = if (active) NeonGreen else TextMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        }
+        if (downloadProgress != null) {
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (downloadProgress < 0f) {
+                    LinearProgressIndicator(
+                        modifier = Modifier.weight(1f),
+                        color = ElectricBlue,
+                        trackColor = PanelRaised,
+                    )
+                    Text("…", color = TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 8.dp))
+                } else {
+                    LinearProgressIndicator(
+                        progress = { downloadProgress.coerceIn(0f, 1f) },
+                        modifier = Modifier.weight(1f),
+                        color = ElectricBlue,
+                        trackColor = PanelRaised,
+                    )
+                    Text("${(downloadProgress * 100).toInt()}%", color = TextPrimary, fontSize = 12.sp, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+        }
     }
 }
 
@@ -632,6 +877,8 @@ private fun SettingsHome(
     safeMode: Boolean,
     pauseForDirections: Boolean,
     aliases: List<ContactAlias>,
+    contacts: List<ResolvedContact>,
+    hasContactsPermission: Boolean,
     wakePhraseOne: String,
     wakePhraseTwo: String,
     audioRoute: AudioRouteState,
@@ -639,11 +886,14 @@ private fun SettingsHome(
     onSafeModeChange: (Boolean) -> Unit,
     onPauseForDirectionsChange: (Boolean) -> Unit,
     onSaveWakePhrases: (String, String) -> Unit,
-    onSaveAlias: (String, String) -> Unit,
+    onSaveAlias: (String, ResolvedContact) -> Unit,
     onRemoveAlias: (String) -> Unit,
+    onRequestContactsPermission: () -> Unit,
 ) {
     var nickname by rememberSaveable { mutableStateOf("") }
-    var contactName by rememberSaveable { mutableStateOf("") }
+    var selectedContact by remember { mutableStateOf<ResolvedContact?>(null) }
+    var selectedLegacyContactName by rememberSaveable { mutableStateOf<String?>(null) }
+    var showContactPicker by rememberSaveable { mutableStateOf(false) }
     var editableWakePhraseOne by rememberSaveable(wakePhraseOne) { mutableStateOf(wakePhraseOne) }
     var editableWakePhraseTwo by rememberSaveable(wakePhraseTwo) { mutableStateOf(wakePhraseTwo) }
     Column(
@@ -679,7 +929,7 @@ private fun SettingsHome(
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
         )
         Spacer(Modifier.height(10.dp))
-        SettingInfoRow("Contactos", "Se solicitarán al iniciar una llamada o mensaje")
+        SettingInfoRow("Contactos", "Permiso solicitado al abrir la app · agenda local")
         Spacer(Modifier.height(24.dp))
         SettingSectionTitle("VOZ", Icons.Rounded.Mic)
         SettingInfoRow("Idioma", "Español · motor del dispositivo")
@@ -717,7 +967,7 @@ private fun SettingsHome(
         Text("La escucha de activación usa un modelo español local. La primera vez necesita Internet para descargarlo (39 MB); después procesa el audio en el teléfono. Di la frase y luego el comando.", color = TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
         Spacer(Modifier.height(24.dp))
         SettingSectionTitle("APODOS DE CONTACTOS", Icons.Rounded.Headphones)
-        Text("Relaciona una forma corta de llamar a alguien con el nombre guardado en tus contactos.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
+        Text("Elige una persona de tu agenda y asígnale un apodo para encontrarla fácilmente por voz.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             value = nickname,
@@ -728,22 +978,28 @@ private fun SettingsHome(
             shape = RoundedCornerShape(14.dp),
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            value = contactName,
-            onValueChange = { contactName = it },
-            label = { Text("Nombre como aparece en contactos") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+        Button(
+            onClick = {
+                if (hasContactsPermission) showContactPicker = true else onRequestContactsPermission()
+            },
             shape = RoundedCornerShape(14.dp),
-        )
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF103C4A)),
+        ) {
+            Text(if (hasContactsPermission) "Elegir de mis contactos" else "Permitir acceso a contactos", color = ElectricBlue)
+        }
+        val displayedContact = selectedContact?.let { "${it.displayName} · ${it.phoneNumber}" }
+            ?: selectedLegacyContactName?.let { "$it · vuelve a elegirlo para vincularlo" }
+            ?: "Ningún contacto seleccionado"
+        Text(displayedContact, color = if (selectedContact != null) TextPrimary else TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
         Spacer(Modifier.height(10.dp))
         Button(
             onClick = {
-                onSaveAlias(nickname, contactName)
+                selectedContact?.let { onSaveAlias(nickname, it) }
                 nickname = ""
-                contactName = ""
+                selectedContact = null
+                selectedLegacyContactName = null
             },
-            enabled = nickname.isNotBlank() && contactName.isNotBlank(),
+            enabled = nickname.isNotBlank() && selectedContact != null,
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF103C4A)),
         ) {
@@ -759,7 +1015,10 @@ private fun SettingsHome(
                         .background(Panel)
                         .clickable {
                             nickname = alias.nickname
-                            contactName = alias.contactName
+                            selectedContact = contacts.firstOrNull {
+                                it.id == alias.contactId && (alias.phoneNumber == null || it.phoneNumber == alias.phoneNumber)
+                            }
+                            selectedLegacyContactName = if (selectedContact == null) alias.contactName else null
                         }
                         .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -779,8 +1038,43 @@ private fun SettingsHome(
                 Spacer(Modifier.height(8.dp))
             }
         }
+        if (!hasContactsPermission) {
+            Spacer(Modifier.height(8.dp))
+            Text("Concede el permiso de contactos para elegir a quién asociar cada apodo.", color = TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
+        }
         Spacer(Modifier.height(24.dp))
-        Text("Los permisos se pedirán cuando una función los necesite.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
+        Text("Los apodos se guardan localmente y quedan vinculados al número seleccionado.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
+    }
+
+    if (showContactPicker) {
+        AlertDialog(
+            onDismissRequest = { showContactPicker = false },
+            containerColor = PanelRaised,
+            title = { Text("Selecciona un contacto", color = TextPrimary) },
+            text = {
+                if (contacts.isEmpty()) {
+                    Text("No hay contactos con teléfono para mostrar.", color = TextMuted)
+                } else {
+                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                        items(contacts, key = { "${it.id}:${it.phoneNumber}" }) { contact ->
+                            Column(
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    selectedContact = contact
+                                    selectedLegacyContactName = null
+                                    showContactPicker = false
+                                }.padding(vertical = 10.dp, horizontal = 4.dp),
+                            ) {
+                                Text(contact.displayName, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(contact.phoneNumber, color = TextMuted, fontSize = 12.sp, modifier = Modifier.padding(top = 3.dp))
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showContactPicker = false }) { Text("Cerrar", color = ElectricBlue) }
+            },
+        )
     }
 }
 

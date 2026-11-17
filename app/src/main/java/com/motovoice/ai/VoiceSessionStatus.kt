@@ -8,6 +8,7 @@ data class VoiceSessionUiState(
     val isActive: Boolean = false,
     val message: String = "Asistente detenido",
     val phase: VoicePhase = VoicePhase.STOPPED,
+    val downloadProgress: Float? = null,
 )
 
 enum class VoicePhase { STOPPED, AVAILABLE, LISTENING, PROCESSING, SPEAKING, ERROR }
@@ -20,11 +21,12 @@ object VoiceSessionStatus {
         update(VoicePhase.AVAILABLE, "Motor de voz disponible")
     }
 
-    fun update(phase: VoicePhase, message: String) {
+    fun update(phase: VoicePhase, message: String, downloadProgress: Float? = null) {
         mutableState.value = VoiceSessionUiState(
             isActive = phase != VoicePhase.STOPPED && phase != VoicePhase.ERROR,
             message = message,
             phase = phase,
+            downloadProgress = downloadProgress,
         )
     }
 

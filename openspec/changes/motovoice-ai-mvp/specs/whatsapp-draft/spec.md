@@ -13,6 +13,10 @@ La aplicación SHALL resolver destinatarios desde contactos autorizados y apodos
 - **WHEN** el usuario pide enviar un WhatsApp y existe una coincidencia única con número en formato internacional válido
 - **THEN** la aplicación confirma verbalmente el destinatario y solicita el contenido del mensaje
 
+#### Scenario: Destinatario guardado como apodo
+- **WHEN** el usuario dicta un apodo vinculado desde Ajustes a un contacto seleccionado de la agenda
+- **THEN** la aplicación usa el identificador y número guardados para seleccionar ese destinatario exacto, aunque existan nombres similares o emojis
+
 #### Scenario: Destinatario ambiguo
 - **WHEN** hay varias coincidencias de contacto para el nombre dicho
 - **THEN** la aplicación enumera opciones breves y no crea un borrador hasta que el usuario elija una inequívocamente

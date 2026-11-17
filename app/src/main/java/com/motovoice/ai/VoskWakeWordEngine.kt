@@ -12,6 +12,7 @@ import org.vosk.android.SpeechService
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -24,6 +25,7 @@ internal class VoskWakeWordEngine(
     private val phrases: List<String>,
     private val onWake: () -> Unit,
     private val onStatus: (String) -> Unit,
+    private val onDownloadProgress: (Long, Long?) -> Unit,
     private val onError: (String) -> Unit,
 ) {
     private val appContext = context.applicationContext
@@ -41,6 +43,7 @@ internal class VoskWakeWordEngine(
             try {
                 val modelPath = ensureModel()
                 if (stopped) return@execute
+                mainHandler.post { if (!stopped) onStatus("Cargando modelo español en el teléfono…") }
                 val loadedModel = Model(modelPath.absolutePath)
                 model = loadedModel
                 val grammarPhrases = phrases
@@ -117,14 +120,41 @@ internal class VoskWakeWordEngine(
         val temporaryDirectory = File(appContext.filesDir, "$MODEL_DIRECTORY.tmp")
         zipFile.delete()
         deleteRecursively(temporaryDirectory)
-        onStatus("Descargando modelo español local (39 MB)…")
-        val connection = URL(MODEL_URL).openConnection().apply {
+        onStatus("Descargando paquete español…")
+        val connection = (URL(MODEL_URL).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
-            readTimeout = 60_000
+            readTimeout = 120_000
+            instanceFollowRedirects = true
         }
-        connection.getInputStream().use { input ->
-            FileOutputStream(zipFile).use { output -> input.copyTo(output) }
+        try {
+            val responseCode = connection.responseCode
+            require(responseCode == HttpURLConnection.HTTP_OK) { "El servidor respondió HTTP $responseCode" }
+            val totalBytes = connection.contentLengthLong.takeIf { it > 0L }
+            var downloadedBytes = 0L
+            var lastReportedAt = 0L
+            connection.inputStream.use { input ->
+                FileOutputStream(zipFile).use { output ->
+                    val buffer = ByteArray(DOWNLOAD_BUFFER_SIZE)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                        downloadedBytes += count
+                        val now = System.currentTimeMillis()
+                        if (now - lastReportedAt >= PROGRESS_UPDATE_INTERVAL_MS || downloadedBytes == totalBytes) {
+                            onDownloadProgress(downloadedBytes, totalBytes)
+                            lastReportedAt = now
+                        }
+                    }
+                }
+            }
+            if (totalBytes != null && downloadedBytes != totalBytes) {
+                throw java.io.IOException("Descarga incompleta: llegaron $downloadedBytes de $totalBytes bytes")
+            }
+        } finally {
+            connection.disconnect()
         }
+        onStatus("Descarga completa · instalando paquete español…")
         temporaryDirectory.mkdirs()
         ZipInputStream(BufferedInputStream(zipFile.inputStream())).use { zip ->
             while (true) {
@@ -193,5 +223,7 @@ internal class VoskWakeWordEngine(
         private const val MODEL_DIRECTORY = "vosk-model-small-es-0.42"
         private const val MODEL_URL = "https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip"
         private const val SAMPLE_RATE = 16_000.0f
+        private const val DOWNLOAD_BUFFER_SIZE = 64 * 1024
+        private const val PROGRESS_UPDATE_INTERVAL_MS = 250L
     }
 }

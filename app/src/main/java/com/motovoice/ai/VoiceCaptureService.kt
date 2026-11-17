@@ -50,6 +50,10 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private var awaitingContactTargetMode: ContactMode? = null
     private var contactPermissionActionVisible = false
     private var callPermissionGranted = false
+    private var callStateMonitorAvailable = false
+    private var waitingForCallReturn = false
+    private var sawCallActiveState = false
+    private var phoneCallStateMonitor: PhoneCallStateMonitor? = null
     private var pendingContactChoices: List<ResolvedContact> = emptyList()
     private var pendingContactIntent: String? = null
     private var pendingDialNumber: String? = null
@@ -96,6 +100,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, serviceType)
             started = true
             VoiceSessionStatus.started()
+            startPhoneCallStateMonitor()
             initializeRecognizer()
         } catch (_: SecurityException) {
             VoiceSessionStatus.stopped("Android no permitió iniciar el micrófono")
@@ -104,6 +109,55 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             VoiceSessionStatus.stopped("No se pudo iniciar el servicio de voz")
             stopSelf()
         }
+    }
+
+    private fun startPhoneCallStateMonitor() {
+        phoneCallStateMonitor?.stop()
+        val monitor = PhoneCallStateMonitor(this, ::onPhoneCallStateChanged)
+        callStateMonitorAvailable = monitor.start()
+        phoneCallStateMonitor = monitor.takeIf { callStateMonitorAvailable }
+    }
+
+    private fun onPhoneCallStateChanged(state: Int) {
+        if (!started || !waitingForCallReturn) return
+        if (state != android.telephony.TelephonyManager.CALL_STATE_IDLE) {
+            sawCallActiveState = true
+            VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Llamada en curso · MotoVoice se reactivará al terminar")
+        } else if (sawCallActiveState) {
+            resumeAfterPhoneCall()
+        }
+    }
+
+    private fun suspendVoiceForPhoneCall() {
+        waitingForCallReturn = true
+        sawCallActiveState = false
+        commandModeActive = false
+        wakeWordEngine?.stop()
+        wakeWordEngine = null
+        recognizer?.cancel()
+        VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Llamada en curso · MotoVoice se reactivará al terminar")
+        updateNotification()
+    }
+
+    private fun resumeAfterPhoneCall() {
+        if (!waitingForCallReturn) return
+        waitingForCallReturn = false
+        sawCallActiveState = false
+        mainHandler.postDelayed({
+            if (!started) return@postDelayed
+            commandModeActive = false
+            retries = 0
+            VoiceSessionStatus.update(VoicePhase.LISTENING, "Llamada finalizada · esperando frase de activación")
+            startWakeWordDetection()
+        }, PHONE_CALL_RESUME_DELAY_MS)
+    }
+
+    private fun stopPhoneCallStateMonitor() {
+        phoneCallStateMonitor?.stop()
+        phoneCallStateMonitor = null
+        callStateMonitorAvailable = false
+        waitingForCallReturn = false
+        sawCallActiveState = false
     }
 
     override fun onInit(result: Int) {
@@ -148,7 +202,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun startWakeWordDetection() {
-        if (!started || wakeWordEngine != null) return
+        if (!started || waitingForCallReturn || wakeWordEngine != null) return
         serviceScope.launch {
             val settings = runCatching { SettingsRepository(this@VoiceCaptureService).settings.first() }.getOrNull()
             if (settings == null) {
@@ -168,6 +222,18 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                         startListening()
                     },
                     onStatus = { message -> VoiceSessionStatus.update(VoicePhase.LISTENING, message) },
+                    onDownloadProgress = { downloadedBytes, totalBytes ->
+                        val downloadedMb = downloadedBytes / (1024f * 1024f)
+                        val progress = totalBytes?.let { (downloadedBytes.toFloat() / it).coerceIn(0f, 1f) } ?: -1f
+                        val message = if (totalBytes != null) {
+                            val totalMb = totalBytes / (1024f * 1024f)
+                            val percent = (progress * 100).toInt()
+                            "Descargando paquete español · %.1f / %.1f MB · %d%%".format(Locale.ROOT, downloadedMb, totalMb, percent)
+                        } else {
+                            "Descargando paquete español · %.1f MB".format(Locale.ROOT, downloadedMb)
+                        }
+                        VoiceSessionStatus.update(VoicePhase.LISTENING, message, progress)
+                    },
                     onError = { message -> failVoice("$message. Revisa la conexión y vuelve a iniciar") },
                 )
                 wakeWordEngine = engine
@@ -198,15 +264,23 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private val recognitionListener = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {
+            if (!started || waitingForCallReturn) return
             retries = 0
-            VoiceSessionStatus.update(VoicePhase.LISTENING, "Escuchando un comando")
+            VoiceSessionStatus.update(
+                VoicePhase.LISTENING,
+                if (SecurityManager.isAwaitingConfirmation) "Confirma la llamada · di sí o cancelar" else "Escuchando un comando",
+            )
         }
-        override fun onBeginningOfSpeech() { VoiceSessionStatus.update(VoicePhase.LISTENING, "Escuchando") }
+        override fun onBeginningOfSpeech() {
+            if (started && !waitingForCallReturn) VoiceSessionStatus.update(VoicePhase.LISTENING, "Escuchando")
+        }
         override fun onRmsChanged(rmsdB: Float) = Unit
         override fun onBufferReceived(buffer: ByteArray?) = Unit
-        override fun onEndOfSpeech() { VoiceSessionStatus.update(VoicePhase.PROCESSING, "Procesando voz") }
+        override fun onEndOfSpeech() {
+            if (started && !waitingForCallReturn) VoiceSessionStatus.update(VoicePhase.PROCESSING, "Procesando voz")
+        }
         override fun onError(error: Int) {
-            if (!started) return
+            if (!started || waitingForCallReturn) return
             if ((error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) &&
                 recognitionLanguage == "es-CO" && !triedStandardSpanishFallback
             ) {
@@ -229,7 +303,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             }
         }
         override fun onResults(results: Bundle?) {
-            if (!started) return
+            if (!started || waitingForCallReturn) return
             val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()
             if (spoken.isNullOrBlank()) {
                 if (SecurityManager.isAwaitingConfirmation) SecurityManager.handleUtterance("", 0f)
@@ -264,9 +338,10 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                             val contact = callContactAfterConfirmation!!
                             callContactAfterConfirmation = null
                             speak("Llamando a ${contact.displayName}") {
-                                if (CallManager.placeConfirmedCall(this@VoiceCaptureService, contact.phoneNumber)) {
-                                    stopSession()
-                                } else {
+                                    suspendVoiceForPhoneCall()
+                                    if (!CallManager.placeConfirmedCall(this@VoiceCaptureService, contact.phoneNumber)) {
+                                        waitingForCallReturn = false
+                                        updateNotification()
                                     pendingDialNumber = contact.phoneNumber
                                     updateNotification()
                                     speak("No pude iniciar la llamada. Toca Abrir marcador")
@@ -355,8 +430,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         val command = if (mode == ContactMode.CALL) "llama a $normalizedTarget" else "envía un WhatsApp a $normalizedTarget"
         pendingContactMode = mode
         val needsContactPermission = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED
-        val needsCallPermission = mode == ContactMode.CALL && ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED
-        if (!needsContactPermission && !needsCallPermission) {
+        if (!needsContactPermission) {
             resolveContactCommand(command, mode)
         } else {
             pendingContactCommand = command
@@ -364,7 +438,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             pendingWhatsAppUri = null
             contactPermissionActionVisible = true
             updateNotification()
-            speak("Para buscar el contacto, detente y toca Permitir contactos en la notificación")
+            speak("Falta permiso de contactos. Toca Permitir contactos en la notificación; después retomaré la solicitud")
         }
     }
 
@@ -381,6 +455,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun startListening() {
+        if (waitingForCallReturn) return
         if (!commandModeActive) {
             startWakeWordDetection()
             return
@@ -449,6 +524,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             return
         }
         started = false
+        stopPhoneCallStateMonitor()
         wakeWordEngine?.stop()
         wakeWordEngine = null
         SecurityManager.dismiss()
@@ -468,6 +544,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private fun stopSession() {
         started = false
+        stopPhoneCallStateMonitor()
         mainHandler.removeCallbacksAndMessages(null)
         wakeWordEngine?.stop()
         wakeWordEngine = null
@@ -512,6 +589,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         .setSmallIcon(android.R.drawable.ic_btn_speak_now)
         .setContentTitle("MotoVoice AI activo")
         .setContentText(when {
+            waitingForCallReturn -> "Llamada en curso · volveré a escuchar al terminar"
             pendingWhatsAppUri != null -> "Borrador listo · toca para revisar en WhatsApp"
             pendingDialNumber != null -> "Llamada confirmada · abre el marcador para continuar"
             contactPermissionActionVisible -> "Toca Permitir contactos para continuar"
@@ -542,13 +620,13 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             if (contactPermissionActionVisible) {
                 addAction(
                     android.R.drawable.ic_menu_info_details,
-                    if (pendingContactMode == ContactMode.CALL && ContextCompat.checkSelfPermission(this@VoiceCaptureService, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) "Permitir acceso" else "Permitir contactos",
+                    "Permitir contactos",
                     PendingIntent.getActivity(
                         this@VoiceCaptureService,
                         REQUEST_CONTACTS_PERMISSION,
                         Intent(this@VoiceCaptureService, MainActivity::class.java)
                             .setAction(MainActivity.ACTION_REQUEST_CONTACTS)
-                            .putExtra(MainActivity.EXTRA_REQUEST_CALL_PERMISSION, pendingContactMode == ContactMode.CALL)
+                            .putExtra(MainActivity.EXTRA_REQUEST_CALL_PERMISSION, false)
                             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                     ),
@@ -676,8 +754,19 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                     }
                     speak("Hay varios contactos: $options. Di el nombre y los últimos cuatro números")
                 }
-                ContactLookupResult.NotFound -> speak("No encontré ese contacto con teléfono")
-                ContactLookupResult.PermissionRequired -> speak("Falta el permiso de contactos. Toca Permitir contactos en la notificación")
+                ContactLookupResult.NotFound -> {
+                    pendingContactMode = null
+                    pendingContactChoices = emptyList()
+                    pendingContactIntent = null
+                    speak("No encontré ese contacto o cambió su número. Revisa el apodo y vuelve a seleccionar la persona")
+                }
+                ContactLookupResult.PermissionRequired -> {
+                    pendingContactMode = null
+                    pendingContactCommand = command
+                    contactPermissionActionVisible = true
+                    updateNotification()
+                    speak("Falta permiso de contactos. Toca Permitir contactos en la notificación y vuelve a intentarlo")
+                }
             }
         }
     }
@@ -754,10 +843,11 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         } else {
             pendingWhatsAppUri = null
             pendingDialNumber = null
+            VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Contacto: ${contact.displayName} · esperando confirmación")
             SecurityManager.requestConfirmation(
                 "Llamada a ${contact.displayName}",
                 onConfirmed = {
-                    if (callPermissionGranted) callContactAfterConfirmation = contact
+                    if (callPermissionGranted && callStateMonitorAvailable) callContactAfterConfirmation = contact
                     else {
                         pendingDialNumber = contact.phoneNumber
                         updateNotification()
@@ -795,6 +885,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     override fun onDestroy() {
         val wasRunning = started
         started = false
+        stopPhoneCallStateMonitor()
         mainHandler.removeCallbacksAndMessages(null)
         recognizer?.cancel()
         wakeWordEngine?.stop()
@@ -826,6 +917,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         private const val UTTERANCE_ID = "motovoice-response"
         private const val MAX_RETRIES = 3
         private const val RETRY_DELAY_MS = 800L
+        private const val PHONE_CALL_RESUME_DELAY_MS = 1_200L
         const val ACTION_CONTACT_PERMISSION_RESULT = "com.motovoice.ai.action.CONTACT_PERMISSION_RESULT"
         const val EXTRA_PERMISSION_GRANTED = "permission_granted"
         const val EXTRA_CALL_PERMISSION_GRANTED = "call_permission_granted"

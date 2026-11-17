@@ -23,8 +23,10 @@
 
 ## 4. Contactos y llamadas
 
-- [ ] 4.1 Solicitar permiso de contactos al invocar llamada/mensaje y resolver nombres/apodos sin subir la agenda; verificar contacto único, permiso denegado y coincidencias múltiples.
+- [x] 4.1 Solicitar permiso de contactos al primer inicio, resolver nombres/apodos localmente y permitir seleccionar de la agenda el contacto y número exactos; compilar la app y verificar las rutas de permiso y selección.
 - [ ] 4.2 Implementar llamada saliente con lectura del contacto, confirmación afirmativa explícita y alternativa de marcador cuando no se pueda llamar; verificar afirmación, negativa, cancelación, silencio y permiso denegado.
+- [x] 4.3 Mantener activa la sesión tras colgar/rechazar una llamada directa y reanudar la frase de activación usando el estado de telefonía; compilar la app.
+- [ ] 4.4 Verificar en un teléfono real que la escucha se reanuda después de contestar, colgar y rechazar una llamada.
 
 ## 5. Borradores WhatsApp
 
