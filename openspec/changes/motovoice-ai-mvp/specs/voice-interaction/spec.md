@@ -17,6 +17,29 @@ La aplicación SHALL solicitar el permiso de micrófono y SHALL iniciar la sesi�
 - **WHEN** la aplicación no está visible e intenta iniciar por sí sola una sesión que captura micrófono
 - **THEN** la aplicación no inicia la captura y explica que el usuario debe iniciar el modo desde la aplicación o su notificación permitida
 
+### Requirement: Activación local configurable
+La aplicación SHALL esperar una de dos frases configurables usando un detector local y SHALL iniciar el reconocimiento de comandos solo después de detectar una frase durante la sesión explícita activa.
+
+#### Scenario: Espera de la frase de activación
+- **WHEN** la sesión de voz está activa y no hay un diálogo de comando pendiente
+- **THEN** el detector local escucha las dos frases guardadas sin iniciar `SpeechRecognizer` repetidamente
+
+#### Scenario: Frase de activación reconocida
+- **WHEN** el detector reconoce una de las frases guardadas
+- **THEN** deja de capturar con el detector, inicia el reconocimiento del comando y procesa el comando con el flujo existente
+
+#### Scenario: Frases editables
+- **WHEN** el usuario guarda dos frases distintas en Ajustes
+- **THEN** la siguiente sesión activa usa esas frases en la gramática local de activación
+
+#### Scenario: Modelo todavía no descargado
+- **WHEN** se inicia por primera vez el detector y el modelo local no existe
+- **THEN** la aplicación descarga el modelo español, informa el estado y no aparenta estar lista para activación hasta que pueda cargarlo
+
+#### Scenario: Silencio durante espera
+- **WHEN** no se ha detectado una frase de activación
+- **THEN** MotoVoice no inicia el reconocedor de comandos ni reproduce el saludo inicial
+
 ### Requirement: Comandos básicos en español
 La aplicación SHALL reconocer los comandos soportados en español durante la sesión activa y SHALL responder con frases habladas breves que indiquen resultado o falta de comprensión.
 

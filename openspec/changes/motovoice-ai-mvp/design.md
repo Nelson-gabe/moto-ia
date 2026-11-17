@@ -18,7 +18,7 @@ La función Click to Chat de WhatsApp permite abrir chat por número internacion
 
 **Non-Goals:**
 
-- Hotword permanente con pantalla apagada, autoarranque al reinicio o promesa de funcionamiento tras terminación del proceso.
+- Autoarranque de la captura al reinicio o promesa de funcionamiento tras terminación del proceso.
 - Envío automático de mensajes WhatsApp, automatización de accesibilidad o uso de APIs privadas.
 - Contestar/rechazar llamadas como app de teléfono predeterminada, navegación GPS, lectura de notificaciones o comprensión conversacional por API de IA.
 - Control garantizado de playlists, búsquedas musicales o micrófono de un intercomunicador concreto.
@@ -27,7 +27,7 @@ La función Click to Chat de WhatsApp permite abrir chat por número internacion
 
 1. **Aplicación nativa Kotlin + Jetpack Compose.** Ofrece acceso directo a permisos, audio, Telecom e intents Android y sirve una interfaz pequeña orientada a estado. Se considera Flutter, pero añadiría una capa de plugins para las APIs críticas de background/audio sin aportar ventaja al MVP.
 
-2. **Sesión de voz explícita con Foreground Service de tipo microphone.** La Activity solicita permiso y arranca el servicio mientras está visible; servicio con notificación persistente, acción para detener y ciclo de reconocimiento/TTS acotado. Se usan los servicios de reconocimiento disponibles en el dispositivo; la disponibilidad offline se detecta y no se promete. No se intenta despertar el micrófono desde boot ni habilitar un micrófono continuo oculto. Android aplica restricciones de inicio y permisos de uso mientras está activa la app ([restricciones de inicio](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start), [tipo microphone](https://developer.android.com/develop/background-work/services/fgs/service-types)).
+2. **Sesión explícita con detector local de activación.** La Activity solicita permiso y arranca un Foreground Service de tipo microphone mientras está visible. Durante la espera, Vosk usa una gramática limitada a dos frases editables y captura con `AudioRecord`; el servicio de `SpeechRecognizer` de Android se inicia solo después de detectar una frase. El modelo español de Vosk (Apache 2.0, aproximadamente 39 MB) se descarga una vez y se conserva en almacenamiento privado. Tras la activación, los comandos siguen usando el reconocedor de Android disponible en el dispositivo. La sesión no se inicia desde boot ni tras terminar el proceso. Android aplica restricciones de inicio y permisos while-in-use ([restricciones de inicio](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start), [tipo microphone](https://developer.android.com/develop/background-work/services/fgs/service-types)).
 
 3. **Clasificador local de intenciones con LSTM y resguardos deterministas.** El reconocedor de Android convierte voz en texto; una LSTM pequeña clasifica el texto en el dispositivo mediante LiteRT. Se normalizan tildes y puntuación igual que durante el entrenamiento. Solo se enrutan predicciones que superan el umbral de confianza; las demás piden repetir y conservan los comandos exactos de respaldo existentes. La máquina de diálogo y las confirmaciones de llamadas/WhatsApp siguen siendo deterministas y no dependen de la predicción. No se suben audio ni transcripciones a un servicio de IA.
 
@@ -43,6 +43,8 @@ La función Click to Chat de WhatsApp permite abrir chat por número internacion
 
 ## Risks / Trade-offs
 
+- [La captura local y la música o el micrófono Bluetooth compiten por recursos] → No pedir foco durante la detección pasiva; verificar en teléfonos y auriculares reales porque `AudioRecord`, el ruteo del fabricante y el reconocedor de comandos pueden afectar reproducción o entrada.
+- [El modelo español requiere descarga inicial o el dispositivo tiene pocos recursos] → Descargarlo al iniciar la sesión, conservarlo para uso local posterior e informar claramente errores de red o carga.
 - [El fabricante del teléfono detiene el servicio o reconocimiento] → Notificación persistente, estado de salud y botón de reanudar; documentar compatibilidad medida por modelo sin prometer inmunidad a restricciones del fabricante.
 - [Ruido, viento o micrófonos de casco degradan el reconocimiento] → Frases cortas, repetir ante baja confianza, usar ruta que Android reporta y permitir detener; medir con hardware real antes de ampliar comandos.
 - [SpeechRecognizer o red no disponible sin conexión] → Detectar error y declararlo; no mostrar falsa escucha ni aceptar una acción sensible sin transcripción suficiente.

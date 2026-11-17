@@ -38,9 +38,11 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private var tts: TextToSpeech? = null
     private var ttsReady = false
     private var recognizerReady = false
+    private var wakeInitializationStarted = false
+    private var commandModeActive = false
+    private var wakeWordEngine: VoskWakeWordEngine? = null
     private var recognitionLanguage = "es-CO"
     private var triedStandardSpanishFallback = false
-    private var greeted = false
     private var started = false
     private var retries = 0
     private var pendingContactCommand: String? = null
@@ -137,11 +139,60 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private fun readyIfPossible() {
         if (!started) return
-        if (recognizerReady && ttsReady && !greeted) {
-            greeted = true
-            speak("Hola, estoy listo")
+        if (recognizerReady && ttsReady && !wakeInitializationStarted) {
+            wakeInitializationStarted = true
+            startWakeWordDetection()
         } else if (recognizerReady && !ttsReady) {
             VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Reconocimiento disponible · preparando voz")
+        }
+    }
+
+    private fun startWakeWordDetection() {
+        if (!started || wakeWordEngine != null) return
+        serviceScope.launch {
+            val settings = runCatching { SettingsRepository(this@VoiceCaptureService).settings.first() }.getOrNull()
+            if (settings == null) {
+                withContext(Dispatchers.Main) { failVoice("No pude leer las frases de activación") }
+                return@launch
+            }
+            withContext(Dispatchers.Main) {
+                if (!started || commandModeActive) return@withContext
+                val engine = VoskWakeWordEngine(
+                    context = this@VoiceCaptureService,
+                    phrases = listOf(settings.wakePhraseOne, settings.wakePhraseTwo),
+                    onWake = {
+                        wakeWordEngine?.stop()
+                        wakeWordEngine = null
+                        commandModeActive = true
+                        retries = 0
+                        startListening()
+                    },
+                    onStatus = { message -> VoiceSessionStatus.update(VoicePhase.LISTENING, message) },
+                    onError = { message -> failVoice("$message. Revisa la conexión y vuelve a iniciar") },
+                )
+                wakeWordEngine = engine
+                engine.start()
+            }
+        }
+    }
+
+    private fun resumeAfterResponse() {
+        if (!started) return
+        val conversationPending = SecurityManager.isAwaitingConfirmation ||
+            pendingContactChoices.isNotEmpty() || awaitingContactTargetMode != null ||
+            pendingContactMode != null || contactPermissionActionVisible || pendingContactCommand != null ||
+            whatsAppManager.draft.stage in setOf(
+                WhatsAppDraftStage.AWAITING_MESSAGE,
+                WhatsAppDraftStage.AWAITING_CONFIRMATION,
+                WhatsAppDraftStage.AWAITING_REVISION,
+                WhatsAppDraftStage.AWAITING_RECIPIENT,
+            )
+        if (conversationPending) {
+            commandModeActive = true
+            startListening()
+        } else {
+            commandModeActive = false
+            startWakeWordDetection()
         }
     }
 
@@ -167,7 +218,12 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                 retries++
                 if (retries <= MAX_RETRIES) mainHandler.postDelayed({ startListening() }, RETRY_DELAY_MS)
-                else failVoice("No se reconoció voz; toca para reintentar")
+                else {
+                    retries = 0
+                    commandModeActive = false
+                    VoiceSessionStatus.update(VoicePhase.LISTENING, "Sin comando · esperando frase de activación")
+                    startWakeWordDetection()
+                }
             } else {
                 failVoice(recognitionErrorMessage(error))
             }
@@ -325,6 +381,10 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun startListening() {
+        if (!commandModeActive) {
+            startWakeWordDetection()
+            return
+        }
         if (!started || !recognizerReady || !ttsReady || recognizer == null) return
         try {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -350,7 +410,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         val engine = tts
         if (!ttsReady || engine == null) {
             VoiceSessionStatus.update(VoicePhase.AVAILABLE, "Motor disponible · respuestas habladas no listas")
-            if (afterDone != null) afterDone() else startListening()
+            if (afterDone != null) afterDone() else resumeAfterResponse()
             return
         }
         VoiceSessionStatus.update(VoicePhase.SPEAKING, "Respondiendo")
@@ -359,7 +419,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             override fun onDone(utteranceId: String?) {
                 mainHandler.post {
                     if (started) {
-                        if (afterDone != null) afterDone() else startListening()
+                        if (afterDone != null) afterDone() else resumeAfterResponse()
                     }
                 }
             }
@@ -367,7 +427,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             override fun onError(utteranceId: String?) {
                 mainHandler.post {
                     if (started) {
-                        if (afterDone != null) afterDone() else startListening()
+                        if (afterDone != null) afterDone() else resumeAfterResponse()
                     }
                 }
             }
@@ -389,6 +449,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             return
         }
         started = false
+        wakeWordEngine?.stop()
+        wakeWordEngine = null
         SecurityManager.dismiss()
         whatsAppManager.cancel()
         pendingContactCommand = null
@@ -407,6 +469,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private fun stopSession() {
         started = false
         mainHandler.removeCallbacksAndMessages(null)
+        wakeWordEngine?.stop()
+        wakeWordEngine = null
         recognizer?.cancel()
         recognizer?.destroy()
         recognizer = null
@@ -733,6 +797,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         started = false
         mainHandler.removeCallbacksAndMessages(null)
         recognizer?.cancel()
+        wakeWordEngine?.stop()
+        wakeWordEngine = null
         recognizer?.destroy()
         recognizer = null
         tts?.stop()

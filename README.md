@@ -5,7 +5,7 @@ Aplicación Android nativa para iniciar una sesión de voz de conducción y cont
 ## Requisitos
 
 - Android 8.0 (API 26) o posterior.
-- Servicio de reconocimiento de voz y voz TTS en español configurados en el teléfono.
+- Voz TTS en español configurada en el teléfono. El reconocedor de comandos de Android depende del motor disponible en el dispositivo.
 - Para instalar desde el código: Android SDK y JDK 21.
 - La sesión de voz requiere permiso de micrófono y notificaciones. Contactos se solicita solamente al pedir una llamada o un WhatsApp.
 
@@ -20,7 +20,9 @@ Aplicación Android nativa para iniciar una sesión de voz de conducción y cont
 
 3. Instala `app\build\outputs\apk\debug\app-debug.apk` en el teléfono.
 4. Abre **MotoVoice AI**, concede el permiso de micrófono y las notificaciones, y toca el botón central antes de conducir.
-5. La notificación persistente indica que la sesión está activa y permite detenerla. Para acabar la sesión, toca **Detener** en la notificación o el botón central cuando la app esté visible.
+5. En el primer inicio de la sesión, MotoVoice descarga el modelo local de español de Vosk (39 MB). Se requiere Internet solo para esa descarga.
+6. Cuando el estado indique las frases de activación, di **“Hola Moto”** u **“Oye Moto”** y, después de la pausa de activación, pronuncia el comando. Puedes editar las dos frases en **Ajustes** antes de iniciar la sesión.
+7. La notificación persistente indica que la sesión está activa y permite detenerla. Para acabar la sesión, toca **Detener** en la notificación o el botón central cuando la app esté visible.
 
 ## Acciones del MVP
 
@@ -36,7 +38,7 @@ Los contactos se consultan localmente bajo demanda. Los apodos se pueden guardar
 
 ## Voz y funcionamiento en segundo plano
 
-La sesión comienza únicamente después de tocar el botón en la app visible. No hay palabra de activación permanente en esta versión. Android advierte que `SpeechRecognizer` no está diseñado para escucha continua y puede transmitir audio al servicio de reconocimiento; el modo offline depende del motor y del paquete de idioma instalado. La opción offline es solo una preferencia, no una garantía.
+La sesión comienza únicamente después de tocar el botón en la app visible. Mientras espera la frase de activación, MotoVoice usa Vosk local con una gramática limitada a las dos frases configuradas y captura mediante `AudioRecord`; no reinicia `SpeechRecognizer` continuamente ni solicita su foco de audio durante esa espera. La primera descarga del modelo requiere Internet; luego la detección de activación funciona localmente. Tras la activación, el reconocimiento del comando lo realiza el servicio de voz que Android tenga disponible y ese servicio puede tomar el foco de audio o depender de Internet. La app espera una pausa entre la frase y el comando.
 
 Android permite que el fabricante limite o cierre el servicio en segundo plano. La notificación ayuda a ver y detener la sesión, pero no puede garantizar que el teléfono la mantenga indefinidamente. Si el reconocimiento falla, MotoVoice muestra el error y requiere volver a iniciar la sesión.
 
@@ -44,8 +46,14 @@ Android permite que el fabricante limite o cierre el servicio en segundo plano. 
 
 MotoVoice observa las entradas y salidas de audio estándar que Android reporta y utiliza la ruta elegida por el sistema. A2DP suele ser salida de música; SCO o BLE Headset puede exponer entrada y salida de voz. La disponibilidad depende del teléfono, Android y el accesorio. La app no requiere un intercomunicador de marca específica.
 
+### Avance: música e intercomunicador
+
+La implementación de música está completa al 100% en la app para los controles previstos en este MVP: reproducir, pausar, canción siguiente/anterior y subir/bajar volumen. Las órdenes multimedia se envían a Android para que las gestione la sesión de reproducción activa; las búsquedas y playlists quedan fuera del alcance actual.
+
+La integración genérica con intercomunicadores Bluetooth también está implementada en la app: MotoVoice observa las rutas de entrada y salida que Android expone y utiliza la ruta seleccionada por el sistema para el micrófono y el audio. No fuerza un perfil ni configura directamente un accesorio. Por eso, el 100% describe la implementación del software para perfiles Bluetooth estándar; la compatibilidad de cada teléfono e intercomunicador requiere validación física y no se considera certificada hasta probarla.
+
 La prueba de esta entrega se realizó en un emulador Android 16, sin auricular ni intercomunicador físico. Por tanto, **Q58 Max y otros modelos aún no están certificados**. Prueba micrófono, voz de respuesta y música con cada combinación real de teléfono y accesorio antes de usarla en carretera.
 
 ## Funciones fuera de este MVP
 
-No están implementados la palabra clave siempre activa, el control de llamadas entrantes, navegación GPS, lectura de notificaciones, conversación con IA, selección de playlists ni envío automático de WhatsApp. Para seguridad, ninguna función debe exigir mirar o tocar la pantalla mientras la motocicleta está en movimiento.
+No se inicia el micrófono automáticamente al arrancar el teléfono ni después de que Android termine el servicio. La palabra de activación solo está disponible durante una sesión iniciada por el usuario en la app y mantenida por su servicio de primer plano. Tampoco están implementados el control de llamadas entrantes, navegación GPS, lectura de notificaciones, conversación con IA, selección de playlists ni envío automático de WhatsApp. Para seguridad, ninguna función debe exigir mirar o tocar la pantalla mientras la motocicleta está en movimiento.

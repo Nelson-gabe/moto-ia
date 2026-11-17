@@ -13,6 +13,7 @@
 - [x] 2.3 Integrar reconocimiento en español y TTS del sistema con estados explícitos de disponible, escuchando, procesando y error; verificar comandos hablados y que un fallo no ejecute acciones.
 - [x] 2.4 Implementar máquina de diálogo con cancelación, timeout, baja confianza y reglas de confirmación; verificar que silencio, negativa y ambigüedad nunca ejecuten una acción sensible.
 - [x] 2.5 Integrar el clasificador LSTM local con tokenizer alineado al entrenamiento, umbral de confianza y rutas de acción; verificar que las acciones sensibles sigan bajo confirmación explícita.
+- [x] 2.6 Añadir dos frases de activación editables, detector Vosk local con descarga inicial del modelo y transición a reconocimiento de comandos solo tras la activación; compilar la app y verificar que el código compile.
 
 ## 3. Audio Bluetooth y multimedia
 

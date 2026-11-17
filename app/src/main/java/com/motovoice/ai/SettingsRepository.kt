@@ -11,6 +11,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private val Context.motoVoiceDataStore by preferencesDataStore(name = "motovoice_settings")
+private const val DEFAULT_WAKE_PHRASE_ONE = "Hola Moto"
+private const val DEFAULT_WAKE_PHRASE_TWO = "Oye Moto"
 
 data class ContactAlias(val nickname: String, val contactName: String)
 
@@ -18,6 +20,8 @@ data class AssistantSettings(
     val safeMode: Boolean = true,
     val pauseForDirections: Boolean = true,
     val aliases: List<ContactAlias> = emptyList(),
+    val wakePhraseOne: String = DEFAULT_WAKE_PHRASE_ONE,
+    val wakePhraseTwo: String = DEFAULT_WAKE_PHRASE_TWO,
 )
 
 class SettingsRepository(context: Context) {
@@ -28,6 +32,8 @@ class SettingsRepository(context: Context) {
             safeMode = preferences[SAFE_MODE] ?: true,
             pauseForDirections = preferences[PAUSE_FOR_DIRECTIONS] ?: true,
             aliases = decodeAliases(preferences[ALIASES]),
+            wakePhraseOne = preferences[WAKE_PHRASE_ONE]?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_WAKE_PHRASE_ONE,
+            wakePhraseTwo = preferences[WAKE_PHRASE_TWO]?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_WAKE_PHRASE_TWO,
         )
     }
 
@@ -37,6 +43,16 @@ class SettingsRepository(context: Context) {
 
     suspend fun setPauseForDirections(enabled: Boolean) {
         dataStore.edit { it[PAUSE_FOR_DIRECTIONS] = enabled }
+    }
+
+    suspend fun saveWakePhrases(first: String, second: String) {
+        val cleanFirst = first.trim()
+        val cleanSecond = second.trim()
+        if (cleanFirst.isBlank() || cleanSecond.isBlank() || cleanFirst.equals(cleanSecond, ignoreCase = true)) return
+        dataStore.edit { preferences ->
+            preferences[WAKE_PHRASE_ONE] = cleanFirst
+            preferences[WAKE_PHRASE_TWO] = cleanSecond
+        }
     }
 
     suspend fun saveAlias(nickname: String, contactName: String) {
@@ -85,5 +101,7 @@ class SettingsRepository(context: Context) {
         val SAFE_MODE = booleanPreferencesKey("safe_mode")
         val PAUSE_FOR_DIRECTIONS = booleanPreferencesKey("pause_for_directions")
         val ALIASES = stringPreferencesKey("contact_aliases")
+        val WAKE_PHRASE_ONE = stringPreferencesKey("wake_phrase_one")
+        val WAKE_PHRASE_TWO = stringPreferencesKey("wake_phrase_two")
     }
 }

@@ -291,10 +291,13 @@ private fun MotoVoiceApp() {
                 safeMode = settings.safeMode,
                 pauseForDirections = settings.pauseForDirections,
                 aliases = settings.aliases,
+                wakePhraseOne = settings.wakePhraseOne,
+                wakePhraseTwo = settings.wakePhraseTwo,
                 audioRoute = audioRoute,
                 modifier = Modifier.padding(innerPadding),
                 onSafeModeChange = { enabled -> coroutineScope.launch { settingsRepository.setSafeMode(enabled) } },
                 onPauseForDirectionsChange = { enabled -> coroutineScope.launch { settingsRepository.setPauseForDirections(enabled) } },
+                onSaveWakePhrases = { first, second -> coroutineScope.launch { settingsRepository.saveWakePhrases(first, second) } },
                 onSaveAlias = { nickname, contactName -> coroutineScope.launch { settingsRepository.saveAlias(nickname, contactName) } },
                 onRemoveAlias = { nickname -> coroutineScope.launch { settingsRepository.removeAlias(nickname) } },
             )
@@ -629,15 +632,20 @@ private fun SettingsHome(
     safeMode: Boolean,
     pauseForDirections: Boolean,
     aliases: List<ContactAlias>,
+    wakePhraseOne: String,
+    wakePhraseTwo: String,
     audioRoute: AudioRouteState,
     modifier: Modifier = Modifier,
     onSafeModeChange: (Boolean) -> Unit,
     onPauseForDirectionsChange: (Boolean) -> Unit,
+    onSaveWakePhrases: (String, String) -> Unit,
     onSaveAlias: (String, String) -> Unit,
     onRemoveAlias: (String) -> Unit,
 ) {
     var nickname by rememberSaveable { mutableStateOf("") }
     var contactName by rememberSaveable { mutableStateOf("") }
+    var editableWakePhraseOne by rememberSaveable(wakePhraseOne) { mutableStateOf(wakePhraseOne) }
+    var editableWakePhraseTwo by rememberSaveable(wakePhraseTwo) { mutableStateOf(wakePhraseTwo) }
     Column(
         modifier = modifier.fillMaxSize().background(Ink).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp),
     ) {
@@ -676,7 +684,37 @@ private fun SettingsHome(
         SettingSectionTitle("VOZ", Icons.Rounded.Mic)
         SettingInfoRow("Idioma", "Español · motor del dispositivo")
         Spacer(Modifier.height(10.dp))
-        SettingInfoRow("Palabra de activación", "La escucha se inicia manualmente en esta versión")
+        Text("Frases para activar el asistente", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = editableWakePhraseOne,
+            onValueChange = { editableWakePhraseOne = it.take(40) },
+            label = { Text("Frase 1 · por ejemplo, Hola Moto") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = editableWakePhraseTwo,
+            onValueChange = { editableWakePhraseTwo = it.take(40) },
+            label = { Text("Frase 2 · por ejemplo, Oye Moto") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+        )
+        Spacer(Modifier.height(10.dp))
+        Button(
+            onClick = { onSaveWakePhrases(editableWakePhraseOne, editableWakePhraseTwo) },
+            enabled = editableWakePhraseOne.isNotBlank() && editableWakePhraseTwo.isNotBlank() &&
+                !editableWakePhraseOne.trim().equals(editableWakePhraseTwo.trim(), ignoreCase = true),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF103C4A)),
+        ) {
+            Text("Guardar frases", color = ElectricBlue, modifier = Modifier.padding(vertical = 4.dp))
+        }
+        Spacer(Modifier.height(8.dp))
+        Text("La escucha de activación usa un modelo español local. La primera vez necesita Internet para descargarlo (39 MB); después procesa el audio en el teléfono. Di la frase y luego el comando.", color = TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
         Spacer(Modifier.height(24.dp))
         SettingSectionTitle("APODOS DE CONTACTOS", Icons.Rounded.Headphones)
         Text("Relaciona una forma corta de llamar a alguien con el nombre guardado en tus contactos.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
