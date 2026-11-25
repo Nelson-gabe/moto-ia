@@ -52,6 +52,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     private var callPermissionGranted = false
     private var callStateMonitorAvailable = false
     private var waitingForCallReturn = false
+    private var explicitlyCancelingWhatsApp = false
     private var sawCallActiveState = false
     private var phoneCallStateMonitor: PhoneCallStateMonitor? = null
     private var pendingContactChoices: List<ResolvedContact> = emptyList()
@@ -252,6 +253,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 WhatsAppDraftStage.AWAITING_CONFIRMATION,
                 WhatsAppDraftStage.AWAITING_REVISION,
                 WhatsAppDraftStage.AWAITING_RECIPIENT,
+                WhatsAppDraftStage.AWAITING_RECIPIENT_CONFIRMATION,
             )
         if (conversationPending) {
             commandModeActive = true
@@ -268,7 +270,16 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             retries = 0
             VoiceSessionStatus.update(
                 VoicePhase.LISTENING,
-                if (SecurityManager.isAwaitingConfirmation) "Confirma la llamada · di sí o cancelar" else "Escuchando un comando",
+                when {
+                    SecurityManager.isAwaitingConfirmation && whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_CONFIRMATION ->
+                        "Confirma el mensaje · di sí, cambiar o cancelar"
+                    SecurityManager.isAwaitingConfirmation && whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_RECIPIENT_CONFIRMATION ->
+                        "Confirma el contacto · di sí o no"
+                    SecurityManager.isAwaitingConfirmation -> "Confirma la llamada · di sí o cancelar"
+                    whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_MESSAGE -> "Dicta el mensaje de WhatsApp"
+                    whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_REVISION -> "Dicta el mensaje corregido"
+                    else -> "Escuchando un comando"
+                },
             )
         }
         override fun onBeginningOfSpeech() {
@@ -310,7 +321,10 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 else speak("No entendí. Intenta de nuevo")
             } else if (isCancellation(spoken)) {
                 val confirmationWasPending = SecurityManager.isAwaitingConfirmation
+                val wasWhatsAppFlow = whatsAppManager.draft.stage != WhatsAppDraftStage.IDLE
+                explicitlyCancelingWhatsApp = wasWhatsAppFlow
                 SecurityManager.cancel()
+                explicitlyCancelingWhatsApp = false
                 whatsAppManager.cancel()
                 pendingContactChoices = emptyList()
                 pendingContactIntent = null
@@ -321,7 +335,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 pendingDialNumber = null
                 pendingWhatsAppUri = null
                 updateNotification()
-                if (!confirmationWasPending) speak("Acción cancelada")
+                if (wasWhatsAppFlow) speak("Mensaje cancelado")
+                else if (!confirmationWasPending) speak("Acción cancelada")
             } else if (whatsAppManager.draft.stage == WhatsAppDraftStage.AWAITING_CONFIRMATION && isRecipientRevision(spoken)) {
                 SecurityManager.dismiss()
                 whatsAppManager.requestRecipientRevision()
@@ -375,6 +390,12 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun handleNewCommand(utterance: String) {
+        // Explicit WhatsApp requests may include both the recipient and dictated message
+        // in one sentence; route them to the deterministic parser before intent scoring.
+        if (utterance.contains("whatsapp", ignoreCase = true)) {
+            beginContactFlow(utterance, ContactMode.WHATSAPP)
+            return
+        }
         val classifier = intentClassifier
         val prediction = classifier?.predict(utterance)
         if (classifier == null || prediction == null || prediction.confidence < classifier.confidenceThreshold) {
@@ -411,6 +432,13 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun beginContactFlow(utterance: String, mode: ContactMode) {
+        if (mode == ContactMode.WHATSAPP) {
+            whatsAppManager.cancel()
+            pendingWhatsAppUri = null
+            awaitingContactTargetMode = ContactMode.WHATSAPP
+            speak("¿A quién quieres enviar el mensaje por WhatsApp? Di el nombre del contacto")
+            return
+        }
         val target = extractContactTarget(utterance, mode)
         if (target.isNullOrBlank() || target in setOf("un contacto", "alguien", "contacto")) {
             awaitingContactTargetMode = mode
@@ -446,9 +474,12 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         val pattern = if (mode == ContactMode.CALL) {
             Regex("\\b(?:a|con)\\s+(.+)$", RegexOption.IGNORE_CASE)
         } else {
-            Regex("\\b(?:a|para)\\s+(.+)$", RegexOption.IGNORE_CASE)
+            Regex("\\b(?:a|para|con)\\s+(.+)$", RegexOption.IGNORE_CASE)
         }
         val target = pattern.find(utterance)?.groupValues?.getOrNull(1)
+            // Natural requests often end with the channel (“a mamá por WhatsApp”).
+            // That phrase is not part of the contact's name.
+            ?.replace(Regex("\\s+(?:por|en)\\s+whatsapp$", RegexOption.IGNORE_CASE), "")
             ?.replace(Regex("\\s+(por favor|porfa)$", RegexOption.IGNORE_CASE), "")
             ?.trim()?.trimEnd('.', ',', '!', '?')
         return target?.takeIf { it.isNotBlank() }
@@ -676,36 +707,70 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private fun isRevisionRequest(utterance: String): Boolean {
         val value = utterance.lowercase(Locale.ROOT)
-        return value.contains("cambia") || value.contains("modifica") || value.contains("corrige")
+        return value.contains("cambia") || value.contains("cambiar") || value.contains("modifica") || value.contains("corrige")
     }
 
     private fun isRecipientRevision(utterance: String): Boolean {
         val value = utterance.lowercase(Locale.ROOT)
-        return (value.contains("cambia") || value.contains("corrige") || value.contains("modifica")) &&
+        return (value.contains("cambia") || value.contains("cambiar") || value.contains("corrige") || value.contains("modifica")) &&
             (value.contains("destinatario") || value.contains("contacto"))
     }
 
     private fun confirmWhatsAppDraft() {
         val draft = whatsAppManager.draft
         val recipient = draft.recipient ?: return
+        // Start the confirmation timer only after the entire dictated message has been read
+        // back. Long messages can take more than the confirmation timeout to speak.
+        speak("Enviarás a ${recipient.displayName}: ${draft.message}. ¿Confirmas? Di sí para confirmar, cambiar o cancelar") {
+            SecurityManager.requestConfirmation(
+                "WhatsApp para ${recipient.displayName}",
+                onConfirmed = {
+                    pendingWhatsAppUri = whatsAppManager.markReady()
+                    if (pendingWhatsAppUri != null) updateNotification()
+                    else {
+                        whatsAppManager.cancel()
+                        speak("No pude preparar el borrador. Revisa que el contacto tenga número internacional con código de país")
+                    }
+                },
+                onFinished = { outcome ->
+                    if (outcome != ConfirmationResult.CONFIRMED) whatsAppManager.cancel()
+                    if (outcome == ConfirmationResult.TIMED_OUT) speak("Tiempo agotado. No preparé el mensaje")
+                    else if (outcome == ConfirmationResult.AMBIGUOUS) speak("No confirmé. No preparé el mensaje")
+                    else if (outcome == ConfirmationResult.CANCELLED) speak("Mensaje cancelado")
+                },
+            )
+            commandModeActive = true
+            startListening()
+        }
+    }
+
+    private fun confirmWhatsAppRecipient() {
+        val recipient = whatsAppManager.draft.recipient ?: return
         SecurityManager.requestConfirmation(
-            "WhatsApp para ${recipient.displayName}",
+            "Destinatario WhatsApp ${recipient.displayName}",
             onConfirmed = {
-                pendingWhatsAppUri = whatsAppManager.markReady()
-                if (pendingWhatsAppUri != null) updateNotification()
-                else {
-                    whatsAppManager.cancel()
-                    speak("No pude preparar el borrador. Revisa que el contacto tenga número internacional con código de país")
-                }
+                whatsAppManager.confirmRecipient()
+                speak("Perfecto. ¿Qué mensaje quieres enviarle a ${recipient.displayName}?")
             },
             onFinished = { outcome ->
-                if (outcome != ConfirmationResult.CONFIRMED) whatsAppManager.cancel()
-                if (outcome == ConfirmationResult.TIMED_OUT) speak("Tiempo agotado. No preparé el mensaje")
-                else if (outcome == ConfirmationResult.AMBIGUOUS) speak("No confirmé. No preparé el mensaje")
-                else if (outcome == ConfirmationResult.CANCELLED) speak("Mensaje cancelado")
+                when (outcome) {
+                    ConfirmationResult.CANCELLED -> {
+                        whatsAppManager.cancel()
+                        if (!explicitlyCancelingWhatsApp) {
+                            awaitingContactTargetMode = ContactMode.WHATSAPP
+                            speak("No confirmé ese destinatario. Di el nombre correcto del contacto")
+                        }
+                    }
+                    ConfirmationResult.AMBIGUOUS -> confirmWhatsAppRecipient()
+                    ConfirmationResult.TIMED_OUT -> {
+                        whatsAppManager.cancel()
+                        speak("No confirmé el contacto. Inicia de nuevo para enviar el mensaje")
+                    }
+                    else -> Unit
+                }
             },
         )
-        speak("Enviarás a ${recipient.displayName}: ${draft.message}. ¿Confirmas? Di sí para confirmar, cambiar o cancelar")
+        speak("Encontré a ${recipient.displayName}. ¿Es el contacto correcto? Di sí para continuar o no para elegir otro")
     }
 
     private fun onContactPermissionResult(granted: Boolean, callPermission: Boolean) {
@@ -758,7 +823,10 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                     pendingContactMode = null
                     pendingContactChoices = emptyList()
                     pendingContactIntent = null
-                    speak("No encontré ese contacto o cambió su número. Revisa el apodo y vuelve a seleccionar la persona")
+                    if (mode == ContactMode.WHATSAPP) {
+                        awaitingContactTargetMode = ContactMode.WHATSAPP
+                        speak("No encontré ese contacto. Di otra vez el nombre, tal como aparece en Contactos, o di cancelar")
+                    } else speak("No encontré ese contacto o cambió su número. Revisa el apodo y vuelve a seleccionar la persona")
                 }
                 ContactLookupResult.PermissionRequired -> {
                     pendingContactMode = null
@@ -833,12 +901,13 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     private fun handleResolvedContact(contact: ResolvedContact, mode: ContactMode) {
         if (mode == ContactMode.WHATSAPP) {
-            if (WhatsAppManager.internationalDigits(contact.phoneNumber) == null) {
-                speak("El número de ${contact.displayName} debe incluir el código internacional")
+            val internationalNumber = WhatsAppManager.toInternationalNumber(this, contact.phoneNumber)
+            if (internationalNumber == null) {
+                speak("No pude identificar el país del número de ${contact.displayName}. Revisa el país de tu teléfono o el número en Contactos")
             } else {
                 pendingDialNumber = null
-                whatsAppManager.begin(contact)
-                speak("Encontré a ${contact.displayName}. ¿Qué mensaje quieres enviarle?")
+                whatsAppManager.begin(contact.copy(phoneNumber = internationalNumber))
+                confirmWhatsAppRecipient()
             }
         } else {
             pendingWhatsAppUri = null

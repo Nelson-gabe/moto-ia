@@ -68,7 +68,8 @@ object ContactsManager {
         }
         val alias = aliases.firstOrNull { normalize(it.nickname) == normalize(spokenName) }
         if (alias?.contactId != null && alias.phoneNumber != null) {
-            return resolveSelected(context, alias.contactId, alias.phoneNumber)
+            val selected = resolveSelected(context, alias.contactId, alias.phoneNumber)
+            if (selected !is ContactLookupResult.NotFound) return selected
         }
         val target = alias?.contactName ?: spokenName
         val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_FILTER_URI, Uri.encode(target))
@@ -95,7 +96,12 @@ object ContactsManager {
         }.getOrDefault(emptyList())
 
         val normalizedTarget = normalize(target)
-        val exact = matches.filter { normalize(it.displayName) == normalizedTarget }
+        var exact = matches.filter { normalize(it.displayName) == normalizedTarget }
+        // Android's contact filter can fail on emoji and punctuation. If it returned
+        // nothing, compare normalized names locally (the address book stays on-device).
+        if (exact.isEmpty() && matches.isEmpty() && normalizedTarget.isNotBlank()) {
+            exact = listPhoneContacts(context).filter { normalize(it.displayName) == normalizedTarget }
+        }
         val ranked = (if (exact.isNotEmpty()) exact else matches).distinctBy { it.id }
         return when (ranked.size) {
             0 -> ContactLookupResult.NotFound
@@ -127,7 +133,12 @@ object ContactsManager {
         }.getOrNull().orEmpty()
         val savedDigits = savedNumber.filter(Char::isDigit)
         val exactSavedNumber = currentNumbers.firstOrNull { it.phoneNumber.filter(Char::isDigit) == savedDigits }
-        val selected = exactSavedNumber ?: currentNumbers.singleOrNull()
+        val suffixMatches = currentNumbers.filter {
+            val currentDigits = it.phoneNumber.filter(Char::isDigit)
+            savedDigits.length >= 7 && currentDigits.length >= 7 &&
+                (savedDigits.endsWith(currentDigits) || currentDigits.endsWith(savedDigits))
+        }
+        val selected = exactSavedNumber ?: suffixMatches.singleOrNull() ?: currentNumbers.singleOrNull()
         return selected?.let(ContactLookupResult::Unique) ?: ContactLookupResult.NotFound
     }
 
@@ -147,7 +158,7 @@ object ContactsManager {
 
     private fun normalize(value: String): String = Normalizer.normalize(value.trim().lowercase(Locale.ROOT), Normalizer.Form.NFD)
         .replace(Regex("\\p{Mn}+"), "")
-        .replace(Regex("\\s+"), " ")
+        .replace(Regex("[^\\p{L}\\p{N}]"), "")
 
     private const val MAX_MATCHES = 8
     private const val MAX_PICKER_CONTACTS = 2_000

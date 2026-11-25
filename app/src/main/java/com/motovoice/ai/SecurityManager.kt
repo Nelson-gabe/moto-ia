@@ -2,6 +2,7 @@ package com.motovoice.ai
 
 import android.os.Handler
 import android.os.Looper
+import java.text.Normalizer
 
 /** Holds a single sensitive action until an explicit, timely verbal confirmation arrives. */
 object SecurityManager {
@@ -37,17 +38,21 @@ object SecurityManager {
             finish(ConfirmationResult.AMBIGUOUS)
             return ConfirmationResult.AMBIGUOUS
         }
-        val normalized = text.trim().lowercase()
-            .replace(Regex("[¿?¡!,.;:]"), "")
+        val normalized = Normalizer.normalize(text.trim().lowercase(), Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
+            .replace(Regex("[^\\p{L}\\p{N}]+"), " ")
+            .trim()
             .replace(Regex("\\s+"), " ")
         return when (normalized) {
-            "sí", "si", "sí enviar", "si enviar", "confirmo", "confirmar", "adelante", "hazlo" -> {
+            "si", "si enviar", "enviar", "confirmo", "confirmar", "confirmo el mensaje",
+            "si confirmo", "si confirmo el mensaje", "si por favor", "de acuerdo", "correcto",
+            "esta bien", "adelante", "hazlo", "envialo", "si envialo" -> {
                 val action = onConfirmed
                 clear()
                 action?.invoke()
                 ConfirmationResult.CONFIRMED
             }
-            "no", "no enviar", "cancelar", "cancela", "olvídalo", "olvidalo", "detener" -> {
+            "no", "no enviar", "cancelar", "cancela", "olvidalo", "detener" -> {
                 finish(ConfirmationResult.CANCELLED)
                 ConfirmationResult.CANCELLED
             }

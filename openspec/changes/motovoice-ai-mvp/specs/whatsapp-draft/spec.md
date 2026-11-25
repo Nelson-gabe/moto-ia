@@ -11,7 +11,19 @@ La aplicación SHALL resolver destinatarios desde contactos autorizados y apodos
 
 #### Scenario: Destinatario único
 - **WHEN** el usuario pide enviar un WhatsApp y existe una coincidencia única con número en formato internacional válido
-- **THEN** la aplicación confirma verbalmente el destinatario y solicita el contenido del mensaje
+- **THEN** la aplicación lee el nombre identificado, pide confirmación explícita y solo después solicita el contenido del mensaje
+
+#### Scenario: Inicio guiado por pasos
+- **WHEN** el usuario dice que quiere enviar un mensaje por WhatsApp
+- **THEN** MotoVoice pregunta por el destinatario, lo identifica y confirma verbalmente el contacto antes de escuchar el mensaje
+
+#### Scenario: Nombre no reconocido
+- **WHEN** el nombre dictado no coincide con un contacto o apodo
+- **THEN** MotoVoice vuelve a pedir el nombre y mantiene el flujo activo para que el usuario lo intente otra vez
+
+#### Scenario: Número local del contacto
+- **WHEN** el contacto tiene un número nacional válido sin prefijo internacional y el teléfono tiene identificada la región de la SIM o del sistema
+- **THEN** la aplicación lo convierte al formato internacional para preparar Click to Chat, sin pedir que el usuario edite el contacto
 
 #### Scenario: Destinatario guardado como apodo
 - **WHEN** el usuario dicta un apodo vinculado desde Ajustes a un contacto seleccionado de la agenda
@@ -27,6 +39,14 @@ La aplicación SHALL leer el destinatario y el mensaje completo, y SHALL exigir 
 #### Scenario: Mensaje confirmado
 - **WHEN** el usuario confirma el contenido leído mediante una respuesta afirmativa explícita
 - **THEN** la aplicación prepara el enlace oficial click-to-chat para el número y texto confirmados
+
+#### Scenario: Confirmación después de leer un mensaje largo
+- **WHEN** la aplicación tarda en leer el mensaje dictado antes de pedir confirmación
+- **THEN** el tiempo para responder comienza después de terminar la lectura, y MotoVoice vuelve a escuchar la confirmación
+
+#### Scenario: Confirmación con frase afirmativa reconocida
+- **WHEN** el usuario responde “sí”, “sí, confirmo”, “de acuerdo” o “está bien” después de escuchar el mensaje
+- **THEN** la aplicación acepta la confirmación y prepara el borrador para que se revise y envíe desde WhatsApp
 
 #### Scenario: Mensaje modificado o cancelado
 - **WHEN** el usuario pide cambiar el mensaje, corregir el destinatario o cancelar durante la revisión
