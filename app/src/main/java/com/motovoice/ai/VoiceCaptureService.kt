@@ -65,6 +65,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
 
     override fun onCreate() {
         super.onCreate()
+        activeService = this
         createNotificationChannel()
         intentClassifier = runCatching { IntentClassifier(this) }.getOrNull()
         tts = TextToSpeech(this, this)
@@ -346,6 +347,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 whatsAppManager.requestRevision()
                 speak("¿Qué mensaje quieres enviar en su lugar?")
             } else if (SecurityManager.isAwaitingConfirmation) {
+                val wasWhatsAppConfirmation = whatsAppManager.draft.stage != WhatsAppDraftStage.IDLE
                 val confidence = results.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)?.firstOrNull()
                 when (SecurityManager.handleUtterance(spoken, confidence)) {
                     ConfirmationResult.CONFIRMED -> when {
@@ -363,7 +365,8 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                                 }
                             }
                         }
-                        pendingWhatsAppUri != null -> speak("Borrador listo. Toca Continuar en WhatsApp y pulsa Enviar")
+                        pendingWhatsAppUri != null -> Unit
+                        wasWhatsAppConfirmation -> Unit
                         else -> speak("Confirmado. Abre el marcador desde la notificación y toca llamar")
                     }
                     ConfirmationResult.CANCELLED, ConfirmationResult.AMBIGUOUS -> Unit
@@ -726,7 +729,25 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                 "WhatsApp para ${recipient.displayName}",
                 onConfirmed = {
                     pendingWhatsAppUri = whatsAppManager.markReady()
-                    if (pendingWhatsAppUri != null) updateNotification()
+                    if (pendingWhatsAppUri != null) {
+                        updateNotification()
+                        val url = pendingWhatsAppUri!!
+                        val message = draft.message
+                        speak("Confirmado") {
+                            val launched = WhatsAppAccessibilityService.request(
+                                this@VoiceCaptureService, url, recipient.displayName, message,
+                            )
+                            if (!launched) {
+                                val prefs = getSharedPreferences("motovoice_permissions", MODE_PRIVATE)
+                                if (!prefs.getBoolean("whatsapp_accessibility_intro_seen", false)) {
+                                    prefs.edit().putBoolean("whatsapp_accessibility_intro_seen", true).apply()
+                                    speak("Activa una vez el envío por voz en accesibilidad") {
+                                        WhatsAppAccessibilityService.openSettings(this@VoiceCaptureService)
+                                    }
+                                }
+                            }
+                        }
+                    }
                     else {
                         whatsAppManager.cancel()
                         speak("No pude preparar el borrador. Revisa que el contacto tenga número internacional con código de país")
@@ -966,6 +987,7 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
         tts = null
         intentClassifier?.close()
         intentClassifier = null
+        if (activeService === this) activeService = null
         serviceScope.cancel()
         if (wasRunning) VoiceSessionStatus.stopped()
         super.onDestroy()
@@ -974,6 +996,28 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
+        @Volatile private var activeService: VoiceCaptureService? = null
+
+        fun onWhatsAppAutoSendResult(sent: Boolean, requiresUnlock: Boolean = false) {
+            activeService?.let { service ->
+                service.mainHandler.post {
+                    if (sent) {
+                        service.pendingWhatsAppUri = null
+                        service.whatsAppManager.cancel()
+                        service.updateNotification()
+                        service.speak("Mensaje enviado por WhatsApp")
+                    } else {
+                        service.updateNotification()
+                        if (requiresUnlock) {
+                            service.speak("El teléfono está bloqueado. Desbloquéalo para enviar el mensaje")
+                        } else {
+                            service.speak("No pude verificar el chat. El mensaje sigue pendiente")
+                        }
+                    }
+                }
+            }
+        }
+
         const val ACTION_START = "com.motovoice.ai.action.START_VOICE"
         const val ACTION_STOP = "com.motovoice.ai.action.STOP_VOICE"
         private const val CHANNEL_ID = "driving_voice_session"

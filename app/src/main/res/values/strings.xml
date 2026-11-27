@@ -1,0 +1,3 @@
+<resources>
+    <string name="whatsapp_accessibility_service_description">Tras confirmar un mensaje por voz, verifica el contacto y el texto del borrador en WhatsApp y pulsa Enviar.</string>
+</resources>

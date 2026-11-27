@@ -1,17 +1,18 @@
-# Entrenamiento de intenciones MotoVoice
+# Entrenamiento del clasificador MotoVoice
 
-Esta carpeta contiene un dataset balanceado y un entrenamiento reproducible de una RNN LSTM. El modelo recibe texto transcrito por Android SpeechRecognizer y predice una intención; no procesa audio.
+Esta carpeta contiene los datos y el programa para entrenar la red neuronal que clasifica comandos escritos. El modelo recibe la transcripción de voz producida por Android; **no recibe ni reconoce audio**.
 
-## Contenido
+## Archivos
 
-- `motovoice_dataset.csv`: 325 frases, 25 por intención; UTF-8 con encabezados `text,intent`.
-- `prepare_dataset.py`: reconstruye el CSV a partir del original de la raíz, elimina duplicados exactos y agrega las paráfrasis revisadas.
-- `train_rnn.py`: divide los datos de forma estratificada, entrena una LSTM, muestra reporte y matriz de confusión, guarda el modelo Keras/TFLite y metadatos, y copia automáticamente el modelo y tokenizer a `app/src/main/assets/`.
-- `requirements.txt`: dependencias del entrenamiento.
+- `motovoice_dataset.csv`: 325 frases redactadas en español, distribuidas en 13 intenciones (25 por intención). Columnas: `text,intent`.
+- `prepare_dataset.py`: toma el CSV de la raíz, elimina duplicados y agrega paráfrasis revisadas para reconstruir este dataset.
+- `train_rnn.py`: prepara, entrena y evalúa la LSTM, guarda los artefactos y copia el modelo y metadatos a los recursos de Android.
+- `requirements.txt`: dependencias de Python.
+- `artifacts/`: modelo Keras, modelo TensorFlow Lite y metadatos generados por el entrenamiento.
 
-## Preparar y entrenar
+## Preparar y entrenar en Windows
 
-Este equipo usa Python 3.13. TensorFlow 2.21 tiene paquetes para Python 3.13 en Windows. Instala las dependencias dentro del entorno virtual antes de entrenar:
+Requiere Python 3.13 recomendado, instalado y disponible como `py -3.13`.
 
 ```powershell
 cd entrenamiento
@@ -25,14 +26,16 @@ python train_rnn.py
 
 Si ya tienes `(.venv)` activo, no crees otro entorno: ejecuta `python -m pip install -r requirements.txt` y luego `python train_rnn.py`.
 
-El resultado se guarda en `entrenamiento/artifacts/`.
+El entrenamiento usa una semilla fija (42), separa los ejemplos en 60% entrenamiento, 20% validación y 20% prueba, y conserva proporciones similares de cada etiqueta. Admite hasta 60 épocas con lotes de 16 y detención temprana. La salida incluye un reporte por intención y una matriz de confusión. Al terminar, el clasificador TFLite y su vocabulario se copian a `../app/src/main/assets/` para que la app use el nuevo modelo.
 
-## Uso responsable de las etiquetas
+## Cómo funciona la red
 
-El CSV clasifica la intención, no extrae contactos, destinos, mensajes ni parámetros. Esas entidades deben procesarse por separado. `CALL_CONTACT` y `SEND_WHATSAPP` nunca deben ejecutar una acción sin los permisos, destinatario y confirmaciones explícitas existentes en MotoVoice. `NAVIGATION`, `BATTERY` y `TIME` están incluidas como intenciones candidatas, pero la app debe responder que aún no están disponibles hasta implementar sus acciones.
+RNN significa *Recurrent Neural Network* (red neuronal recurrente): procesa elementos de una secuencia en orden. Este proyecto usa una LSTM (*Long Short-Term Memory*), un tipo de RNN que puede conservar contexto de palabras anteriores. La capa Embedding convierte palabras en vectores numéricos; la LSTM procesa el orden; las capas densas producen puntuaciones para las etiquetas y Softmax las convierte en probabilidades. Se elige la intención más probable. Si la confianza es inferior a 0.70, la app trata el resultado como incierto.
 
-`CANCEL` depende del estado conversacional: una frase como “no” solo cancela si hay una acción pendiente; el modelo de intención no debe cancelar ni alterar una acción fuera de ese estado. `UNKNOWN` representa solicitudes fuera de las intenciones cubiertas y necesita ejemplos variados de frases reales.
+Las intenciones describen acciones (por ejemplo, `PLAY_MUSIC`, `CALL_CONTACT`, `SEND_WHATSAPP`, `CANCEL`, `UNKNOWN`). No identifican por sí mismas al contacto, extraen el mensaje ni autorizan ejecutar una acción. Para llamadas y WhatsApp siguen siendo necesarias las confirmaciones explícitas de la aplicación.
 
-## Límite actual de la evaluación
+## Límites de evaluación
 
-Los datos son frases redactadas, no grabaciones ni transcripciones reales de usuarios en una motocicleta. El split estratificado aleatorio sirve como primera comprobación, pero frases similares pueden quedar a ambos lados y dar una estimación optimista. Antes de considerar confiable el modelo, agrega un conjunto de evaluación aparte con frases nuevas, distintas personas, ruido y errores del reconocimiento de voz. No uses el resultado de prueba para elegir hiperparámetros repetidamente.
+Los ejemplos son frases redactadas, no grabaciones ni transcripciones reales de motociclistas. Frases muy parecidas pueden terminar en entrenamiento y prueba, haciendo que la evaluación aleatoria se vea mejor de lo que rendiría con personas nuevas. Antes de depender del modelo, evalúalo con frases separadas que no se usaron para entrenar, distintas voces, ruido y errores típicos del reconocimiento de voz. El conjunto de prueba no debe usarse repetidamente para elegir ajustes.
+
+`NAVIGATION`, `BATTERY` y `TIME` existen como etiquetas; la app contesta hora y batería, pero indica que navegación no está disponible todavía. Consulta el [README general](../README.md) para instalación de Android, permisos, uso y estructura del proyecto.

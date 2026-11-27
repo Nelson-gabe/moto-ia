@@ -179,6 +179,9 @@ private fun MotoVoiceApp() {
     var hasPhoneStatePermission by rememberSaveable {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED)
     }
+    var hasWhatsAppAccessibility by rememberSaveable {
+        mutableStateOf(WhatsAppAccessibilityService.isEnabled(context))
+    }
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, context) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
@@ -186,6 +189,7 @@ private fun MotoVoiceApp() {
                 hasContactsPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
                 hasCallPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
                 hasPhoneStatePermission = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
+                hasWhatsAppAccessibility = WhatsAppAccessibilityService.isEnabled(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -399,6 +403,7 @@ private fun MotoVoiceApp() {
                 hasContactsPermission = hasContactsPermission,
                 wakePhraseOne = settings.wakePhraseOne,
                 wakePhraseTwo = settings.wakePhraseTwo,
+                hasWhatsAppAccessibility = hasWhatsAppAccessibility,
                 audioRoute = audioRoute,
                 modifier = Modifier.padding(innerPadding),
                 onSafeModeChange = { enabled -> coroutineScope.launch { settingsRepository.setSafeMode(enabled) } },
@@ -407,6 +412,7 @@ private fun MotoVoiceApp() {
                 onSaveAlias = { nickname, contact -> coroutineScope.launch { settingsRepository.saveAlias(nickname, contact) } },
                 onRemoveAlias = { nickname -> coroutineScope.launch { settingsRepository.removeAlias(nickname) } },
                 onRequestContactsPermission = { requestContactsPermission() },
+                onOpenWhatsAppAccessibility = { WhatsAppAccessibilityService.openSettings(context) },
             )
         }
     }
@@ -620,6 +626,7 @@ private fun MotoVoiceApp() {
             },
         )
     }
+
 }
 
 @Composable
@@ -881,6 +888,7 @@ private fun SettingsHome(
     hasContactsPermission: Boolean,
     wakePhraseOne: String,
     wakePhraseTwo: String,
+    hasWhatsAppAccessibility: Boolean,
     audioRoute: AudioRouteState,
     modifier: Modifier = Modifier,
     onSafeModeChange: (Boolean) -> Unit,
@@ -889,6 +897,7 @@ private fun SettingsHome(
     onSaveAlias: (String, ResolvedContact) -> Unit,
     onRemoveAlias: (String) -> Unit,
     onRequestContactsPermission: () -> Unit,
+    onOpenWhatsAppAccessibility: () -> Unit,
 ) {
     var nickname by rememberSaveable { mutableStateOf("") }
     var selectedContact by remember { mutableStateOf<ResolvedContact?>(null) }
@@ -1042,8 +1051,34 @@ private fun SettingsHome(
             Spacer(Modifier.height(8.dp))
             Text("Concede el permiso de contactos para elegir a quién asociar cada apodo.", color = TextMuted, fontSize = 11.sp, lineHeight = 16.sp)
         }
-        Spacer(Modifier.height(24.dp))
         Text("Los apodos se guardan localmente y quedan vinculados al número seleccionado.", color = TextMuted, fontSize = 12.sp, lineHeight = 18.sp)
+        Spacer(Modifier.height(24.dp))
+        SettingSectionTitle("WHATSAPP", Icons.Rounded.Mic)
+        Text(
+            "Autoriza una vez el servicio de accesibilidad para verificar el chat y enviar el mensaje después de tu confirmación.",
+            color = TextMuted,
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+        )
+        Spacer(Modifier.height(8.dp))
+        SettingInfoRow(
+            "Envío de mensajes dictados por voz",
+            if (hasWhatsAppAccessibility) "Autorizado en Android" else "Requiere autorización en Accesibilidad",
+        )
+        Spacer(Modifier.height(10.dp))
+        Button(
+            onClick = onOpenWhatsAppAccessibility,
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF103C4A)),
+        ) {
+            Text("Autorizar envíos por voz", color = ElectricBlue, modifier = Modifier.padding(vertical = 4.dp))
+        }
+        Text(
+            "Android mostrará su pantalla de autorización. Si indica ajuste restringido, permite ese ajuste desde la ficha de MotoVoice AI en Aplicaciones.",
+            color = TextMuted,
+            fontSize = 11.sp,
+            lineHeight = 16.sp,
+        )
     }
 
     if (showContactPicker) {
