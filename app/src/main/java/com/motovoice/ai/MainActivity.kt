@@ -16,6 +16,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -82,7 +83,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -398,6 +401,7 @@ private fun MotoVoiceApp() {
             SettingsHome(
                 safeMode = settings.safeMode,
                 pauseForDirections = settings.pauseForDirections,
+                hasCallPermission = hasCallPermission,
                 aliases = settings.aliases,
                 contacts = phoneContacts,
                 hasContactsPermission = hasContactsPermission,
@@ -408,11 +412,15 @@ private fun MotoVoiceApp() {
                 modifier = Modifier.padding(innerPadding),
                 onSafeModeChange = { enabled -> coroutineScope.launch { settingsRepository.setSafeMode(enabled) } },
                 onPauseForDirectionsChange = { enabled -> coroutineScope.launch { settingsRepository.setPauseForDirections(enabled) } },
+                onRequestCallPermission = { requestCallPermission() },
                 onSaveWakePhrases = { first, second -> coroutineScope.launch { settingsRepository.saveWakePhrases(first, second) } },
                 onSaveAlias = { nickname, contact -> coroutineScope.launch { settingsRepository.saveAlias(nickname, contact) } },
                 onRemoveAlias = { nickname -> coroutineScope.launch { settingsRepository.removeAlias(nickname) } },
                 onRequestContactsPermission = { requestContactsPermission() },
                 onOpenWhatsAppAccessibility = { WhatsAppAccessibilityService.openSettings(context) },
+                onOpenUnlockSettings = {
+                    runCatching { context.startActivity(Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS)) }
+                },
             )
         }
     }
@@ -727,7 +735,12 @@ private fun Header(safeMode: Boolean) {
                     .background(Brush.linearGradient(listOf(Color(0xFF1D7591), Color(0xFF173C59)))),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Headphones, contentDescription = null, tint = ElectricBlue, modifier = Modifier.size(24.dp))
+                Image(
+                    painter = painterResource(R.drawable.motovoice_helmet_header),
+                    contentDescription = "Logo MotoVoice AI con casco",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                )
             }
             Spacer(Modifier.width(11.dp))
             Column {
@@ -883,6 +896,7 @@ private fun SafetyHint() {
 private fun SettingsHome(
     safeMode: Boolean,
     pauseForDirections: Boolean,
+    hasCallPermission: Boolean,
     aliases: List<ContactAlias>,
     contacts: List<ResolvedContact>,
     hasContactsPermission: Boolean,
@@ -893,11 +907,13 @@ private fun SettingsHome(
     modifier: Modifier = Modifier,
     onSafeModeChange: (Boolean) -> Unit,
     onPauseForDirectionsChange: (Boolean) -> Unit,
+    onRequestCallPermission: () -> Unit,
     onSaveWakePhrases: (String, String) -> Unit,
     onSaveAlias: (String, ResolvedContact) -> Unit,
     onRemoveAlias: (String) -> Unit,
     onRequestContactsPermission: () -> Unit,
     onOpenWhatsAppAccessibility: () -> Unit,
+    onOpenUnlockSettings: () -> Unit,
 ) {
     var nickname by rememberSaveable { mutableStateOf("") }
     var selectedContact by remember { mutableStateOf<ResolvedContact?>(null) }
@@ -924,6 +940,21 @@ private fun SettingsHome(
             checked = pauseForDirections,
             onCheckedChange = onPauseForDirectionsChange,
         )
+        Spacer(Modifier.height(16.dp))
+        SettingInfoRow(
+            "Llamadas directas",
+            if (hasCallPermission) "Permiso Teléfono concedido" else "Falta el permiso Teléfono; por eso se abre el marcador desde la notificación",
+        )
+        if (!hasCallPermission) {
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = onRequestCallPermission,
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF103C4A)),
+            ) {
+                Text("Activar llamadas directas", color = ElectricBlue, modifier = Modifier.padding(vertical = 4.dp))
+            }
+        }
         Spacer(Modifier.height(24.dp))
         SettingSectionTitle("DISPOSITIVOS", Icons.Rounded.Bluetooth)
         SettingInfoRow("Entrada detectada", audioRoute.input)
@@ -1079,6 +1110,19 @@ private fun SettingsHome(
             fontSize = 11.sp,
             lineHeight = 16.sp,
         )
+        Spacer(Modifier.height(16.dp))
+        SettingInfoRow(
+            "Usar WhatsApp con pantalla apagada",
+            "Android debe mantener el teléfono desbloqueado. Antes de conducir, configura Extender desbloqueo con tu intercomunicador Bluetooth de confianza; desbloquea el teléfono una vez y la pantalla podrá apagarse mientras siga conectado.",
+        )
+        Spacer(Modifier.height(10.dp))
+        Button(
+            onClick = onOpenUnlockSettings,
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = PanelRaised),
+        ) {
+            Text("Configurar desbloqueo extendido", color = ElectricBlue, modifier = Modifier.padding(vertical = 4.dp))
+        }
     }
 
     if (showContactPicker) {

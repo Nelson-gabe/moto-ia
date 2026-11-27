@@ -54,11 +54,15 @@ class WhatsAppAccessibilityService : AccessibilityService() {
         }
         return runCatching {
             wakeScreenForSend()
-            startActivity(
-                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
-                    .setPackage(WHATSAPP_PACKAGE)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+            if (getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true) {
+                startActivity(
+                    Intent(this, KeyguardDismissActivity::class.java)
+                        .putExtra(KeyguardDismissActivity.EXTRA_URL, url)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
+                )
+            } else {
+                openWhatsApp(url)
+            }
             handler.postDelayed({ trySend(id) }, 700)
             handler.postDelayed({ trySend(id) }, 1500)
             handler.postDelayed({
@@ -123,6 +127,22 @@ class WhatsAppAccessibilityService : AccessibilityService() {
     private fun isDeviceLocked(): Boolean {
         val keyguard = getSystemService(KeyguardManager::class.java) ?: return false
         return keyguard.isDeviceLocked
+    }
+
+    internal fun onKeyguardDismissFailed() {
+        finish(requestId, false, requiresUnlock = true)
+    }
+
+    internal fun openWhatsApp(url: String) {
+        launchWhatsApp(this, url)
+    }
+
+    private fun launchWhatsApp(context: Context, url: String) {
+        context.startActivity(
+            Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                .setPackage(WHATSAPP_PACKAGE)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
     }
 
     @Suppress("DEPRECATION")
@@ -191,6 +211,18 @@ class WhatsAppAccessibilityService : AccessibilityService() {
 
         fun openSettings(context: Context) {
             context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+
+        internal fun reportKeyguardDismissFailure() {
+            active?.onKeyguardDismissFailed()
+        }
+
+        internal fun launchWhatsApp(context: Context, url: String) {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                    .setPackage(WHATSAPP_PACKAGE)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
         }
     }
 }

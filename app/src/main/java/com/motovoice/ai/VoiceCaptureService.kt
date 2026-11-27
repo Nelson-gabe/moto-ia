@@ -937,8 +937,19 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             SecurityManager.requestConfirmation(
                 "Llamada a ${contact.displayName}",
                 onConfirmed = {
-                    if (callPermissionGranted && callStateMonitorAvailable) callContactAfterConfirmation = contact
-                    else {
+                    // Refresh the runtime permission at confirmation time because the user may
+                    // have granted it in Android Settings while the voice service stayed alive.
+                    callPermissionGranted = ContextCompat.checkSelfPermission(
+                        this@VoiceCaptureService,
+                        Manifest.permission.CALL_PHONE,
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (!callPermissionGranted) {
+                        pendingDialNumber = null
+                        updateNotification()
+                        speak("Android no permite llamar: activa el permiso Teléfono en Ajustes y vuelve a decir la llamada")
+                    } else if (callStateMonitorAvailable) {
+                        callContactAfterConfirmation = contact
+                    } else {
                         pendingDialNumber = contact.phoneNumber
                         updateNotification()
                     }
@@ -1009,9 +1020,9 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
                     } else {
                         service.updateNotification()
                         if (requiresUnlock) {
-                            service.speak("El teléfono está bloqueado. Desbloquéalo para enviar el mensaje")
+                            service.speak("Android bloqueó WhatsApp. Configura Extender desbloqueo con tu intercomunicador antes de conducir")
                         } else {
-                            service.speak("No pude verificar el chat. El mensaje sigue pendiente")
+                            service.speak("No pude confirmar el envío. Revisa WhatsApp antes de repetir el mensaje")
                         }
                     }
                 }
