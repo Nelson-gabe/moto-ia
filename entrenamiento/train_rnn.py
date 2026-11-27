@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import tensorflow as tf
 from sklearn.metrics import classification_report, confusion_matrix
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedGroupKFold
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATASET = ROOT / "motovoice_dataset.csv"
@@ -26,11 +26,18 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
-def load_dataset(path: Path) -> tuple[list[str], list[str]]:
+def split_group(text: str, label: str) -> str:
+    # Keep mechanically expanded versions of the same utterance together.
+    tokens = [token for token in normalize(text).split() if token not in {"por", "favor", "ahora"}]
+    return f"{label}:{' '.join(tokens)}"
+
+
+def load_dataset(path: Path) -> tuple[list[str], list[str], list[str]]:
     import csv
 
     texts: list[str] = []
     labels: list[str] = []
+    groups: list[str] = []
     seen: set[tuple[str, str]] = set()
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
@@ -47,9 +54,10 @@ def load_dataset(path: Path) -> tuple[list[str], list[str]]:
             seen.add(key)
             texts.append(text)
             labels.append(label)
+            groups.append(split_group(text, label))
     if len(set(labels)) < 2:
         raise ValueError("Se requieren al menos dos intenciones")
-    return texts, labels
+    return texts, labels, groups
 
 
 def build_model(vocabulary_size: int, num_classes: int, sequence_length: int) -> tf.keras.Model:
@@ -77,16 +85,23 @@ def main() -> None:
     random.seed(SEED)
     np.random.seed(SEED)
     tf.keras.utils.set_random_seed(SEED)
-    texts, labels = load_dataset(args.data)
+    texts, labels, groups = load_dataset(args.data)
     class_names = sorted(set(labels))
     label_to_id = {label: index for index, label in enumerate(class_names)}
     y = np.array([label_to_id[label] for label in labels], dtype=np.int32)
-    x_train, x_test, y_train, y_test = train_test_split(
-        np.array(texts, dtype=object), y, test_size=0.2, random_state=SEED, stratify=y
-    )
-    x_train, x_val, y_train, y_val = train_test_split(
-        x_train, y_train, test_size=0.25, random_state=SEED, stratify=y_train
-    )
+    x_all = np.array(texts, dtype=object)
+    group_ids = np.array(groups, dtype=object)
+    outer_split = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
+    train_val_indices, test_indices = next(outer_split.split(x_all, y, group_ids))
+    x_train_val, y_train_val = x_all[train_val_indices], y[train_val_indices]
+    groups_train_val = group_ids[train_val_indices]
+    test_indices = np.asarray(test_indices)
+    x_test, y_test = x_all[test_indices], y[test_indices]
+
+    validation_split = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=SEED + 1)
+    train_indices, val_indices = next(validation_split.split(x_train_val, y_train_val, groups_train_val))
+    x_train, y_train = x_train_val[train_indices], y_train_val[train_indices]
+    x_val, y_val = x_train_val[val_indices], y_train_val[val_indices]
 
     vectorizer = tf.keras.layers.TextVectorization(
         max_tokens=5000, standardize=None, split="whitespace", output_mode="int"
@@ -104,13 +119,18 @@ def main() -> None:
     model = build_model(len(vocabulary), len(class_names), max_length)
     model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    class_counts = np.bincount(y_train, minlength=len(class_names))
+    class_weights = {
+        class_id: float(len(y_train) / (len(class_names) * count))
+        for class_id, count in enumerate(class_counts) if count > 0
+    }
     args.output.mkdir(parents=True, exist_ok=True)
     callbacks = [
         tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=8, restore_best_weights=True),
         tf.keras.callbacks.ModelCheckpoint(args.output / "best_model.keras", monitor="val_loss", save_best_only=True),
     ]
     model.fit(x_train_ids, y_train, validation_data=(x_val_ids, y_val), epochs=args.epochs,
-              batch_size=args.batch_size, callbacks=callbacks, verbose=1)
+              batch_size=args.batch_size, class_weight=class_weights, callbacks=callbacks, verbose=1)
 
     best = tf.keras.models.load_model(args.output / "best_model.keras")
     probabilities = best.predict(x_test_ids, verbose=0)
@@ -131,7 +151,8 @@ def main() -> None:
         "confidence_threshold": 0.70,
         "seed": SEED,
         "test_report": report,
-        "notes": "La evaluación aleatoria puede sobreestimar generalización entre frases similares. Validar con voces y frases nuevas antes de usar.",
+        "validation_protocol": "StratifiedGroupKFold; variantes con palabras de cortesía/tiempo quedan en el mismo grupo",
+        "notes": "El conjunto es texto sintético: aún se debe validar con transcripciones reales del teléfono, voces nuevas y ruido antes de depender de él.",
     }
     (args.output / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     converter = tf.lite.TFLiteConverter.from_keras_model(best)

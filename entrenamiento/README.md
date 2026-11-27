@@ -4,8 +4,8 @@ Esta carpeta contiene los datos y el programa para entrenar la red neuronal que 
 
 ## Archivos
 
-- `motovoice_dataset.csv`: 325 frases redactadas en español, distribuidas en 13 intenciones (25 por intención). Columnas: `text,intent`.
-- `prepare_dataset.py`: toma el CSV de la raíz, elimina duplicados y agrega paráfrasis revisadas para reconstruir este dataset.
+- `motovoice_dataset.csv`: frases en español, distribuidas en 13 intenciones. Columnas: `text,intent`.
+- `prepare_dataset.py`: toma el CSV de la raíz, elimina duplicados, colapsa variaciones artificiales que solo agregaban “por favor/ahora”, limita clases sobrerrepresentadas y agrega expresiones cotidianas revisadas.
 - `train_rnn.py`: prepara, entrena y evalúa la LSTM, guarda los artefactos y copia el modelo y metadatos a los recursos de Android.
 - `requirements.txt`: dependencias de Python.
 - `artifacts/`: modelo Keras, modelo TensorFlow Lite y metadatos generados por el entrenamiento.
@@ -26,7 +26,7 @@ python train_rnn.py
 
 Si ya tienes `(.venv)` activo, no crees otro entorno: ejecuta `python -m pip install -r requirements.txt` y luego `python train_rnn.py`.
 
-El entrenamiento usa una semilla fija (42), separa los ejemplos en 60% entrenamiento, 20% validación y 20% prueba, y conserva proporciones similares de cada etiqueta. Admite hasta 60 épocas con lotes de 16 y detención temprana. La salida incluye un reporte por intención y una matriz de confusión. Al terminar, el clasificador TFLite y su vocabulario se copian a `../app/src/main/assets/` para que la app use el nuevo modelo.
+El entrenamiento usa una semilla fija (42), separa los ejemplos en 60% entrenamiento, 20% validación y 20% prueba mediante partición estratificada por grupos de frases equivalentes. Así, las variantes que solo agregan “por favor” o “ahora” no quedan repartidas entre entrenamiento y prueba. Admite hasta 60 épocas con lotes de 16 y detención temprana. La salida incluye un reporte por intención y una matriz de confusión. Al terminar, el clasificador TFLite y su vocabulario se copian a `../app/src/main/assets/` para que la app use el nuevo modelo.
 
 ## Cómo funciona la red
 
@@ -36,6 +36,6 @@ Las intenciones describen acciones (por ejemplo, `PLAY_MUSIC`, `CALL_CONTACT`, `
 
 ## Límites de evaluación
 
-Los ejemplos son frases redactadas, no grabaciones ni transcripciones reales de motociclistas. Frases muy parecidas pueden terminar en entrenamiento y prueba, haciendo que la evaluación aleatoria se vea mejor de lo que rendiría con personas nuevas. Antes de depender del modelo, evalúalo con frases separadas que no se usaron para entrenar, distintas voces, ruido y errores típicos del reconocimiento de voz. El conjunto de prueba no debe usarse repetidamente para elegir ajustes.
+Los ejemplos son frases redactadas, no grabaciones ni transcripciones reales de motociclistas. La evaluación agrupada evita una fuga común, pero aun así el resultado debe comprobarse con transcripciones reales del teléfono, voces nuevas, ruido y errores típicos del reconocimiento de voz. El conjunto de prueba no debe usarse repetidamente para elegir ajustes.
 
 `NAVIGATION`, `BATTERY` y `TIME` existen como etiquetas; la app contesta hora y batería, pero indica que navegación no está disponible todavía. Consulta el [README general](../README.md) para instalación de Android, permisos, uso y estructura del proyecto.

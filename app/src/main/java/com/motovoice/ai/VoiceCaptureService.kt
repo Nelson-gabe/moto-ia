@@ -399,6 +399,16 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             beginContactFlow(utterance, ContactMode.WHATSAPP)
             return
         }
+        handleBasicMusicAlias(utterance)?.let { response ->
+            speak(response)
+            return
+        }
+        // Prefer the existing deterministic handler for commands it already recognizes;
+        // a confident but mistaken RNN label must not override an exact basic music command.
+        MusicManager.handle(this, utterance)?.let { response ->
+            speak(response)
+            return
+        }
         val classifier = intentClassifier
         val prediction = classifier?.predict(utterance)
         if (classifier == null || prediction == null || prediction.confidence < classifier.confidenceThreshold) {
@@ -432,6 +442,21 @@ class VoiceCaptureService : Service(), TextToSpeech.OnInitListener {
             "UNKNOWN" -> speak("Ese comando todavía no está disponible. Repite o di cancelar")
             else -> speak("No entendí el comando. Repite o di cancelar")
         }
+    }
+
+    /** Route short, unambiguous media verbs before ML so a wrong confident label cannot reverse them. */
+    private fun handleBasicMusicAlias(utterance: String): String? {
+        val tokens = normalizeContactName(utterance).split(' ').filter(String::isNotBlank).toSet()
+        val media = tokens.any { it in setOf("musica", "cancion", "canciones", "pista", "pistas", "reproduccion", "reproductor", "audio") }
+        if (!media) return null
+        val intent = when {
+            tokens.any { it in setOf("pausa", "pausar", "deten", "detener", "para", "parar", "suspende", "suspender", "interrumpe", "interrumpir") } -> "PAUSE_MUSIC"
+            tokens.any { it in setOf("anterior", "previa", "previo", "atras", "retrocede", "retroceder") } -> "PREVIOUS_SONG"
+            tokens.any { it in setOf("siguiente", "proxima", "proximo", "avanza", "avanzar", "salta", "saltar") } -> "NEXT_SONG"
+            tokens.any { it in setOf("reproduce", "reproducir", "pon", "poner", "inicia", "iniciar", "arranca", "arrancar", "empieza", "empezar", "play") } -> "PLAY_MUSIC"
+            else -> return null
+        }
+        return MusicManager.handleIntent(this, intent)
     }
 
     private fun beginContactFlow(utterance: String, mode: ContactMode) {

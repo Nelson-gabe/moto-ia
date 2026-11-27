@@ -11,233 +11,22 @@ cuánta carga tiene el celular,BATTERY
 cuánta carga tiene mi teléfono,BATTERY
 cuánto le queda al celular,BATTERY
 cuánto porcentaje de batería queda,BATTERY
+cuánto porcentaje tiene mi teléfono,BATTERY
 cómo está de carga el teléfono,BATTERY
 cómo está la batería,BATTERY
 cómo está la carga,BATTERY
 cómo está mi celular de batería,BATTERY
+dime cuánta batería le queda a mi celular,BATTERY
 dime cuánto queda de batería,BATTERY
 dime cuánto tengo de batería,BATTERY
 dime el porcentaje de batería,BATTERY
 dime la batería,BATTERY
 mi batería está baja,BATTERY
+mi celular tiene cuánta batería,BATTERY
 muestra el nivel de carga,BATTERY
 necesito revisar la batería,BATTERY
-"por favor, consulta la carga del teléfono",BATTERY
-"por favor, consulta la carga del teléfono ahora",BATTERY
-"por favor, consulta la carga del teléfono por favor",BATTERY
-"por favor, consulta la carga del teléfono por favor ahora",BATTERY
-"por favor, cuánta batería queda",BATTERY
-"por favor, cuánta batería queda ahora",BATTERY
-"por favor, cuánta batería queda por favor",BATTERY
-"por favor, cuánta batería queda por favor ahora",BATTERY
-"por favor, cuánta batería tengo",BATTERY
-"por favor, cuánta batería tengo ahora",BATTERY
-"por favor, cuánta batería tengo por favor",BATTERY
-"por favor, cuánta batería tengo por favor ahora",BATTERY
-"por favor, cuánta batería tiene mi celular",BATTERY
-"por favor, cuánta batería tiene mi celular ahora",BATTERY
-"por favor, cuánta batería tiene mi celular por favor",BATTERY
-"por favor, cuánta batería tiene mi celular por favor ahora",BATTERY
-"por favor, cuánta carga le queda al celular",BATTERY
-"por favor, cuánta carga le queda al celular ahora",BATTERY
-"por favor, cuánta carga le queda al celular por favor",BATTERY
-"por favor, cuánta carga le queda al celular por favor ahora",BATTERY
-"por favor, cuánta carga tiene mi teléfono",BATTERY
-"por favor, cuánta carga tiene mi teléfono ahora",BATTERY
-"por favor, cuánta carga tiene mi teléfono por favor",BATTERY
-"por favor, cuánta carga tiene mi teléfono por favor ahora",BATTERY
-"por favor, cuánto porcentaje de batería queda",BATTERY
-"por favor, cuánto porcentaje de batería queda ahora",BATTERY
-"por favor, cuánto porcentaje de batería queda por favor",BATTERY
-"por favor, cuánto porcentaje de batería queda por favor ahora",BATTERY
-"por favor, cómo está de carga el teléfono",BATTERY
-"por favor, cómo está de carga el teléfono ahora",BATTERY
-"por favor, cómo está de carga el teléfono por favor",BATTERY
-"por favor, cómo está de carga el teléfono por favor ahora",BATTERY
-"por favor, cómo está la batería",BATTERY
-"por favor, cómo está la batería ahora",BATTERY
-"por favor, cómo está la batería por favor",BATTERY
-"por favor, cómo está la batería por favor ahora",BATTERY
-"por favor, dime cuánto queda de batería",BATTERY
-"por favor, dime cuánto queda de batería ahora",BATTERY
-"por favor, dime cuánto queda de batería por favor",BATTERY
-"por favor, dime cuánto queda de batería por favor ahora",BATTERY
-"por favor, dime el porcentaje de batería",BATTERY
-"por favor, dime el porcentaje de batería ahora",BATTERY
-"por favor, dime el porcentaje de batería por favor",BATTERY
-"por favor, dime el porcentaje de batería por favor ahora",BATTERY
-"por favor, muestra el nivel de carga",BATTERY
-"por favor, muestra el nivel de carga ahora",BATTERY
-"por favor, muestra el nivel de carga por favor",BATTERY
-"por favor, muestra el nivel de carga por favor ahora",BATTERY
-"por favor, necesito revisar la batería",BATTERY
-"por favor, necesito revisar la batería ahora",BATTERY
-"por favor, necesito revisar la batería por favor",BATTERY
-"por favor, necesito revisar la batería por favor ahora",BATTERY
-"por favor, por favor, consulta la carga del teléfono ahora",BATTERY
-"por favor, por favor, consulta la carga del teléfono ahora por favor ahora",BATTERY
-"por favor, por favor, consulta la carga del teléfono por favor",BATTERY
-"por favor, por favor, consulta la carga del teléfono por favor ahora",BATTERY
-"por favor, por favor, consulta la carga del teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, cuánta batería queda ahora",BATTERY
-"por favor, por favor, cuánta batería queda ahora por favor ahora",BATTERY
-"por favor, por favor, cuánta batería queda por favor",BATTERY
-"por favor, por favor, cuánta batería queda por favor ahora",BATTERY
-"por favor, por favor, cuánta batería queda por favor por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tengo ahora",BATTERY
-"por favor, por favor, cuánta batería tengo ahora por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tengo por favor",BATTERY
-"por favor, por favor, cuánta batería tengo por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tengo por favor por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tiene mi celular ahora",BATTERY
-"por favor, por favor, cuánta batería tiene mi celular ahora por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tiene mi celular por favor",BATTERY
-"por favor, por favor, cuánta batería tiene mi celular por favor ahora",BATTERY
-"por favor, por favor, cuánta batería tiene mi celular por favor por favor ahora",BATTERY
-"por favor, por favor, cuánta carga le queda al celular ahora",BATTERY
-"por favor, por favor, cuánta carga le queda al celular ahora por favor ahora",BATTERY
-"por favor, por favor, cuánta carga le queda al celular por favor",BATTERY
-"por favor, por favor, cuánta carga le queda al celular por favor ahora",BATTERY
-"por favor, por favor, cuánta carga le queda al celular por favor por favor ahora",BATTERY
-"por favor, por favor, cuánta carga tiene mi teléfono ahora",BATTERY
-"por favor, por favor, cuánta carga tiene mi teléfono por favor",BATTERY
-"por favor, por favor, cuánta carga tiene mi teléfono por favor ahora",BATTERY
-"por favor, por favor, cuánta carga tiene mi teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, cuánto porcentaje de batería queda ahora",BATTERY
-"por favor, por favor, cuánto porcentaje de batería queda por favor",BATTERY
-"por favor, por favor, cuánto porcentaje de batería queda por favor ahora",BATTERY
-"por favor, por favor, cuánto porcentaje de batería queda por favor por favor ahora",BATTERY
-"por favor, por favor, cómo está de carga el teléfono ahora",BATTERY
-"por favor, por favor, cómo está de carga el teléfono ahora por favor ahora",BATTERY
-"por favor, por favor, cómo está de carga el teléfono por favor",BATTERY
-"por favor, por favor, cómo está de carga el teléfono por favor ahora",BATTERY
-"por favor, por favor, cómo está de carga el teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, cómo está la batería ahora",BATTERY
-"por favor, por favor, cómo está la batería ahora por favor ahora",BATTERY
-"por favor, por favor, cómo está la batería por favor",BATTERY
-"por favor, por favor, cómo está la batería por favor ahora",BATTERY
-"por favor, por favor, cómo está la batería por favor por favor ahora",BATTERY
-"por favor, por favor, dime cuánto queda de batería ahora",BATTERY
-"por favor, por favor, dime cuánto queda de batería ahora por favor ahora",BATTERY
-"por favor, por favor, dime cuánto queda de batería por favor",BATTERY
-"por favor, por favor, dime cuánto queda de batería por favor ahora",BATTERY
-"por favor, por favor, dime cuánto queda de batería por favor por favor ahora",BATTERY
-"por favor, por favor, dime el porcentaje de batería ahora",BATTERY
-"por favor, por favor, dime el porcentaje de batería ahora por favor ahora",BATTERY
-"por favor, por favor, dime el porcentaje de batería por favor",BATTERY
-"por favor, por favor, dime el porcentaje de batería por favor ahora",BATTERY
-"por favor, por favor, dime el porcentaje de batería por favor por favor ahora",BATTERY
-"por favor, por favor, muestra el nivel de carga ahora",BATTERY
-"por favor, por favor, muestra el nivel de carga por favor",BATTERY
-"por favor, por favor, muestra el nivel de carga por favor ahora",BATTERY
-"por favor, por favor, muestra el nivel de carga por favor por favor ahora",BATTERY
-"por favor, por favor, necesito revisar la batería ahora",BATTERY
-"por favor, por favor, necesito revisar la batería por favor",BATTERY
-"por favor, por favor, necesito revisar la batería por favor ahora",BATTERY
-"por favor, por favor, necesito revisar la batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, consulta la carga del teléfono por favor ahora",BATTERY
-"por favor, por favor, por favor, consulta la carga del teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería queda por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería queda por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería tengo por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería tengo por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería tiene mi celular por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta batería tiene mi celular por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta carga le queda al celular por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta carga le queda al celular por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta carga tiene mi teléfono por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánta carga tiene mi teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánto porcentaje de batería queda por favor ahora",BATTERY
-"por favor, por favor, por favor, cuánto porcentaje de batería queda por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cómo está de carga el teléfono por favor ahora",BATTERY
-"por favor, por favor, por favor, cómo está de carga el teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, cómo está la batería por favor ahora",BATTERY
-"por favor, por favor, por favor, cómo está la batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, dime cuánto queda de batería por favor ahora",BATTERY
-"por favor, por favor, por favor, dime cuánto queda de batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, dime el porcentaje de batería por favor ahora",BATTERY
-"por favor, por favor, por favor, dime el porcentaje de batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, muestra el nivel de carga por favor ahora",BATTERY
-"por favor, por favor, por favor, muestra el nivel de carga por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, necesito revisar la batería por favor ahora",BATTERY
-"por favor, por favor, por favor, necesito revisar la batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, puedes consultar mi batería por favor ahora",BATTERY
-"por favor, por favor, por favor, puedes consultar mi batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, quiero saber el nivel de batería por favor ahora",BATTERY
-"por favor, por favor, por favor, quiero saber el nivel de batería por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, qué carga tiene el celular por favor ahora",BATTERY
-"por favor, por favor, por favor, qué carga tiene el celular por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, qué nivel de batería tiene el teléfono por favor ahora",BATTERY
-"por favor, por favor, por favor, qué nivel de batería tiene el teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, qué porcentaje de carga tengo por favor ahora",BATTERY
-"por favor, por favor, por favor, qué porcentaje de carga tengo por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, revisa cuánta carga queda por favor ahora",BATTERY
-"por favor, por favor, por favor, revisa cuánta carga queda por favor por favor ahora",BATTERY
-"por favor, por favor, por favor, revisa el nivel de batería por favor ahora",BATTERY
-"por favor, por favor, por favor, revisa el nivel de batería por favor por favor ahora",BATTERY
-"por favor, por favor, puedes consultar mi batería ahora",BATTERY
-"por favor, por favor, puedes consultar mi batería por favor",BATTERY
-"por favor, por favor, puedes consultar mi batería por favor ahora",BATTERY
-"por favor, por favor, puedes consultar mi batería por favor por favor ahora",BATTERY
-"por favor, por favor, quiero saber el nivel de batería ahora",BATTERY
-"por favor, por favor, quiero saber el nivel de batería ahora por favor ahora",BATTERY
-"por favor, por favor, quiero saber el nivel de batería por favor",BATTERY
-"por favor, por favor, quiero saber el nivel de batería por favor ahora",BATTERY
-"por favor, por favor, quiero saber el nivel de batería por favor por favor ahora",BATTERY
-"por favor, por favor, qué carga tiene el celular ahora",BATTERY
-"por favor, por favor, qué carga tiene el celular ahora por favor ahora",BATTERY
-"por favor, por favor, qué carga tiene el celular por favor",BATTERY
-"por favor, por favor, qué carga tiene el celular por favor ahora",BATTERY
-"por favor, por favor, qué carga tiene el celular por favor por favor ahora",BATTERY
-"por favor, por favor, qué nivel de batería tiene el teléfono ahora",BATTERY
-"por favor, por favor, qué nivel de batería tiene el teléfono ahora por favor ahora",BATTERY
-"por favor, por favor, qué nivel de batería tiene el teléfono por favor",BATTERY
-"por favor, por favor, qué nivel de batería tiene el teléfono por favor ahora",BATTERY
-"por favor, por favor, qué nivel de batería tiene el teléfono por favor por favor ahora",BATTERY
-"por favor, por favor, qué porcentaje de carga tengo ahora",BATTERY
-"por favor, por favor, qué porcentaje de carga tengo ahora por favor ahora",BATTERY
-"por favor, por favor, qué porcentaje de carga tengo por favor",BATTERY
-"por favor, por favor, qué porcentaje de carga tengo por favor ahora",BATTERY
-"por favor, por favor, qué porcentaje de carga tengo por favor por favor ahora",BATTERY
-"por favor, por favor, revisa cuánta carga queda ahora",BATTERY
-"por favor, por favor, revisa cuánta carga queda ahora por favor ahora",BATTERY
-"por favor, por favor, revisa cuánta carga queda por favor",BATTERY
-"por favor, por favor, revisa cuánta carga queda por favor ahora",BATTERY
-"por favor, por favor, revisa cuánta carga queda por favor por favor ahora",BATTERY
-"por favor, por favor, revisa el nivel de batería ahora",BATTERY
-"por favor, por favor, revisa el nivel de batería ahora por favor ahora",BATTERY
-"por favor, por favor, revisa el nivel de batería por favor",BATTERY
-"por favor, por favor, revisa el nivel de batería por favor ahora",BATTERY
-"por favor, por favor, revisa el nivel de batería por favor por favor ahora",BATTERY
-"por favor, puedes consultar mi batería",BATTERY
-"por favor, puedes consultar mi batería ahora",BATTERY
-"por favor, puedes consultar mi batería por favor",BATTERY
-"por favor, puedes consultar mi batería por favor ahora",BATTERY
-"por favor, quiero saber el nivel de batería",BATTERY
-"por favor, quiero saber el nivel de batería ahora",BATTERY
-"por favor, quiero saber el nivel de batería por favor",BATTERY
-"por favor, quiero saber el nivel de batería por favor ahora",BATTERY
-"por favor, qué carga tiene el celular",BATTERY
-"por favor, qué carga tiene el celular ahora",BATTERY
-"por favor, qué carga tiene el celular por favor",BATTERY
-"por favor, qué carga tiene el celular por favor ahora",BATTERY
-"por favor, qué nivel de batería tiene el teléfono",BATTERY
-"por favor, qué nivel de batería tiene el teléfono ahora",BATTERY
-"por favor, qué nivel de batería tiene el teléfono por favor",BATTERY
-"por favor, qué nivel de batería tiene el teléfono por favor ahora",BATTERY
-"por favor, qué porcentaje de carga tengo",BATTERY
-"por favor, qué porcentaje de carga tengo ahora",BATTERY
-"por favor, qué porcentaje de carga tengo por favor",BATTERY
-"por favor, qué porcentaje de carga tengo por favor ahora",BATTERY
-"por favor, revisa cuánta carga queda",BATTERY
-"por favor, revisa cuánta carga queda ahora",BATTERY
-"por favor, revisa cuánta carga queda por favor",BATTERY
-"por favor, revisa cuánta carga queda por favor ahora",BATTERY
-"por favor, revisa el nivel de batería",BATTERY
-"por favor, revisa el nivel de batería ahora",BATTERY
-"por favor, revisa el nivel de batería por favor",BATTERY
-"por favor, revisa el nivel de batería por favor ahora",BATTERY
 puedes consultar mi batería,BATTERY
+quiero revisar el porcentaje de carga,BATTERY
 quiero saber el nivel de batería,BATTERY
 quiero saber mi batería,BATTERY
 qué batería tengo,BATTERY
@@ -249,262 +38,52 @@ qué porcentaje de carga tengo,BATTERY
 revisa cuánta carga queda,BATTERY
 revisa el nivel de batería,BATTERY
 revisa mi batería,BATTERY
-comunícame con Ana,CALL_CONTACT
 comunícame con Andrés,CALL_CONTACT
-comunícame con Camila,CALL_CONTACT
-comunícame con Carlos,CALL_CONTACT
-comunícame con Daniel,CALL_CONTACT
-comunícame con el contacto favorito,CALL_CONTACT
 comunícame con Juan,CALL_CONTACT
 comunícame con Laura,CALL_CONTACT
 comunícame con María,CALL_CONTACT
-comunícame con mi amigo,CALL_CONTACT
-comunícame con mi esposa,CALL_CONTACT
-comunícame con mi esposo,CALL_CONTACT
-comunícame con mi hermana,CALL_CONTACT
-comunícame con mi hermano,CALL_CONTACT
-comunícame con mi jefe,CALL_CONTACT
-comunícame con mi mamá,CALL_CONTACT
-comunícame con mi papá,CALL_CONTACT
-comunícame con Pedro,CALL_CONTACT
-comunícame con Sofía,CALL_CONTACT
-comunícame con Valentina,CALL_CONTACT
-conecta mi llamada con Ana,CALL_CONTACT
 conecta mi llamada con Andrés,CALL_CONTACT
 conecta mi llamada con Camila,CALL_CONTACT
-conecta mi llamada con Carlos,CALL_CONTACT
-conecta mi llamada con Daniel,CALL_CONTACT
 conecta mi llamada con el contacto favorito,CALL_CONTACT
-conecta mi llamada con Juan,CALL_CONTACT
 conecta mi llamada con Laura,CALL_CONTACT
-conecta mi llamada con María,CALL_CONTACT
-conecta mi llamada con mi amigo,CALL_CONTACT
-conecta mi llamada con mi esposa,CALL_CONTACT
-conecta mi llamada con mi esposo,CALL_CONTACT
-conecta mi llamada con mi hermana,CALL_CONTACT
-conecta mi llamada con mi hermano,CALL_CONTACT
 conecta mi llamada con mi jefe,CALL_CONTACT
-conecta mi llamada con mi mamá,CALL_CONTACT
-conecta mi llamada con mi papá,CALL_CONTACT
-conecta mi llamada con Pedro,CALL_CONTACT
-conecta mi llamada con Sofía,CALL_CONTACT
-conecta mi llamada con Valentina,CALL_CONTACT
-haz una llamada,CALL_CONTACT
-haz una llamada a Ana,CALL_CONTACT
-haz una llamada a Andrés,CALL_CONTACT
-haz una llamada a Camila,CALL_CONTACT
-haz una llamada a Carlos,CALL_CONTACT
-haz una llamada a Daniel,CALL_CONTACT
-haz una llamada a el contacto favorito,CALL_CONTACT
-haz una llamada a Juan,CALL_CONTACT
-haz una llamada a Laura,CALL_CONTACT
 haz una llamada a mamá,CALL_CONTACT
-haz una llamada a María,CALL_CONTACT
-haz una llamada a mi amigo,CALL_CONTACT
-haz una llamada a mi esposa,CALL_CONTACT
-haz una llamada a mi esposo,CALL_CONTACT
 haz una llamada a mi hermana,CALL_CONTACT
 haz una llamada a mi hermano,CALL_CONTACT
 haz una llamada a mi jefe,CALL_CONTACT
-haz una llamada a mi mamá,CALL_CONTACT
 haz una llamada a mi papá,CALL_CONTACT
-haz una llamada a Pedro,CALL_CONTACT
-haz una llamada a Sofía,CALL_CONTACT
 haz una llamada a Valentina,CALL_CONTACT
-hazme una llamada a Ana,CALL_CONTACT
-hazme una llamada a Andrés,CALL_CONTACT
-hazme una llamada a Carlos,CALL_CONTACT
-hazme una llamada a Laura,CALL_CONTACT
-inicia una llamada con Ana,CALL_CONTACT
-inicia una llamada con Andrés,CALL_CONTACT
 inicia una llamada con Camila,CALL_CONTACT
 inicia una llamada con Carlos,CALL_CONTACT
-inicia una llamada con Daniel,CALL_CONTACT
-inicia una llamada con el contacto favorito,CALL_CONTACT
-inicia una llamada con Juan,CALL_CONTACT
-inicia una llamada con Laura,CALL_CONTACT
-inicia una llamada con María,CALL_CONTACT
-inicia una llamada con mi amigo,CALL_CONTACT
-inicia una llamada con mi esposa,CALL_CONTACT
-inicia una llamada con mi esposo,CALL_CONTACT
-inicia una llamada con mi hermana,CALL_CONTACT
-inicia una llamada con mi hermano,CALL_CONTACT
-inicia una llamada con mi jefe,CALL_CONTACT
-inicia una llamada con mi mamá,CALL_CONTACT
-inicia una llamada con mi papá,CALL_CONTACT
-inicia una llamada con Pedro,CALL_CONTACT
-inicia una llamada con Sofía,CALL_CONTACT
-inicia una llamada con Valentina,CALL_CONTACT
-llama a Ana,CALL_CONTACT
-llama a Andrés,CALL_CONTACT
-llama a Camila,CALL_CONTACT
-llama a Carlos,CALL_CONTACT
-llama a Daniel,CALL_CONTACT
-llama a el contacto favorito,CALL_CONTACT
-llama a Juan,CALL_CONTACT
-llama a Laura,CALL_CONTACT
-llama a mamá,CALL_CONTACT
-llama a María,CALL_CONTACT
-llama a mi amigo,CALL_CONTACT
-llama a mi esposa,CALL_CONTACT
-llama a mi esposo,CALL_CONTACT
-llama a mi hermana,CALL_CONTACT
-llama a mi hermano,CALL_CONTACT
-llama a mi jefe,CALL_CONTACT
-llama a mi mamá,CALL_CONTACT
-llama a mi papá,CALL_CONTACT
-llama a Pedro,CALL_CONTACT
 llama a Sofía,CALL_CONTACT
 llama a Valentina,CALL_CONTACT
-llama por teléfono a Ana,CALL_CONTACT
-llama por teléfono a Andrés,CALL_CONTACT
-llama por teléfono a Camila,CALL_CONTACT
-llama por teléfono a Carlos,CALL_CONTACT
-llama por teléfono a Daniel,CALL_CONTACT
 llama por teléfono a el contacto favorito,CALL_CONTACT
-llama por teléfono a Juan,CALL_CONTACT
-llama por teléfono a Laura,CALL_CONTACT
-llama por teléfono a María,CALL_CONTACT
-llama por teléfono a mi amigo,CALL_CONTACT
-llama por teléfono a mi esposa,CALL_CONTACT
-llama por teléfono a mi esposo,CALL_CONTACT
-llama por teléfono a mi hermana,CALL_CONTACT
-llama por teléfono a mi hermano,CALL_CONTACT
-llama por teléfono a mi jefe,CALL_CONTACT
-llama por teléfono a mi mamá,CALL_CONTACT
-llama por teléfono a mi papá,CALL_CONTACT
-llama por teléfono a Pedro,CALL_CONTACT
-llama por teléfono a Sofía,CALL_CONTACT
-llama por teléfono a Valentina,CALL_CONTACT
 marca a Ana,CALL_CONTACT
-marca a Andrés,CALL_CONTACT
-marca a Camila,CALL_CONTACT
-marca a Carlos,CALL_CONTACT
-marca a Daniel,CALL_CONTACT
-marca a el contacto favorito,CALL_CONTACT
-marca a Juan,CALL_CONTACT
-marca a Laura,CALL_CONTACT
-marca a María,CALL_CONTACT
-marca a mi amigo,CALL_CONTACT
 marca a mi esposa,CALL_CONTACT
-marca a mi esposo,CALL_CONTACT
-marca a mi hermana,CALL_CONTACT
-marca a mi hermano,CALL_CONTACT
 marca a mi jefe,CALL_CONTACT
-marca a mi mamá,CALL_CONTACT
-marca a mi papá,CALL_CONTACT
-marca a Pedro,CALL_CONTACT
-marca a Sofía,CALL_CONTACT
-marca a Valentina,CALL_CONTACT
-marca el número de Ana,CALL_CONTACT
 marca el número de Andrés,CALL_CONTACT
 marca el número de Camila,CALL_CONTACT
-marca el número de Carlos,CALL_CONTACT
-marca el número de Daniel,CALL_CONTACT
 marca el número de el contacto favorito,CALL_CONTACT
-marca el número de Juan,CALL_CONTACT
-marca el número de Laura,CALL_CONTACT
-marca el número de María,CALL_CONTACT
-marca el número de mi amigo,CALL_CONTACT
-marca el número de mi esposa,CALL_CONTACT
-marca el número de mi esposo,CALL_CONTACT
-marca el número de mi hermana,CALL_CONTACT
-marca el número de mi hermano,CALL_CONTACT
 marca el número de mi jefe,CALL_CONTACT
-marca el número de mi mamá,CALL_CONTACT
-marca el número de mi papá,CALL_CONTACT
 marca el número de Pedro,CALL_CONTACT
-marca el número de Sofía,CALL_CONTACT
-marca el número de Valentina,CALL_CONTACT
-necesito llamar a Ana,CALL_CONTACT
-necesito llamar a Andrés,CALL_CONTACT
-necesito llamar a Camila,CALL_CONTACT
-necesito llamar a Carlos,CALL_CONTACT
 necesito llamar a Daniel,CALL_CONTACT
-necesito llamar a el contacto favorito,CALL_CONTACT
-necesito llamar a Juan,CALL_CONTACT
-necesito llamar a Laura,CALL_CONTACT
-necesito llamar a María,CALL_CONTACT
-necesito llamar a mi amigo,CALL_CONTACT
 necesito llamar a mi esposa,CALL_CONTACT
-necesito llamar a mi esposo,CALL_CONTACT
-necesito llamar a mi hermana,CALL_CONTACT
-necesito llamar a mi hermano,CALL_CONTACT
 necesito llamar a mi jefe,CALL_CONTACT
-necesito llamar a mi mamá,CALL_CONTACT
-necesito llamar a mi papá,CALL_CONTACT
-necesito llamar a Pedro,CALL_CONTACT
-necesito llamar a Sofía,CALL_CONTACT
+necesito llamar a un contacto,CALL_CONTACT
 necesito llamar a Valentina,CALL_CONTACT
-puedes llamar a Ana,CALL_CONTACT
-puedes llamar a Andrés,CALL_CONTACT
-puedes llamar a Camila,CALL_CONTACT
-puedes llamar a Carlos,CALL_CONTACT
 puedes llamar a Daniel,CALL_CONTACT
-puedes llamar a el contacto favorito,CALL_CONTACT
-puedes llamar a Juan,CALL_CONTACT
-puedes llamar a Laura,CALL_CONTACT
-puedes llamar a María,CALL_CONTACT
-puedes llamar a mi amigo,CALL_CONTACT
-puedes llamar a mi esposa,CALL_CONTACT
-puedes llamar a mi esposo,CALL_CONTACT
-puedes llamar a mi hermana,CALL_CONTACT
-puedes llamar a mi hermano,CALL_CONTACT
-puedes llamar a mi jefe,CALL_CONTACT
-puedes llamar a mi mamá,CALL_CONTACT
 puedes llamar a mi papá,CALL_CONTACT
 puedes llamar a Pedro,CALL_CONTACT
-puedes llamar a Sofía,CALL_CONTACT
-puedes llamar a Valentina,CALL_CONTACT
-quiero hablar con Ana,CALL_CONTACT
-quiero hablar con Andrés,CALL_CONTACT
-quiero hablar con Camila,CALL_CONTACT
-quiero hablar con Carlos,CALL_CONTACT
-quiero hablar con Daniel,CALL_CONTACT
-quiero hablar con el contacto favorito,CALL_CONTACT
-quiero hablar con Juan,CALL_CONTACT
-quiero hablar con Laura,CALL_CONTACT
-quiero hablar con mamá,CALL_CONTACT
-quiero hablar con María,CALL_CONTACT
-quiero hablar con mi amigo,CALL_CONTACT
-quiero hablar con mi esposa,CALL_CONTACT
-quiero hablar con mi esposo,CALL_CONTACT
-quiero hablar con mi hermana,CALL_CONTACT
-quiero hablar con mi hermano,CALL_CONTACT
-quiero hablar con mi jefe,CALL_CONTACT
-quiero hablar con mi mamá,CALL_CONTACT
-quiero hablar con mi papá,CALL_CONTACT
 quiero hablar con Pedro,CALL_CONTACT
-quiero hablar con Sofía,CALL_CONTACT
-quiero hablar con Valentina,CALL_CONTACT
-quiero hacer una llamada,CALL_CONTACT
-quiero llamar a Ana,CALL_CONTACT
-quiero llamar a Andrés,CALL_CONTACT
-quiero llamar a Camila,CALL_CONTACT
-quiero llamar a Carlos,CALL_CONTACT
-quiero llamar a Daniel,CALL_CONTACT
-quiero llamar a el contacto favorito,CALL_CONTACT
-quiero llamar a Juan,CALL_CONTACT
-quiero llamar a Laura,CALL_CONTACT
 quiero llamar a María,CALL_CONTACT
-quiero llamar a mi amigo,CALL_CONTACT
-quiero llamar a mi esposa,CALL_CONTACT
-quiero llamar a mi esposo,CALL_CONTACT
-quiero llamar a mi hermana,CALL_CONTACT
-quiero llamar a mi hermano,CALL_CONTACT
-quiero llamar a mi jefe,CALL_CONTACT
-quiero llamar a mi mamá,CALL_CONTACT
-quiero llamar a mi papá,CALL_CONTACT
-quiero llamar a Pedro,CALL_CONTACT
 quiero llamar a Sofía,CALL_CONTACT
 quiero llamar a Valentina,CALL_CONTACT
-realiza una llamada,CALL_CONTACT
 anula la solicitud,CANCEL
 cancela,CANCEL
 cancela eso,CANCEL
 cancela la operación,CANCEL
 cancela lo que pedí,CANCEL
-cancela por favor,CANCEL
+cancela lo que te pedí,CANCEL
 cancelar,CANCEL
 cancelar acción,CANCEL
 detén esto,CANCEL
@@ -513,9 +92,11 @@ detén lo que ibas a hacer,CANCEL
 déjalo,CANCEL
 déjalo así,CANCEL
 "me arrepentí, cancela",CANCEL
+mejor cancela la solicitud,CANCEL
 mejor no,CANCEL
 no,CANCEL
 no continúes,CANCEL
+no continúes con eso,CANCEL
 no hagas eso,CANCEL
 no lo hagas,CANCEL
 no quiero,CANCEL
@@ -526,483 +107,56 @@ olvida mi petición,CANCEL
 olvídalo,CANCEL
 para,CANCEL
 para la acción,CANCEL
-"por favor, anula la solicitud",CANCEL
-"por favor, anula la solicitud ahora",CANCEL
-"por favor, anula la solicitud por favor",CANCEL
-"por favor, anula la solicitud por favor ahora",CANCEL
-"por favor, cancela",CANCEL
-"por favor, cancela ahora",CANCEL
-"por favor, cancela eso",CANCEL
-"por favor, cancela eso ahora",CANCEL
-"por favor, cancela eso por favor",CANCEL
-"por favor, cancela eso por favor ahora",CANCEL
-"por favor, cancela la operación",CANCEL
-"por favor, cancela la operación ahora",CANCEL
-"por favor, cancela la operación por favor",CANCEL
-"por favor, cancela la operación por favor ahora",CANCEL
-"por favor, cancela lo que pedí",CANCEL
-"por favor, cancela lo que pedí ahora",CANCEL
-"por favor, cancela lo que pedí por favor",CANCEL
-"por favor, cancela lo que pedí por favor ahora",CANCEL
-"por favor, cancela por favor",CANCEL
-"por favor, cancela por favor ahora",CANCEL
-"por favor, detén esto",CANCEL
-"por favor, detén esto ahora",CANCEL
-"por favor, detén esto por favor",CANCEL
-"por favor, detén esto por favor ahora",CANCEL
-"por favor, detén la acción",CANCEL
-"por favor, detén la acción ahora",CANCEL
-"por favor, detén la acción por favor",CANCEL
-"por favor, detén la acción por favor ahora",CANCEL
-"por favor, detén lo que ibas a hacer",CANCEL
-"por favor, detén lo que ibas a hacer ahora",CANCEL
-"por favor, detén lo que ibas a hacer por favor",CANCEL
-"por favor, detén lo que ibas a hacer por favor ahora",CANCEL
-"por favor, déjalo así",CANCEL
-"por favor, déjalo así ahora",CANCEL
-"por favor, déjalo así por favor",CANCEL
-"por favor, déjalo así por favor ahora",CANCEL
-"por favor, me arrepentí, cancela",CANCEL
-"por favor, me arrepentí, cancela ahora",CANCEL
-"por favor, me arrepentí, cancela por favor",CANCEL
-"por favor, me arrepentí, cancela por favor ahora",CANCEL
-"por favor, mejor no",CANCEL
-"por favor, mejor no ahora",CANCEL
-"por favor, mejor no por favor",CANCEL
-"por favor, mejor no por favor ahora",CANCEL
-"por favor, no continúes",CANCEL
-"por favor, no continúes ahora",CANCEL
-"por favor, no continúes por favor",CANCEL
-"por favor, no continúes por favor ahora",CANCEL
-"por favor, no hagas eso",CANCEL
-"por favor, no hagas eso ahora",CANCEL
-"por favor, no hagas eso por favor",CANCEL
-"por favor, no hagas eso por favor ahora",CANCEL
-"por favor, no lo hagas",CANCEL
-"por favor, no lo hagas ahora",CANCEL
-"por favor, no lo hagas por favor",CANCEL
-"por favor, no lo hagas por favor ahora",CANCEL
-"por favor, no quiero continuar",CANCEL
-"por favor, no quiero continuar ahora",CANCEL
-"por favor, no quiero continuar por favor",CANCEL
-"por favor, no quiero continuar por favor ahora",CANCEL
-"por favor, olvida mi petición",CANCEL
-"por favor, olvida mi petición ahora",CANCEL
-"por favor, olvida mi petición por favor",CANCEL
-"por favor, olvida mi petición por favor ahora",CANCEL
-"por favor, olvídalo",CANCEL
-"por favor, olvídalo ahora",CANCEL
-"por favor, olvídalo por favor",CANCEL
-"por favor, olvídalo por favor ahora",CANCEL
-"por favor, para la acción",CANCEL
-"por favor, para la acción ahora",CANCEL
-"por favor, para la acción por favor",CANCEL
-"por favor, para la acción por favor ahora",CANCEL
-"por favor, por favor, anula la solicitud ahora",CANCEL
-"por favor, por favor, anula la solicitud ahora por favor ahora",CANCEL
-"por favor, por favor, anula la solicitud por favor",CANCEL
-"por favor, por favor, anula la solicitud por favor ahora",CANCEL
-"por favor, por favor, anula la solicitud por favor por favor ahora",CANCEL
-"por favor, por favor, cancela ahora",CANCEL
-"por favor, por favor, cancela ahora por favor ahora",CANCEL
-"por favor, por favor, cancela eso ahora",CANCEL
-"por favor, por favor, cancela eso ahora por favor ahora",CANCEL
-"por favor, por favor, cancela eso por favor",CANCEL
-"por favor, por favor, cancela eso por favor ahora",CANCEL
-"por favor, por favor, cancela eso por favor por favor ahora",CANCEL
-"por favor, por favor, cancela la operación ahora",CANCEL
-"por favor, por favor, cancela la operación ahora por favor ahora",CANCEL
-"por favor, por favor, cancela la operación por favor",CANCEL
-"por favor, por favor, cancela la operación por favor ahora",CANCEL
-"por favor, por favor, cancela la operación por favor por favor ahora",CANCEL
-"por favor, por favor, cancela lo que pedí ahora",CANCEL
-"por favor, por favor, cancela lo que pedí ahora por favor ahora",CANCEL
-"por favor, por favor, cancela lo que pedí por favor",CANCEL
-"por favor, por favor, cancela lo que pedí por favor ahora",CANCEL
-"por favor, por favor, cancela lo que pedí por favor por favor ahora",CANCEL
-"por favor, por favor, cancela por favor",CANCEL
-"por favor, por favor, cancela por favor ahora",CANCEL
-"por favor, por favor, cancela por favor por favor ahora",CANCEL
-"por favor, por favor, detén esto ahora",CANCEL
-"por favor, por favor, detén esto ahora por favor ahora",CANCEL
-"por favor, por favor, detén esto por favor",CANCEL
-"por favor, por favor, detén esto por favor ahora",CANCEL
-"por favor, por favor, detén esto por favor por favor ahora",CANCEL
-"por favor, por favor, detén la acción ahora",CANCEL
-"por favor, por favor, detén la acción ahora por favor ahora",CANCEL
-"por favor, por favor, detén la acción por favor",CANCEL
-"por favor, por favor, detén la acción por favor ahora",CANCEL
-"por favor, por favor, detén la acción por favor por favor ahora",CANCEL
-"por favor, por favor, detén lo que ibas a hacer ahora",CANCEL
-"por favor, por favor, detén lo que ibas a hacer ahora por favor ahora",CANCEL
-"por favor, por favor, detén lo que ibas a hacer por favor",CANCEL
-"por favor, por favor, detén lo que ibas a hacer por favor ahora",CANCEL
-"por favor, por favor, detén lo que ibas a hacer por favor por favor ahora",CANCEL
-"por favor, por favor, déjalo así ahora",CANCEL
-"por favor, por favor, déjalo así ahora por favor ahora",CANCEL
-"por favor, por favor, déjalo así por favor",CANCEL
-"por favor, por favor, déjalo así por favor ahora",CANCEL
-"por favor, por favor, déjalo así por favor por favor ahora",CANCEL
-"por favor, por favor, me arrepentí, cancela ahora",CANCEL
-"por favor, por favor, me arrepentí, cancela ahora por favor ahora",CANCEL
-"por favor, por favor, me arrepentí, cancela por favor",CANCEL
-"por favor, por favor, me arrepentí, cancela por favor ahora",CANCEL
-"por favor, por favor, me arrepentí, cancela por favor por favor ahora",CANCEL
-"por favor, por favor, mejor no ahora",CANCEL
-"por favor, por favor, mejor no ahora por favor ahora",CANCEL
-"por favor, por favor, mejor no por favor",CANCEL
-"por favor, por favor, mejor no por favor ahora",CANCEL
-"por favor, por favor, mejor no por favor por favor ahora",CANCEL
-"por favor, por favor, no continúes ahora",CANCEL
-"por favor, por favor, no continúes ahora por favor ahora",CANCEL
-"por favor, por favor, no continúes por favor",CANCEL
-"por favor, por favor, no continúes por favor ahora",CANCEL
-"por favor, por favor, no continúes por favor por favor ahora",CANCEL
-"por favor, por favor, no hagas eso ahora",CANCEL
-"por favor, por favor, no hagas eso ahora por favor ahora",CANCEL
-"por favor, por favor, no hagas eso por favor",CANCEL
-"por favor, por favor, no hagas eso por favor ahora",CANCEL
-"por favor, por favor, no hagas eso por favor por favor ahora",CANCEL
-"por favor, por favor, no lo hagas ahora",CANCEL
-"por favor, por favor, no lo hagas ahora por favor ahora",CANCEL
-"por favor, por favor, no lo hagas por favor",CANCEL
-"por favor, por favor, no lo hagas por favor ahora",CANCEL
-"por favor, por favor, no lo hagas por favor por favor ahora",CANCEL
-"por favor, por favor, no quiero continuar ahora",CANCEL
-"por favor, por favor, no quiero continuar ahora por favor ahora",CANCEL
-"por favor, por favor, no quiero continuar por favor",CANCEL
-"por favor, por favor, no quiero continuar por favor ahora",CANCEL
-"por favor, por favor, no quiero continuar por favor por favor ahora",CANCEL
-"por favor, por favor, olvida mi petición ahora",CANCEL
-"por favor, por favor, olvida mi petición ahora por favor ahora",CANCEL
-"por favor, por favor, olvida mi petición por favor",CANCEL
-"por favor, por favor, olvida mi petición por favor ahora",CANCEL
-"por favor, por favor, olvida mi petición por favor por favor ahora",CANCEL
-"por favor, por favor, olvídalo ahora",CANCEL
-"por favor, por favor, olvídalo ahora por favor ahora",CANCEL
-"por favor, por favor, olvídalo por favor",CANCEL
-"por favor, por favor, olvídalo por favor ahora",CANCEL
-"por favor, por favor, olvídalo por favor por favor ahora",CANCEL
-"por favor, por favor, para la acción ahora",CANCEL
-"por favor, por favor, para la acción ahora por favor ahora",CANCEL
-"por favor, por favor, para la acción por favor",CANCEL
-"por favor, por favor, para la acción por favor ahora",CANCEL
-"por favor, por favor, para la acción por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, anula la solicitud por favor ahora",CANCEL
-"por favor, por favor, por favor, anula la solicitud por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela eso por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela eso por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela la operación por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela la operación por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela lo que pedí por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela lo que pedí por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela por favor ahora",CANCEL
-"por favor, por favor, por favor, cancela por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, detén esto por favor ahora",CANCEL
-"por favor, por favor, por favor, detén esto por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, detén la acción por favor ahora",CANCEL
-"por favor, por favor, por favor, detén la acción por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, detén lo que ibas a hacer por favor ahora",CANCEL
-"por favor, por favor, por favor, detén lo que ibas a hacer por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, déjalo así por favor ahora",CANCEL
-"por favor, por favor, por favor, déjalo así por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, me arrepentí, cancela por favor ahora",CANCEL
-"por favor, por favor, por favor, me arrepentí, cancela por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, mejor no por favor ahora",CANCEL
-"por favor, por favor, por favor, mejor no por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, no continúes por favor ahora",CANCEL
-"por favor, por favor, por favor, no continúes por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, no hagas eso por favor ahora",CANCEL
-"por favor, por favor, por favor, no hagas eso por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, no lo hagas por favor ahora",CANCEL
-"por favor, por favor, por favor, no lo hagas por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, no quiero continuar por favor ahora",CANCEL
-"por favor, por favor, por favor, no quiero continuar por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, olvida mi petición por favor ahora",CANCEL
-"por favor, por favor, por favor, olvida mi petición por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, olvídalo por favor ahora",CANCEL
-"por favor, por favor, por favor, olvídalo por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, para la acción por favor ahora",CANCEL
-"por favor, por favor, por favor, para la acción por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, quiero cancelar por favor ahora",CANCEL
-"por favor, por favor, por favor, quiero cancelar por favor por favor ahora",CANCEL
-"por favor, por favor, por favor, ya no lo hagas por favor ahora",CANCEL
-"por favor, por favor, por favor, ya no lo hagas por favor por favor ahora",CANCEL
-"por favor, por favor, quiero cancelar ahora",CANCEL
-"por favor, por favor, quiero cancelar ahora por favor ahora",CANCEL
-"por favor, por favor, quiero cancelar por favor",CANCEL
-"por favor, por favor, quiero cancelar por favor ahora",CANCEL
-"por favor, por favor, quiero cancelar por favor por favor ahora",CANCEL
-"por favor, por favor, ya no lo hagas ahora",CANCEL
-"por favor, por favor, ya no lo hagas ahora por favor ahora",CANCEL
-"por favor, por favor, ya no lo hagas por favor",CANCEL
-"por favor, por favor, ya no lo hagas por favor ahora",CANCEL
-"por favor, por favor, ya no lo hagas por favor por favor ahora",CANCEL
-"por favor, quiero cancelar",CANCEL
-"por favor, quiero cancelar ahora",CANCEL
-"por favor, quiero cancelar por favor",CANCEL
-"por favor, quiero cancelar por favor ahora",CANCEL
-"por favor, ya no lo hagas",CANCEL
-"por favor, ya no lo hagas ahora",CANCEL
-"por favor, ya no lo hagas por favor",CANCEL
-"por favor, ya no lo hagas por favor ahora",CANCEL
 quiero cancelar,CANCEL
+quiero detener esta acción,CANCEL
 ya no,CANCEL
 ya no lo hagas,CANCEL
-abre la navegación,NAVIGATION
-busca cómo llegar a Bogotá,NAVIGATION
-busca cómo llegar a el aeropuerto,NAVIGATION
-busca cómo llegar a el centro,NAVIGATION
-busca cómo llegar a el hospital,NAVIGATION
-busca cómo llegar a el parque,NAVIGATION
-busca cómo llegar a el trabajo,NAVIGATION
-busca cómo llegar a la estación más cercana,NAVIGATION
-busca cómo llegar a la tienda,NAVIGATION
-busca cómo llegar a la universidad,NAVIGATION
-busca cómo llegar a Medellín,NAVIGATION
 busca cómo llegar a mi casa,NAVIGATION
-busca cómo llegar a una gasolinera,NAVIGATION
-busca una estación de gasolina,NAVIGATION
-busca una gasolinera cercana,NAVIGATION
-busca una ruta,NAVIGATION
 busca una ruta a Bogotá,NAVIGATION
-busca una ruta a el aeropuerto,NAVIGATION
-busca una ruta a el centro,NAVIGATION
 busca una ruta a el centro comercial,NAVIGATION
-busca una ruta a el hospital,NAVIGATION
-busca una ruta a el parque,NAVIGATION
 busca una ruta a el trabajo,NAVIGATION
 busca una ruta a la dirección guardada,NAVIGATION
-busca una ruta a la estación de servicio,NAVIGATION
 busca una ruta a la estación más cercana,NAVIGATION
-busca una ruta a la farmacia,NAVIGATION
-busca una ruta a la oficina,NAVIGATION
-busca una ruta a la salida,NAVIGATION
-busca una ruta a la terminal,NAVIGATION
 busca una ruta a la tienda,NAVIGATION
-busca una ruta a la universidad,NAVIGATION
-busca una ruta a Medellín,NAVIGATION
-busca una ruta a mi casa,NAVIGATION
-busca una ruta a un restaurante,NAVIGATION
-busca una ruta a una gasolinera,NAVIGATION
-calcula cómo llegar a Bogotá,NAVIGATION
-calcula cómo llegar a el aeropuerto,NAVIGATION
 calcula cómo llegar a el centro,NAVIGATION
 calcula cómo llegar a el centro comercial,NAVIGATION
-calcula cómo llegar a el hospital,NAVIGATION
-calcula cómo llegar a el parque,NAVIGATION
-calcula cómo llegar a el trabajo,NAVIGATION
-calcula cómo llegar a la dirección guardada,NAVIGATION
-calcula cómo llegar a la estación de servicio,NAVIGATION
-calcula cómo llegar a la estación más cercana,NAVIGATION
-calcula cómo llegar a la farmacia,NAVIGATION
-calcula cómo llegar a la oficina,NAVIGATION
 calcula cómo llegar a la salida,NAVIGATION
-calcula cómo llegar a la terminal,NAVIGATION
-calcula cómo llegar a la tienda,NAVIGATION
-calcula cómo llegar a la universidad,NAVIGATION
-calcula cómo llegar a Medellín,NAVIGATION
-calcula cómo llegar a mi casa,NAVIGATION
 calcula cómo llegar a un restaurante,NAVIGATION
-calcula cómo llegar a una gasolinera,NAVIGATION
-cómo llego a Bogotá,NAVIGATION
-cómo llego a casa,NAVIGATION
-cómo llego a el aeropuerto,NAVIGATION
-cómo llego a el centro,NAVIGATION
-cómo llego a el centro comercial,NAVIGATION
-cómo llego a el hospital,NAVIGATION
-cómo llego a el parque,NAVIGATION
-cómo llego a el trabajo,NAVIGATION
-cómo llego a la dirección guardada,NAVIGATION
-cómo llego a la estación de servicio,NAVIGATION
 cómo llego a la estación más cercana,NAVIGATION
-cómo llego a la farmacia,NAVIGATION
-cómo llego a la oficina,NAVIGATION
-cómo llego a la salida,NAVIGATION
 cómo llego a la terminal,NAVIGATION
-cómo llego a la tienda,NAVIGATION
-cómo llego a la universidad,NAVIGATION
-cómo llego a Medellín,NAVIGATION
 cómo llego a mi casa,NAVIGATION
-cómo llego a un restaurante,NAVIGATION
-cómo llego a una gasolinera,NAVIGATION
-cómo llego al centro,NAVIGATION
-dame indicaciones para Bogotá,NAVIGATION
-dame indicaciones para el aeropuerto,NAVIGATION
-dame indicaciones para el centro,NAVIGATION
-dame indicaciones para el centro comercial,NAVIGATION
-dame indicaciones para el hospital,NAVIGATION
-dame indicaciones para el parque,NAVIGATION
-dame indicaciones para el trabajo,NAVIGATION
 dame indicaciones para la dirección guardada,NAVIGATION
 dame indicaciones para la estación de servicio,NAVIGATION
 dame indicaciones para la estación más cercana,NAVIGATION
-dame indicaciones para la farmacia,NAVIGATION
-dame indicaciones para la oficina,NAVIGATION
 dame indicaciones para la salida,NAVIGATION
 dame indicaciones para la terminal,NAVIGATION
-dame indicaciones para la tienda,NAVIGATION
-dame indicaciones para la universidad,NAVIGATION
-dame indicaciones para Medellín,NAVIGATION
 dame indicaciones para mi casa,NAVIGATION
 dame indicaciones para un restaurante,NAVIGATION
-dame indicaciones para una gasolinera,NAVIGATION
-dame la ruta a casa,NAVIGATION
-encuentra una gasolinera,NAVIGATION
-guíame hasta Bogotá,NAVIGATION
-guíame hasta el aeropuerto,NAVIGATION
-guíame hasta el centro,NAVIGATION
-guíame hasta el centro comercial,NAVIGATION
-guíame hasta el hospital,NAVIGATION
-guíame hasta el parque,NAVIGATION
-guíame hasta el trabajo,NAVIGATION
 guíame hasta la dirección guardada,NAVIGATION
-guíame hasta la estación de servicio,NAVIGATION
-guíame hasta la estación más cercana,NAVIGATION
-guíame hasta la farmacia,NAVIGATION
-guíame hasta la oficina,NAVIGATION
-guíame hasta la salida,NAVIGATION
-guíame hasta la terminal,NAVIGATION
-guíame hasta la tienda,NAVIGATION
-guíame hasta la universidad,NAVIGATION
 guíame hasta Medellín,NAVIGATION
-guíame hasta mi casa,NAVIGATION
-guíame hasta un restaurante,NAVIGATION
-guíame hasta una gasolinera,NAVIGATION
-inicia la navegación,NAVIGATION
-inicia la navegación a Bogotá,NAVIGATION
-inicia la navegación a el aeropuerto,NAVIGATION
-inicia la navegación a el centro,NAVIGATION
-inicia la navegación a el centro comercial,NAVIGATION
-inicia la navegación a el hospital,NAVIGATION
-inicia la navegación a el parque,NAVIGATION
-inicia la navegación a el trabajo,NAVIGATION
-inicia la navegación a la dirección guardada,NAVIGATION
-inicia la navegación a la estación de servicio,NAVIGATION
-inicia la navegación a la estación más cercana,NAVIGATION
-inicia la navegación a la farmacia,NAVIGATION
-inicia la navegación a la oficina,NAVIGATION
-inicia la navegación a la salida,NAVIGATION
-inicia la navegación a la terminal,NAVIGATION
-inicia la navegación a la tienda,NAVIGATION
 inicia la navegación a la universidad,NAVIGATION
-inicia la navegación a Medellín,NAVIGATION
-inicia la navegación a mi casa,NAVIGATION
-inicia la navegación a un restaurante,NAVIGATION
 inicia la navegación a una gasolinera,NAVIGATION
-inicia una ruta,NAVIGATION
-llévame a Bogotá,NAVIGATION
-llévame a casa,NAVIGATION
-llévame a el aeropuerto,NAVIGATION
-llévame a el centro,NAVIGATION
 llévame a el centro comercial,NAVIGATION
-llévame a el hospital,NAVIGATION
-llévame a el parque,NAVIGATION
-llévame a el trabajo,NAVIGATION
-llévame a la dirección guardada,NAVIGATION
-llévame a la estación de servicio,NAVIGATION
-llévame a la estación de servicio más cercana,NAVIGATION
 llévame a la estación más cercana,NAVIGATION
-llévame a la farmacia,NAVIGATION
-llévame a la oficina,NAVIGATION
 llévame a la salida,NAVIGATION
-llévame a la terminal,NAVIGATION
 llévame a la tienda,NAVIGATION
-llévame a la universidad,NAVIGATION
-llévame a Medellín,NAVIGATION
-llévame a mi casa,NAVIGATION
-llévame a un restaurante,NAVIGATION
-llévame a una gasolinera,NAVIGATION
-llévame al centro,NAVIGATION
-navega hasta Bogotá,NAVIGATION
-navega hasta casa,NAVIGATION
 navega hasta el aeropuerto,NAVIGATION
-navega hasta el centro,NAVIGATION
-navega hasta el centro comercial,NAVIGATION
-navega hasta el hospital,NAVIGATION
-navega hasta el parque,NAVIGATION
-navega hasta el trabajo,NAVIGATION
-navega hasta la dirección guardada,NAVIGATION
-navega hasta la estación de servicio,NAVIGATION
-navega hasta la estación más cercana,NAVIGATION
 navega hasta la farmacia,NAVIGATION
-navega hasta la oficina,NAVIGATION
 navega hasta la salida,NAVIGATION
-navega hasta la terminal,NAVIGATION
-navega hasta la tienda,NAVIGATION
-navega hasta la universidad,NAVIGATION
-navega hasta Medellín,NAVIGATION
-navega hasta mi casa,NAVIGATION
 navega hasta un restaurante,NAVIGATION
-navega hasta una gasolinera,NAVIGATION
-necesito llegar a Bogotá,NAVIGATION
-necesito llegar a casa,NAVIGATION
-necesito llegar a el aeropuerto,NAVIGATION
-necesito llegar a el centro,NAVIGATION
-necesito llegar a el centro comercial,NAVIGATION
-necesito llegar a el hospital,NAVIGATION
-necesito llegar a el parque,NAVIGATION
 necesito llegar a el trabajo,NAVIGATION
-necesito llegar a la dirección guardada,NAVIGATION
-necesito llegar a la estación de servicio,NAVIGATION
-necesito llegar a la estación más cercana,NAVIGATION
-necesito llegar a la farmacia,NAVIGATION
-necesito llegar a la oficina,NAVIGATION
-necesito llegar a la salida,NAVIGATION
-necesito llegar a la terminal,NAVIGATION
-necesito llegar a la tienda,NAVIGATION
-necesito llegar a la universidad,NAVIGATION
-necesito llegar a Medellín,NAVIGATION
 necesito llegar a mi casa,NAVIGATION
-necesito llegar a un restaurante,NAVIGATION
-necesito llegar a una gasolinera,NAVIGATION
-quiero ir a Bogotá,NAVIGATION
-quiero ir a casa,NAVIGATION
 quiero ir a el aeropuerto,NAVIGATION
-quiero ir a el centro,NAVIGATION
-quiero ir a el centro comercial,NAVIGATION
-quiero ir a el hospital,NAVIGATION
 quiero ir a el parque,NAVIGATION
-quiero ir a el trabajo,NAVIGATION
-quiero ir a la dirección guardada,NAVIGATION
-quiero ir a la estación de servicio,NAVIGATION
 quiero ir a la estación más cercana,NAVIGATION
-quiero ir a la farmacia,NAVIGATION
-quiero ir a la oficina,NAVIGATION
-quiero ir a la salida,NAVIGATION
-quiero ir a la terminal,NAVIGATION
-quiero ir a la tienda,NAVIGATION
-quiero ir a la universidad,NAVIGATION
-quiero ir a Medellín,NAVIGATION
-quiero ir a mi casa,NAVIGATION
-quiero ir a un restaurante,NAVIGATION
-quiero ir a una gasolinera,NAVIGATION
-quiero llegar a mi destino,NAVIGATION
-quiero una ruta a casa,NAVIGATION
 traza una ruta hacia Bogotá,NAVIGATION
-traza una ruta hacia el aeropuerto,NAVIGATION
-traza una ruta hacia el centro,NAVIGATION
-traza una ruta hacia el centro comercial,NAVIGATION
-traza una ruta hacia el hospital,NAVIGATION
-traza una ruta hacia el parque,NAVIGATION
-traza una ruta hacia el trabajo,NAVIGATION
-traza una ruta hacia la dirección guardada,NAVIGATION
-traza una ruta hacia la estación de servicio,NAVIGATION
-traza una ruta hacia la estación más cercana,NAVIGATION
-traza una ruta hacia la farmacia,NAVIGATION
-traza una ruta hacia la oficina,NAVIGATION
 traza una ruta hacia la salida,NAVIGATION
-traza una ruta hacia la terminal,NAVIGATION
-traza una ruta hacia la tienda,NAVIGATION
-traza una ruta hacia la universidad,NAVIGATION
-traza una ruta hacia Medellín,NAVIGATION
-traza una ruta hacia mi casa,NAVIGATION
-traza una ruta hacia un restaurante,NAVIGATION
-traza una ruta hacia una gasolinera,NAVIGATION
 avanza a la siguiente pista,NEXT_SONG
+avanza a otra canción,NEXT_SONG
 avanza la música,NEXT_SONG
 cambia a otra pista,NEXT_SONG
 cambia al siguiente tema,NEXT_SONG
+cambia al tema que sigue,NEXT_SONG
 cambia de canción,NEXT_SONG
 cambia de pista,NEXT_SONG
 cambia el tema,NEXT_SONG
@@ -1014,233 +168,16 @@ pasa a la siguiente,NEXT_SONG
 pasa a la siguiente canción,NEXT_SONG
 pasa al siguiente tema,NEXT_SONG
 pasa la canción,NEXT_SONG
+pon la próxima canción,NEXT_SONG
 pon la siguiente canción,NEXT_SONG
 pon otra canción,NEXT_SONG
-"por favor, avanza a la siguiente pista",NEXT_SONG
-"por favor, avanza a la siguiente pista ahora",NEXT_SONG
-"por favor, avanza a la siguiente pista por favor",NEXT_SONG
-"por favor, avanza a la siguiente pista por favor ahora",NEXT_SONG
-"por favor, avanza la música",NEXT_SONG
-"por favor, avanza la música ahora",NEXT_SONG
-"por favor, avanza la música por favor",NEXT_SONG
-"por favor, avanza la música por favor ahora",NEXT_SONG
-"por favor, cambia a otra pista",NEXT_SONG
-"por favor, cambia a otra pista ahora",NEXT_SONG
-"por favor, cambia a otra pista por favor",NEXT_SONG
-"por favor, cambia a otra pista por favor ahora",NEXT_SONG
-"por favor, cambia de canción",NEXT_SONG
-"por favor, cambia de canción ahora",NEXT_SONG
-"por favor, cambia de canción por favor",NEXT_SONG
-"por favor, cambia de canción por favor ahora",NEXT_SONG
-"por favor, cambia el tema",NEXT_SONG
-"por favor, cambia el tema ahora",NEXT_SONG
-"por favor, cambia el tema por favor",NEXT_SONG
-"por favor, cambia el tema por favor ahora",NEXT_SONG
-"por favor, continúa con otra canción",NEXT_SONG
-"por favor, continúa con otra canción ahora",NEXT_SONG
-"por favor, continúa con otra canción por favor",NEXT_SONG
-"por favor, continúa con otra canción por favor ahora",NEXT_SONG
-"por favor, pasa a la siguiente canción",NEXT_SONG
-"por favor, pasa a la siguiente canción ahora",NEXT_SONG
-"por favor, pasa a la siguiente canción por favor",NEXT_SONG
-"por favor, pasa a la siguiente canción por favor ahora",NEXT_SONG
-"por favor, pasa al siguiente tema",NEXT_SONG
-"por favor, pasa al siguiente tema ahora",NEXT_SONG
-"por favor, pasa al siguiente tema por favor",NEXT_SONG
-"por favor, pasa al siguiente tema por favor ahora",NEXT_SONG
-"por favor, pasa la canción",NEXT_SONG
-"por favor, pasa la canción ahora",NEXT_SONG
-"por favor, pasa la canción por favor",NEXT_SONG
-"por favor, pasa la canción por favor ahora",NEXT_SONG
-"por favor, pon la siguiente canción",NEXT_SONG
-"por favor, pon la siguiente canción ahora",NEXT_SONG
-"por favor, pon la siguiente canción por favor",NEXT_SONG
-"por favor, pon la siguiente canción por favor ahora",NEXT_SONG
-"por favor, pon otra canción",NEXT_SONG
-"por favor, pon otra canción ahora",NEXT_SONG
-"por favor, pon otra canción por favor",NEXT_SONG
-"por favor, pon otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, avanza a la siguiente pista ahora",NEXT_SONG
-"por favor, por favor, avanza a la siguiente pista ahora por favor ahora",NEXT_SONG
-"por favor, por favor, avanza a la siguiente pista por favor",NEXT_SONG
-"por favor, por favor, avanza a la siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, avanza a la siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, avanza la música ahora",NEXT_SONG
-"por favor, por favor, avanza la música ahora por favor ahora",NEXT_SONG
-"por favor, por favor, avanza la música por favor",NEXT_SONG
-"por favor, por favor, avanza la música por favor ahora",NEXT_SONG
-"por favor, por favor, avanza la música por favor por favor ahora",NEXT_SONG
-"por favor, por favor, cambia a otra pista ahora",NEXT_SONG
-"por favor, por favor, cambia a otra pista ahora por favor ahora",NEXT_SONG
-"por favor, por favor, cambia a otra pista por favor",NEXT_SONG
-"por favor, por favor, cambia a otra pista por favor ahora",NEXT_SONG
-"por favor, por favor, cambia a otra pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, cambia de canción ahora",NEXT_SONG
-"por favor, por favor, cambia de canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, cambia de canción por favor",NEXT_SONG
-"por favor, por favor, cambia de canción por favor ahora",NEXT_SONG
-"por favor, por favor, cambia de canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, cambia el tema ahora",NEXT_SONG
-"por favor, por favor, cambia el tema ahora por favor ahora",NEXT_SONG
-"por favor, por favor, cambia el tema por favor",NEXT_SONG
-"por favor, por favor, cambia el tema por favor ahora",NEXT_SONG
-"por favor, por favor, cambia el tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, continúa con otra canción ahora",NEXT_SONG
-"por favor, por favor, continúa con otra canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, continúa con otra canción por favor",NEXT_SONG
-"por favor, por favor, continúa con otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, continúa con otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, pasa a la siguiente canción ahora",NEXT_SONG
-"por favor, por favor, pasa a la siguiente canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, pasa a la siguiente canción por favor",NEXT_SONG
-"por favor, por favor, pasa a la siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, pasa a la siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, pasa al siguiente tema ahora",NEXT_SONG
-"por favor, por favor, pasa al siguiente tema ahora por favor ahora",NEXT_SONG
-"por favor, por favor, pasa al siguiente tema por favor",NEXT_SONG
-"por favor, por favor, pasa al siguiente tema por favor ahora",NEXT_SONG
-"por favor, por favor, pasa al siguiente tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, pasa la canción ahora",NEXT_SONG
-"por favor, por favor, pasa la canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, pasa la canción por favor",NEXT_SONG
-"por favor, por favor, pasa la canción por favor ahora",NEXT_SONG
-"por favor, por favor, pasa la canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, pon la siguiente canción ahora",NEXT_SONG
-"por favor, por favor, pon la siguiente canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, pon la siguiente canción por favor",NEXT_SONG
-"por favor, por favor, pon la siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, pon la siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, pon otra canción ahora",NEXT_SONG
-"por favor, por favor, pon otra canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, pon otra canción por favor",NEXT_SONG
-"por favor, por favor, pon otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, pon otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, avanza a la siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, avanza a la siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, avanza la música por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, avanza la música por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia a otra pista por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia a otra pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia de canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia de canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia el tema por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, cambia el tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, continúa con otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, continúa con otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa a la siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa a la siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa al siguiente tema por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa al siguiente tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa la canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pasa la canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pon la siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pon la siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pon otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, pon otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, quiero escuchar la siguiente por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, quiero escuchar la siguiente por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, quiero otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, quiero otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, reproduce la siguiente por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, reproduce la siguiente por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, reproduce otro tema por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, reproduce otro tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, salta a la próxima canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, salta a la próxima canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, salta esta canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, salta esta canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, ve a la siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, por favor, ve a la siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, quiero escuchar la siguiente ahora",NEXT_SONG
-"por favor, por favor, quiero escuchar la siguiente ahora por favor ahora",NEXT_SONG
-"por favor, por favor, quiero escuchar la siguiente por favor",NEXT_SONG
-"por favor, por favor, quiero escuchar la siguiente por favor ahora",NEXT_SONG
-"por favor, por favor, quiero escuchar la siguiente por favor por favor ahora",NEXT_SONG
-"por favor, por favor, quiero otra canción ahora",NEXT_SONG
-"por favor, por favor, quiero otra canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, quiero otra canción por favor",NEXT_SONG
-"por favor, por favor, quiero otra canción por favor ahora",NEXT_SONG
-"por favor, por favor, quiero otra canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce la siguiente ahora",NEXT_SONG
-"por favor, por favor, reproduce la siguiente ahora por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce la siguiente por favor",NEXT_SONG
-"por favor, por favor, reproduce la siguiente por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce la siguiente por favor por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce otro tema ahora",NEXT_SONG
-"por favor, por favor, reproduce otro tema ahora por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce otro tema por favor",NEXT_SONG
-"por favor, por favor, reproduce otro tema por favor ahora",NEXT_SONG
-"por favor, por favor, reproduce otro tema por favor por favor ahora",NEXT_SONG
-"por favor, por favor, salta a la próxima canción ahora",NEXT_SONG
-"por favor, por favor, salta a la próxima canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, salta a la próxima canción por favor",NEXT_SONG
-"por favor, por favor, salta a la próxima canción por favor ahora",NEXT_SONG
-"por favor, por favor, salta a la próxima canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, salta esta canción ahora",NEXT_SONG
-"por favor, por favor, salta esta canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, salta esta canción por favor",NEXT_SONG
-"por favor, por favor, salta esta canción por favor ahora",NEXT_SONG
-"por favor, por favor, salta esta canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente canción ahora",NEXT_SONG
-"por favor, por favor, siguiente canción ahora por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente canción por favor",NEXT_SONG
-"por favor, por favor, siguiente canción por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente canción por favor por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente pista ahora",NEXT_SONG
-"por favor, por favor, siguiente pista ahora por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente pista por favor",NEXT_SONG
-"por favor, por favor, siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, por favor, ve a la siguiente pista ahora",NEXT_SONG
-"por favor, por favor, ve a la siguiente pista ahora por favor ahora",NEXT_SONG
-"por favor, por favor, ve a la siguiente pista por favor",NEXT_SONG
-"por favor, por favor, ve a la siguiente pista por favor ahora",NEXT_SONG
-"por favor, por favor, ve a la siguiente pista por favor por favor ahora",NEXT_SONG
-"por favor, quiero escuchar la siguiente",NEXT_SONG
-"por favor, quiero escuchar la siguiente ahora",NEXT_SONG
-"por favor, quiero escuchar la siguiente por favor",NEXT_SONG
-"por favor, quiero escuchar la siguiente por favor ahora",NEXT_SONG
-"por favor, quiero otra canción",NEXT_SONG
-"por favor, quiero otra canción ahora",NEXT_SONG
-"por favor, quiero otra canción por favor",NEXT_SONG
-"por favor, quiero otra canción por favor ahora",NEXT_SONG
-"por favor, reproduce la siguiente",NEXT_SONG
-"por favor, reproduce la siguiente ahora",NEXT_SONG
-"por favor, reproduce la siguiente por favor",NEXT_SONG
-"por favor, reproduce la siguiente por favor ahora",NEXT_SONG
-"por favor, reproduce otro tema",NEXT_SONG
-"por favor, reproduce otro tema ahora",NEXT_SONG
-"por favor, reproduce otro tema por favor",NEXT_SONG
-"por favor, reproduce otro tema por favor ahora",NEXT_SONG
-"por favor, salta a la próxima canción",NEXT_SONG
-"por favor, salta a la próxima canción ahora",NEXT_SONG
-"por favor, salta a la próxima canción por favor",NEXT_SONG
-"por favor, salta a la próxima canción por favor ahora",NEXT_SONG
-"por favor, salta esta canción",NEXT_SONG
-"por favor, salta esta canción ahora",NEXT_SONG
-"por favor, salta esta canción por favor",NEXT_SONG
-"por favor, salta esta canción por favor ahora",NEXT_SONG
-"por favor, siguiente canción",NEXT_SONG
-"por favor, siguiente canción ahora",NEXT_SONG
-"por favor, siguiente canción por favor",NEXT_SONG
-"por favor, siguiente canción por favor ahora",NEXT_SONG
-"por favor, siguiente pista",NEXT_SONG
-"por favor, siguiente pista ahora",NEXT_SONG
-"por favor, siguiente pista por favor",NEXT_SONG
-"por favor, siguiente pista por favor ahora",NEXT_SONG
-"por favor, ve a la siguiente pista",NEXT_SONG
-"por favor, ve a la siguiente pista ahora",NEXT_SONG
-"por favor, ve a la siguiente pista por favor",NEXT_SONG
-"por favor, ve a la siguiente pista por favor ahora",NEXT_SONG
 quiero escuchar la siguiente,NEXT_SONG
 quiero otra canción,NEXT_SONG
+quiero pasar al siguiente tema,NEXT_SONG
 reproduce la siguiente,NEXT_SONG
 reproduce otro tema,NEXT_SONG
 salta a la próxima canción,NEXT_SONG
+salta a la próxima pista,NEXT_SONG
 salta a la siguiente,NEXT_SONG
 salta esta canción,NEXT_SONG
 siguiente,NEXT_SONG
@@ -1252,9 +189,14 @@ ve a la siguiente pista,NEXT_SONG
 apaga la reproducción,PAUSE_MUSIC
 deja de reproducir,PAUSE_MUSIC
 deja de reproducir música,PAUSE_MUSIC
+deja de sonar la canción,PAUSE_MUSIC
 deja la canción en pausa,PAUSE_MUSIC
 deja la música en pausa,PAUSE_MUSIC
+detener la música,PAUSE_MUSIC
+detener música,PAUSE_MUSIC
+detén el audio,PAUSE_MUSIC
 detén la canción,PAUSE_MUSIC
+detén la canción que suena,PAUSE_MUSIC
 detén la música,PAUSE_MUSIC
 detén la reproducción,PAUSE_MUSIC
 detén la reproducción de música,PAUSE_MUSIC
@@ -1264,240 +206,25 @@ interrumpe la canción,PAUSE_MUSIC
 para esto,PAUSE_MUSIC
 para la canción,PAUSE_MUSIC
 para la música,PAUSE_MUSIC
-para la música ahora,PAUSE_MUSIC
 para la reproducción,PAUSE_MUSIC
 para lo que está sonando,PAUSE_MUSIC
+parar la música,PAUSE_MUSIC
+parar música,PAUSE_MUSIC
 pausa el reproductor,PAUSE_MUSIC
 pausa esto,PAUSE_MUSIC
 pausa la canción,PAUSE_MUSIC
 pausa la música,PAUSE_MUSIC
+pausa lo que estoy escuchando,PAUSE_MUSIC
 pausa lo que está sonando,PAUSE_MUSIC
 pausa lo que suena,PAUSE_MUSIC
+pausa música,PAUSE_MUSIC
+pausar la música,PAUSE_MUSIC
+pausar música,PAUSE_MUSIC
 pon la música en pausa,PAUSE_MUSIC
-"por favor, deja de reproducir música",PAUSE_MUSIC
-"por favor, deja de reproducir música ahora",PAUSE_MUSIC
-"por favor, deja de reproducir música por favor",PAUSE_MUSIC
-"por favor, deja de reproducir música por favor ahora",PAUSE_MUSIC
-"por favor, deja la canción en pausa",PAUSE_MUSIC
-"por favor, deja la canción en pausa ahora",PAUSE_MUSIC
-"por favor, deja la canción en pausa por favor",PAUSE_MUSIC
-"por favor, deja la canción en pausa por favor ahora",PAUSE_MUSIC
-"por favor, detén la canción",PAUSE_MUSIC
-"por favor, detén la canción ahora",PAUSE_MUSIC
-"por favor, detén la canción por favor",PAUSE_MUSIC
-"por favor, detén la canción por favor ahora",PAUSE_MUSIC
-"por favor, detén la música",PAUSE_MUSIC
-"por favor, detén la música ahora",PAUSE_MUSIC
-"por favor, detén la música por favor",PAUSE_MUSIC
-"por favor, detén la música por favor ahora",PAUSE_MUSIC
-"por favor, detén la reproducción",PAUSE_MUSIC
-"por favor, detén la reproducción ahora",PAUSE_MUSIC
-"por favor, detén la reproducción por favor",PAUSE_MUSIC
-"por favor, detén la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, detén lo que estoy escuchando",PAUSE_MUSIC
-"por favor, detén lo que estoy escuchando ahora",PAUSE_MUSIC
-"por favor, detén lo que estoy escuchando por favor",PAUSE_MUSIC
-"por favor, detén lo que estoy escuchando por favor ahora",PAUSE_MUSIC
-"por favor, haz una pausa en la música",PAUSE_MUSIC
-"por favor, haz una pausa en la música ahora",PAUSE_MUSIC
-"por favor, haz una pausa en la música por favor",PAUSE_MUSIC
-"por favor, haz una pausa en la música por favor ahora",PAUSE_MUSIC
-"por favor, interrumpe la canción",PAUSE_MUSIC
-"por favor, interrumpe la canción ahora",PAUSE_MUSIC
-"por favor, interrumpe la canción por favor",PAUSE_MUSIC
-"por favor, interrumpe la canción por favor ahora",PAUSE_MUSIC
-"por favor, para la canción",PAUSE_MUSIC
-"por favor, para la canción ahora",PAUSE_MUSIC
-"por favor, para la canción por favor",PAUSE_MUSIC
-"por favor, para la canción por favor ahora",PAUSE_MUSIC
-"por favor, para la música ahora",PAUSE_MUSIC
-"por favor, para la música ahora ahora",PAUSE_MUSIC
-"por favor, para la música ahora por favor",PAUSE_MUSIC
-"por favor, para la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, para la reproducción",PAUSE_MUSIC
-"por favor, para la reproducción ahora",PAUSE_MUSIC
-"por favor, para la reproducción por favor",PAUSE_MUSIC
-"por favor, para la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, para lo que está sonando",PAUSE_MUSIC
-"por favor, para lo que está sonando ahora",PAUSE_MUSIC
-"por favor, para lo que está sonando por favor",PAUSE_MUSIC
-"por favor, para lo que está sonando por favor ahora",PAUSE_MUSIC
-"por favor, pausa el reproductor",PAUSE_MUSIC
-"por favor, pausa el reproductor ahora",PAUSE_MUSIC
-"por favor, pausa el reproductor por favor",PAUSE_MUSIC
-"por favor, pausa el reproductor por favor ahora",PAUSE_MUSIC
-"por favor, pausa esto",PAUSE_MUSIC
-"por favor, pausa esto ahora",PAUSE_MUSIC
-"por favor, pausa esto por favor",PAUSE_MUSIC
-"por favor, pausa esto por favor ahora",PAUSE_MUSIC
-"por favor, pausa la canción",PAUSE_MUSIC
-"por favor, pausa la canción ahora",PAUSE_MUSIC
-"por favor, pausa la canción por favor",PAUSE_MUSIC
-"por favor, pausa la canción por favor ahora",PAUSE_MUSIC
-"por favor, pausa la música",PAUSE_MUSIC
-"por favor, pausa la música ahora",PAUSE_MUSIC
-"por favor, pausa la música por favor",PAUSE_MUSIC
-"por favor, pausa la música por favor ahora",PAUSE_MUSIC
-"por favor, pausa lo que suena",PAUSE_MUSIC
-"por favor, pausa lo que suena ahora",PAUSE_MUSIC
-"por favor, pausa lo que suena por favor",PAUSE_MUSIC
-"por favor, pausa lo que suena por favor ahora",PAUSE_MUSIC
-"por favor, pon la música en pausa",PAUSE_MUSIC
-"por favor, pon la música en pausa ahora",PAUSE_MUSIC
-"por favor, pon la música en pausa por favor",PAUSE_MUSIC
-"por favor, pon la música en pausa por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja de reproducir música ahora",PAUSE_MUSIC
-"por favor, por favor, deja de reproducir música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja de reproducir música por favor",PAUSE_MUSIC
-"por favor, por favor, deja de reproducir música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja de reproducir música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja la canción en pausa ahora",PAUSE_MUSIC
-"por favor, por favor, deja la canción en pausa ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja la canción en pausa por favor",PAUSE_MUSIC
-"por favor, por favor, deja la canción en pausa por favor ahora",PAUSE_MUSIC
-"por favor, por favor, deja la canción en pausa por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la canción ahora",PAUSE_MUSIC
-"por favor, por favor, detén la canción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la canción por favor",PAUSE_MUSIC
-"por favor, por favor, detén la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la música ahora",PAUSE_MUSIC
-"por favor, por favor, detén la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la música por favor",PAUSE_MUSIC
-"por favor, por favor, detén la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la reproducción ahora",PAUSE_MUSIC
-"por favor, por favor, detén la reproducción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la reproducción por favor",PAUSE_MUSIC
-"por favor, por favor, detén la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén lo que estoy escuchando ahora",PAUSE_MUSIC
-"por favor, por favor, detén lo que estoy escuchando ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén lo que estoy escuchando por favor",PAUSE_MUSIC
-"por favor, por favor, detén lo que estoy escuchando por favor ahora",PAUSE_MUSIC
-"por favor, por favor, detén lo que estoy escuchando por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, haz una pausa en la música ahora",PAUSE_MUSIC
-"por favor, por favor, haz una pausa en la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, haz una pausa en la música por favor",PAUSE_MUSIC
-"por favor, por favor, haz una pausa en la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, haz una pausa en la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, interrumpe la canción ahora",PAUSE_MUSIC
-"por favor, por favor, interrumpe la canción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, interrumpe la canción por favor",PAUSE_MUSIC
-"por favor, por favor, interrumpe la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, interrumpe la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la canción ahora",PAUSE_MUSIC
-"por favor, por favor, para la canción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la canción por favor",PAUSE_MUSIC
-"por favor, por favor, para la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la música ahora ahora",PAUSE_MUSIC
-"por favor, por favor, para la música ahora ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la música ahora por favor",PAUSE_MUSIC
-"por favor, por favor, para la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la música ahora por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la reproducción ahora",PAUSE_MUSIC
-"por favor, por favor, para la reproducción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la reproducción por favor",PAUSE_MUSIC
-"por favor, por favor, para la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para lo que está sonando ahora",PAUSE_MUSIC
-"por favor, por favor, para lo que está sonando ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para lo que está sonando por favor",PAUSE_MUSIC
-"por favor, por favor, para lo que está sonando por favor ahora",PAUSE_MUSIC
-"por favor, por favor, para lo que está sonando por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa el reproductor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa el reproductor ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa el reproductor por favor",PAUSE_MUSIC
-"por favor, por favor, pausa el reproductor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa el reproductor por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa esto ahora",PAUSE_MUSIC
-"por favor, por favor, pausa esto ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa esto por favor",PAUSE_MUSIC
-"por favor, por favor, pausa esto por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa esto por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la canción ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la canción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la canción por favor",PAUSE_MUSIC
-"por favor, por favor, pausa la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la música ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la música por favor",PAUSE_MUSIC
-"por favor, por favor, pausa la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa lo que suena ahora",PAUSE_MUSIC
-"por favor, por favor, pausa lo que suena ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa lo que suena por favor",PAUSE_MUSIC
-"por favor, por favor, pausa lo que suena por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pausa lo que suena por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pon la música en pausa ahora",PAUSE_MUSIC
-"por favor, por favor, pon la música en pausa ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pon la música en pausa por favor",PAUSE_MUSIC
-"por favor, por favor, pon la música en pausa por favor ahora",PAUSE_MUSIC
-"por favor, por favor, pon la música en pausa por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, deja de reproducir música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, deja de reproducir música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, deja la canción en pausa por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, deja la canción en pausa por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén lo que estoy escuchando por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, detén lo que estoy escuchando por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, haz una pausa en la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, haz una pausa en la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, interrumpe la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, interrumpe la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la música ahora por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para lo que está sonando por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, para lo que está sonando por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa el reproductor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa el reproductor por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa esto por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa esto por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa la canción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa la canción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa lo que suena por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pausa lo que suena por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pon la música en pausa por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, pon la música en pausa por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, quiero pausar la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, quiero pausar la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, suspende la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, por favor, suspende la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, quiero pausar la música ahora",PAUSE_MUSIC
-"por favor, por favor, quiero pausar la música ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, quiero pausar la música por favor",PAUSE_MUSIC
-"por favor, por favor, quiero pausar la música por favor ahora",PAUSE_MUSIC
-"por favor, por favor, quiero pausar la música por favor por favor ahora",PAUSE_MUSIC
-"por favor, por favor, suspende la reproducción ahora",PAUSE_MUSIC
-"por favor, por favor, suspende la reproducción ahora por favor ahora",PAUSE_MUSIC
-"por favor, por favor, suspende la reproducción por favor",PAUSE_MUSIC
-"por favor, por favor, suspende la reproducción por favor ahora",PAUSE_MUSIC
-"por favor, por favor, suspende la reproducción por favor por favor ahora",PAUSE_MUSIC
-"por favor, quiero pausar la música",PAUSE_MUSIC
-"por favor, quiero pausar la música ahora",PAUSE_MUSIC
-"por favor, quiero pausar la música por favor",PAUSE_MUSIC
-"por favor, quiero pausar la música por favor ahora",PAUSE_MUSIC
-"por favor, suspende la reproducción",PAUSE_MUSIC
-"por favor, suspende la reproducción ahora",PAUSE_MUSIC
-"por favor, suspende la reproducción por favor",PAUSE_MUSIC
-"por favor, suspende la reproducción por favor ahora",PAUSE_MUSIC
 quiero detener la música,PAUSE_MUSIC
 quiero parar la música,PAUSE_MUSIC
 quiero pausar la música,PAUSE_MUSIC
+quiero poner la música en pausa,PAUSE_MUSIC
 suspende la reproducción,PAUSE_MUSIC
 activa la música,PLAY_MUSIC
 arranca la música,PLAY_MUSIC
@@ -1512,243 +239,24 @@ enciende la música,PLAY_MUSIC
 haz sonar música,PLAY_MUSIC
 inicia la música,PLAY_MUSIC
 inicia una canción,PLAY_MUSIC
+pon a sonar una canción,PLAY_MUSIC
 pon algo de música,PLAY_MUSIC
 pon mi música,PLAY_MUSIC
 pon música,PLAY_MUSIC
-pon música por favor,PLAY_MUSIC
 pon una canción,PLAY_MUSIC
+pon una canción para escuchar,PLAY_MUSIC
 pon una lista de música,PLAY_MUSIC
-"por favor, activa la música",PLAY_MUSIC
-"por favor, activa la música ahora",PLAY_MUSIC
-"por favor, activa la música por favor",PLAY_MUSIC
-"por favor, activa la música por favor ahora",PLAY_MUSIC
-"por favor, arranca la música",PLAY_MUSIC
-"por favor, arranca la música ahora",PLAY_MUSIC
-"por favor, arranca la música por favor",PLAY_MUSIC
-"por favor, arranca la música por favor ahora",PLAY_MUSIC
-"por favor, dale play a la música",PLAY_MUSIC
-"por favor, dale play a la música ahora",PLAY_MUSIC
-"por favor, dale play a la música por favor",PLAY_MUSIC
-"por favor, dale play a la música por favor ahora",PLAY_MUSIC
-"por favor, déjame escuchar música",PLAY_MUSIC
-"por favor, déjame escuchar música ahora",PLAY_MUSIC
-"por favor, déjame escuchar música por favor",PLAY_MUSIC
-"por favor, déjame escuchar música por favor ahora",PLAY_MUSIC
-"por favor, empieza a reproducir música",PLAY_MUSIC
-"por favor, empieza a reproducir música ahora",PLAY_MUSIC
-"por favor, empieza a reproducir música por favor",PLAY_MUSIC
-"por favor, empieza a reproducir música por favor ahora",PLAY_MUSIC
-"por favor, enciende la música",PLAY_MUSIC
-"por favor, enciende la música ahora",PLAY_MUSIC
-"por favor, enciende la música por favor",PLAY_MUSIC
-"por favor, enciende la música por favor ahora",PLAY_MUSIC
-"por favor, haz sonar música",PLAY_MUSIC
-"por favor, haz sonar música ahora",PLAY_MUSIC
-"por favor, haz sonar música por favor",PLAY_MUSIC
-"por favor, haz sonar música por favor ahora",PLAY_MUSIC
-"por favor, inicia la música",PLAY_MUSIC
-"por favor, inicia la música ahora",PLAY_MUSIC
-"por favor, inicia la música por favor",PLAY_MUSIC
-"por favor, inicia la música por favor ahora",PLAY_MUSIC
-"por favor, inicia una canción",PLAY_MUSIC
-"por favor, inicia una canción ahora",PLAY_MUSIC
-"por favor, inicia una canción por favor",PLAY_MUSIC
-"por favor, inicia una canción por favor ahora",PLAY_MUSIC
-"por favor, pon algo de música",PLAY_MUSIC
-"por favor, pon algo de música ahora",PLAY_MUSIC
-"por favor, pon algo de música por favor",PLAY_MUSIC
-"por favor, pon algo de música por favor ahora",PLAY_MUSIC
-"por favor, pon mi música",PLAY_MUSIC
-"por favor, pon mi música ahora",PLAY_MUSIC
-"por favor, pon mi música por favor",PLAY_MUSIC
-"por favor, pon mi música por favor ahora",PLAY_MUSIC
-"por favor, pon música",PLAY_MUSIC
-"por favor, pon música ahora",PLAY_MUSIC
-"por favor, pon música por favor",PLAY_MUSIC
-"por favor, pon música por favor ahora",PLAY_MUSIC
-"por favor, pon una canción",PLAY_MUSIC
-"por favor, pon una canción ahora",PLAY_MUSIC
-"por favor, pon una canción por favor",PLAY_MUSIC
-"por favor, pon una canción por favor ahora",PLAY_MUSIC
-"por favor, pon una lista de música",PLAY_MUSIC
-"por favor, pon una lista de música ahora",PLAY_MUSIC
-"por favor, pon una lista de música por favor",PLAY_MUSIC
-"por favor, pon una lista de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, activa la música ahora",PLAY_MUSIC
-"por favor, por favor, activa la música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, activa la música por favor",PLAY_MUSIC
-"por favor, por favor, activa la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, activa la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, arranca la música ahora",PLAY_MUSIC
-"por favor, por favor, arranca la música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, arranca la música por favor",PLAY_MUSIC
-"por favor, por favor, arranca la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, arranca la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, dale play a la música ahora",PLAY_MUSIC
-"por favor, por favor, dale play a la música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, dale play a la música por favor",PLAY_MUSIC
-"por favor, por favor, dale play a la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, dale play a la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, déjame escuchar música ahora",PLAY_MUSIC
-"por favor, por favor, déjame escuchar música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, déjame escuchar música por favor",PLAY_MUSIC
-"por favor, por favor, déjame escuchar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, déjame escuchar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, empieza a reproducir música ahora",PLAY_MUSIC
-"por favor, por favor, empieza a reproducir música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, empieza a reproducir música por favor",PLAY_MUSIC
-"por favor, por favor, empieza a reproducir música por favor ahora",PLAY_MUSIC
-"por favor, por favor, empieza a reproducir música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, enciende la música ahora",PLAY_MUSIC
-"por favor, por favor, enciende la música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, enciende la música por favor",PLAY_MUSIC
-"por favor, por favor, enciende la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, enciende la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, haz sonar música ahora",PLAY_MUSIC
-"por favor, por favor, haz sonar música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, haz sonar música por favor",PLAY_MUSIC
-"por favor, por favor, haz sonar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, haz sonar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia la música ahora",PLAY_MUSIC
-"por favor, por favor, inicia la música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia la música por favor",PLAY_MUSIC
-"por favor, por favor, inicia la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia una canción ahora",PLAY_MUSIC
-"por favor, por favor, inicia una canción ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia una canción por favor",PLAY_MUSIC
-"por favor, por favor, inicia una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, inicia una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon algo de música ahora",PLAY_MUSIC
-"por favor, por favor, pon algo de música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon algo de música por favor",PLAY_MUSIC
-"por favor, por favor, pon algo de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon algo de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon mi música ahora",PLAY_MUSIC
-"por favor, por favor, pon mi música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon mi música por favor",PLAY_MUSIC
-"por favor, por favor, pon mi música por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon mi música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon música ahora",PLAY_MUSIC
-"por favor, por favor, pon música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon música por favor",PLAY_MUSIC
-"por favor, por favor, pon música por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una canción ahora",PLAY_MUSIC
-"por favor, por favor, pon una canción ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una canción por favor",PLAY_MUSIC
-"por favor, por favor, pon una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una lista de música ahora",PLAY_MUSIC
-"por favor, por favor, pon una lista de música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una lista de música por favor",PLAY_MUSIC
-"por favor, por favor, pon una lista de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, pon una lista de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, activa la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, activa la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, arranca la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, arranca la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, dale play a la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, dale play a la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, déjame escuchar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, déjame escuchar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, empieza a reproducir música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, empieza a reproducir música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, enciende la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, enciende la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, haz sonar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, haz sonar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, inicia la música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, inicia la música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, inicia una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, inicia una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon algo de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon algo de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon mi música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon mi música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon una lista de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, pon una lista de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero escuchar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero escuchar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero oír música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero oír música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero poner música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, quiero poner música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce algo de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce algo de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce música por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, por favor, reproduce una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero escuchar música ahora",PLAY_MUSIC
-"por favor, por favor, quiero escuchar música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero escuchar música por favor",PLAY_MUSIC
-"por favor, por favor, quiero escuchar música por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero escuchar música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero oír música ahora",PLAY_MUSIC
-"por favor, por favor, quiero oír música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero oír música por favor",PLAY_MUSIC
-"por favor, por favor, quiero oír música por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero oír música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero poner música ahora",PLAY_MUSIC
-"por favor, por favor, quiero poner música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero poner música por favor",PLAY_MUSIC
-"por favor, por favor, quiero poner música por favor ahora",PLAY_MUSIC
-"por favor, por favor, quiero poner música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce algo de música ahora",PLAY_MUSIC
-"por favor, por favor, reproduce algo de música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce algo de música por favor",PLAY_MUSIC
-"por favor, por favor, reproduce algo de música por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce algo de música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce música ahora",PLAY_MUSIC
-"por favor, por favor, reproduce música ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce música por favor",PLAY_MUSIC
-"por favor, por favor, reproduce música por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce música por favor por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce una canción ahora",PLAY_MUSIC
-"por favor, por favor, reproduce una canción ahora por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce una canción por favor",PLAY_MUSIC
-"por favor, por favor, reproduce una canción por favor ahora",PLAY_MUSIC
-"por favor, por favor, reproduce una canción por favor por favor ahora",PLAY_MUSIC
-"por favor, quiero escuchar música",PLAY_MUSIC
-"por favor, quiero escuchar música ahora",PLAY_MUSIC
-"por favor, quiero escuchar música por favor",PLAY_MUSIC
-"por favor, quiero escuchar música por favor ahora",PLAY_MUSIC
-"por favor, quiero oír música",PLAY_MUSIC
-"por favor, quiero oír música ahora",PLAY_MUSIC
-"por favor, quiero oír música por favor",PLAY_MUSIC
-"por favor, quiero oír música por favor ahora",PLAY_MUSIC
-"por favor, quiero poner música",PLAY_MUSIC
-"por favor, quiero poner música ahora",PLAY_MUSIC
-"por favor, quiero poner música por favor",PLAY_MUSIC
-"por favor, quiero poner música por favor ahora",PLAY_MUSIC
-"por favor, reproduce algo de música",PLAY_MUSIC
-"por favor, reproduce algo de música ahora",PLAY_MUSIC
-"por favor, reproduce algo de música por favor",PLAY_MUSIC
-"por favor, reproduce algo de música por favor ahora",PLAY_MUSIC
-"por favor, reproduce música",PLAY_MUSIC
-"por favor, reproduce música ahora",PLAY_MUSIC
-"por favor, reproduce música por favor",PLAY_MUSIC
-"por favor, reproduce música por favor ahora",PLAY_MUSIC
-"por favor, reproduce una canción",PLAY_MUSIC
-"por favor, reproduce una canción ahora",PLAY_MUSIC
-"por favor, reproduce una canción por favor",PLAY_MUSIC
-"por favor, reproduce una canción por favor ahora",PLAY_MUSIC
 quiero escuchar algo,PLAY_MUSIC
 quiero escuchar música,PLAY_MUSIC
 quiero escuchar una canción,PLAY_MUSIC
 quiero música,PLAY_MUSIC
-quiero música ahora,PLAY_MUSIC
 quiero oír música,PLAY_MUSIC
 quiero poner música,PLAY_MUSIC
 reproduce algo,PLAY_MUSIC
 reproduce algo de música,PLAY_MUSIC
 reproduce música,PLAY_MUSIC
 reproduce una canción,PLAY_MUSIC
+reproducir música,PLAY_MUSIC
 canción anterior,PREVIOUS_SONG
 escucha la anterior,PREVIOUS_SONG
 pasa a la canción anterior,PREVIOUS_SONG
@@ -1758,234 +266,11 @@ pon el tema anterior,PREVIOUS_SONG
 pon la anterior,PREVIOUS_SONG
 pon la canción anterior,PREVIOUS_SONG
 pon la pista que sonaba antes,PREVIOUS_SONG
-"por favor, escucha la anterior",PREVIOUS_SONG
-"por favor, escucha la anterior ahora",PREVIOUS_SONG
-"por favor, escucha la anterior por favor",PREVIOUS_SONG
-"por favor, escucha la anterior por favor ahora",PREVIOUS_SONG
-"por favor, pasa a la canción previa",PREVIOUS_SONG
-"por favor, pasa a la canción previa ahora",PREVIOUS_SONG
-"por favor, pasa a la canción previa por favor",PREVIOUS_SONG
-"por favor, pasa a la canción previa por favor ahora",PREVIOUS_SONG
-"por favor, pista anterior",PREVIOUS_SONG
-"por favor, pista anterior ahora",PREVIOUS_SONG
-"por favor, pista anterior por favor",PREVIOUS_SONG
-"por favor, pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, pon el tema anterior",PREVIOUS_SONG
-"por favor, pon el tema anterior ahora",PREVIOUS_SONG
-"por favor, pon el tema anterior por favor",PREVIOUS_SONG
-"por favor, pon el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, pon la canción anterior",PREVIOUS_SONG
-"por favor, pon la canción anterior ahora",PREVIOUS_SONG
-"por favor, pon la canción anterior por favor",PREVIOUS_SONG
-"por favor, pon la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, pon la pista que sonaba antes",PREVIOUS_SONG
-"por favor, pon la pista que sonaba antes ahora",PREVIOUS_SONG
-"por favor, pon la pista que sonaba antes por favor",PREVIOUS_SONG
-"por favor, pon la pista que sonaba antes por favor ahora",PREVIOUS_SONG
-"por favor, por favor, escucha la anterior ahora",PREVIOUS_SONG
-"por favor, por favor, escucha la anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, escucha la anterior por favor",PREVIOUS_SONG
-"por favor, por favor, escucha la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, escucha la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pasa a la canción previa ahora",PREVIOUS_SONG
-"por favor, por favor, pasa a la canción previa ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pasa a la canción previa por favor",PREVIOUS_SONG
-"por favor, por favor, pasa a la canción previa por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pasa a la canción previa por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pista anterior ahora",PREVIOUS_SONG
-"por favor, por favor, pista anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pista anterior por favor",PREVIOUS_SONG
-"por favor, por favor, pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pista anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon el tema anterior ahora",PREVIOUS_SONG
-"por favor, por favor, pon el tema anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon el tema anterior por favor",PREVIOUS_SONG
-"por favor, por favor, pon el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon el tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la canción anterior ahora",PREVIOUS_SONG
-"por favor, por favor, pon la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la canción anterior por favor",PREVIOUS_SONG
-"por favor, por favor, pon la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la pista que sonaba antes ahora",PREVIOUS_SONG
-"por favor, por favor, pon la pista que sonaba antes ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la pista que sonaba antes por favor",PREVIOUS_SONG
-"por favor, por favor, pon la pista que sonaba antes por favor ahora",PREVIOUS_SONG
-"por favor, por favor, pon la pista que sonaba antes por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, escucha la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, escucha la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pasa a la canción previa por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pasa a la canción previa por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pista anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon el tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon la pista que sonaba antes por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, pon la pista que sonaba antes por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, quiero la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, quiero la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, quiero volver a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, quiero volver a la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa a la anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa a la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa a la pista previa por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa a la pista previa por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa al tema previo por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, regresa al tema previo por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, repite la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, repite la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, reproduce el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, reproduce el tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, reproduce la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, reproduce la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, retrocede a la pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, retrocede a la pista anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, retrocede una canción por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, retrocede una canción por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve a la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve a la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve a la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve atrás en la música por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve atrás en la música por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve una canción por favor ahora",PREVIOUS_SONG
-"por favor, por favor, por favor, vuelve una canción por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero la canción anterior ahora",PREVIOUS_SONG
-"por favor, por favor, quiero la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero la canción anterior por favor",PREVIOUS_SONG
-"por favor, por favor, quiero la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero volver a la anterior ahora",PREVIOUS_SONG
-"por favor, por favor, quiero volver a la anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero volver a la anterior por favor",PREVIOUS_SONG
-"por favor, por favor, quiero volver a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, quiero volver a la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la anterior ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la anterior por favor",PREVIOUS_SONG
-"por favor, por favor, regresa a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la pista previa ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la pista previa ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la pista previa por favor",PREVIOUS_SONG
-"por favor, por favor, regresa a la pista previa por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa a la pista previa por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa al tema previo ahora",PREVIOUS_SONG
-"por favor, por favor, regresa al tema previo ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa al tema previo por favor",PREVIOUS_SONG
-"por favor, por favor, regresa al tema previo por favor ahora",PREVIOUS_SONG
-"por favor, por favor, regresa al tema previo por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, repite la canción anterior ahora",PREVIOUS_SONG
-"por favor, por favor, repite la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, repite la canción anterior por favor",PREVIOUS_SONG
-"por favor, por favor, repite la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, repite la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce el tema anterior ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce el tema anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce el tema anterior por favor",PREVIOUS_SONG
-"por favor, por favor, reproduce el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce el tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce la anterior ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce la anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce la anterior por favor",PREVIOUS_SONG
-"por favor, por favor, reproduce la anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, reproduce la anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede a la pista anterior ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede a la pista anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede a la pista anterior por favor",PREVIOUS_SONG
-"por favor, por favor, retrocede a la pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede a la pista anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede una canción ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede una canción ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede una canción por favor",PREVIOUS_SONG
-"por favor, por favor, retrocede una canción por favor ahora",PREVIOUS_SONG
-"por favor, por favor, retrocede una canción por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, tema anterior ahora",PREVIOUS_SONG
-"por favor, por favor, tema anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, tema anterior por favor",PREVIOUS_SONG
-"por favor, por favor, tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, tema anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve a la canción anterior ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve a la canción anterior ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve a la canción anterior por favor",PREVIOUS_SONG
-"por favor, por favor, vuelve a la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve a la canción anterior por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve atrás en la música ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve atrás en la música ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve atrás en la música por favor",PREVIOUS_SONG
-"por favor, por favor, vuelve atrás en la música por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve atrás en la música por favor por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve una canción ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve una canción ahora por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve una canción por favor",PREVIOUS_SONG
-"por favor, por favor, vuelve una canción por favor ahora",PREVIOUS_SONG
-"por favor, por favor, vuelve una canción por favor por favor ahora",PREVIOUS_SONG
-"por favor, quiero la canción anterior",PREVIOUS_SONG
-"por favor, quiero la canción anterior ahora",PREVIOUS_SONG
-"por favor, quiero la canción anterior por favor",PREVIOUS_SONG
-"por favor, quiero la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, quiero volver a la anterior",PREVIOUS_SONG
-"por favor, quiero volver a la anterior ahora",PREVIOUS_SONG
-"por favor, quiero volver a la anterior por favor",PREVIOUS_SONG
-"por favor, quiero volver a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, regresa a la anterior",PREVIOUS_SONG
-"por favor, regresa a la anterior ahora",PREVIOUS_SONG
-"por favor, regresa a la anterior por favor",PREVIOUS_SONG
-"por favor, regresa a la anterior por favor ahora",PREVIOUS_SONG
-"por favor, regresa a la pista previa",PREVIOUS_SONG
-"por favor, regresa a la pista previa ahora",PREVIOUS_SONG
-"por favor, regresa a la pista previa por favor",PREVIOUS_SONG
-"por favor, regresa a la pista previa por favor ahora",PREVIOUS_SONG
-"por favor, regresa al tema previo",PREVIOUS_SONG
-"por favor, regresa al tema previo ahora",PREVIOUS_SONG
-"por favor, regresa al tema previo por favor",PREVIOUS_SONG
-"por favor, regresa al tema previo por favor ahora",PREVIOUS_SONG
-"por favor, repite la canción anterior",PREVIOUS_SONG
-"por favor, repite la canción anterior ahora",PREVIOUS_SONG
-"por favor, repite la canción anterior por favor",PREVIOUS_SONG
-"por favor, repite la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, reproduce el tema anterior",PREVIOUS_SONG
-"por favor, reproduce el tema anterior ahora",PREVIOUS_SONG
-"por favor, reproduce el tema anterior por favor",PREVIOUS_SONG
-"por favor, reproduce el tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, reproduce la anterior",PREVIOUS_SONG
-"por favor, reproduce la anterior ahora",PREVIOUS_SONG
-"por favor, reproduce la anterior por favor",PREVIOUS_SONG
-"por favor, reproduce la anterior por favor ahora",PREVIOUS_SONG
-"por favor, retrocede a la pista anterior",PREVIOUS_SONG
-"por favor, retrocede a la pista anterior ahora",PREVIOUS_SONG
-"por favor, retrocede a la pista anterior por favor",PREVIOUS_SONG
-"por favor, retrocede a la pista anterior por favor ahora",PREVIOUS_SONG
-"por favor, retrocede una canción",PREVIOUS_SONG
-"por favor, retrocede una canción ahora",PREVIOUS_SONG
-"por favor, retrocede una canción por favor",PREVIOUS_SONG
-"por favor, retrocede una canción por favor ahora",PREVIOUS_SONG
-"por favor, tema anterior",PREVIOUS_SONG
-"por favor, tema anterior ahora",PREVIOUS_SONG
-"por favor, tema anterior por favor",PREVIOUS_SONG
-"por favor, tema anterior por favor ahora",PREVIOUS_SONG
-"por favor, vuelve a la canción anterior",PREVIOUS_SONG
-"por favor, vuelve a la canción anterior ahora",PREVIOUS_SONG
-"por favor, vuelve a la canción anterior por favor",PREVIOUS_SONG
-"por favor, vuelve a la canción anterior por favor ahora",PREVIOUS_SONG
-"por favor, vuelve atrás en la música",PREVIOUS_SONG
-"por favor, vuelve atrás en la música ahora",PREVIOUS_SONG
-"por favor, vuelve atrás en la música por favor",PREVIOUS_SONG
-"por favor, vuelve atrás en la música por favor ahora",PREVIOUS_SONG
-"por favor, vuelve una canción",PREVIOUS_SONG
-"por favor, vuelve una canción ahora",PREVIOUS_SONG
-"por favor, vuelve una canción por favor",PREVIOUS_SONG
-"por favor, vuelve una canción por favor ahora",PREVIOUS_SONG
+quiero escuchar el tema previo,PREVIOUS_SONG
 quiero la canción anterior,PREVIOUS_SONG
 quiero volver a la anterior,PREVIOUS_SONG
 regresa a la anterior,PREVIOUS_SONG
 regresa a la canción anterior,PREVIOUS_SONG
-vuelve a la pista previa que estaba sonando,PREVIOUS_SONG
 regresa a la pista previa,PREVIOUS_SONG
 regresa al tema previo,PREVIOUS_SONG
 repite la canción anterior,PREVIOUS_SONG
@@ -1997,509 +282,81 @@ retrocede una canción,PREVIOUS_SONG
 tema anterior,PREVIOUS_SONG
 vuelve a la anterior,PREVIOUS_SONG
 vuelve a la canción anterior,PREVIOUS_SONG
+vuelve a la canción que estaba antes,PREVIOUS_SONG
+vuelve a la pista previa que estaba sonando,PREVIOUS_SONG
+vuelve a la pista que iba antes,PREVIOUS_SONG
 vuelve atrás en la música,PREVIOUS_SONG
 vuelve una canción,PREVIOUS_SONG
-comunícate con Ana por WhatsApp,SEND_WHATSAPP
-comunícate con Andrés por WhatsApp,SEND_WHATSAPP
-comunícate con Camila por WhatsApp,SEND_WHATSAPP
-comunícate con Carlos por WhatsApp,SEND_WHATSAPP
-comunícate con Daniel por WhatsApp,SEND_WHATSAPP
-comunícate con el contacto favorito por WhatsApp,SEND_WHATSAPP
-comunícate con Juan por WhatsApp,SEND_WHATSAPP
-comunícate con Laura por WhatsApp,SEND_WHATSAPP
-comunícate con María por WhatsApp,SEND_WHATSAPP
-comunícate con mi amigo por WhatsApp,SEND_WHATSAPP
-comunícate con mi esposa por WhatsApp,SEND_WHATSAPP
-comunícate con mi esposo por WhatsApp,SEND_WHATSAPP
-comunícate con mi hermana por WhatsApp,SEND_WHATSAPP
-comunícate con mi hermano por WhatsApp,SEND_WHATSAPP
-comunícate con mi jefe por WhatsApp,SEND_WHATSAPP
-comunícate con mi mamá por WhatsApp,SEND_WHATSAPP
-comunícate con mi papá por WhatsApp,SEND_WHATSAPP
-comunícate con Pedro por WhatsApp,SEND_WHATSAPP
 comunícate con Sofía por WhatsApp,SEND_WHATSAPP
-comunícate con Valentina por WhatsApp,SEND_WHATSAPP
 envía un mensaje,SEND_WHATSAPP
-envía un mensaje a Ana por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Andrés por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Camila por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Carlos por WhatsApp,SEND_WHATSAPP
 envía un mensaje a Daniel por WhatsApp,SEND_WHATSAPP
-envía un mensaje a el contacto favorito por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Juan por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Laura por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mamá,SEND_WHATSAPP
-envía un mensaje a María por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi amigo por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi esposa por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi esposo por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi hermana por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi hermano por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi jefe por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi mamá por WhatsApp,SEND_WHATSAPP
-envía un mensaje a mi papá por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Pedro por WhatsApp,SEND_WHATSAPP
-envía un mensaje a Sofía por WhatsApp,SEND_WHATSAPP
 envía un mensaje a Valentina por WhatsApp,SEND_WHATSAPP
-envía un mensaje por WhatsApp,SEND_WHATSAPP
 envía un texto,SEND_WHATSAPP
-envía un texto a Ana,SEND_WHATSAPP
-envía un texto a Andrés,SEND_WHATSAPP
-envía un texto a Carlos,SEND_WHATSAPP
-envía un texto a Daniel,SEND_WHATSAPP
-envía un texto a Juan,SEND_WHATSAPP
-envía un texto a Laura,SEND_WHATSAPP
-envía un texto a María,SEND_WHATSAPP
-envía un texto a mi hermana,SEND_WHATSAPP
-envía un texto a mi hermano,SEND_WHATSAPP
 envía un texto a mi mamá,SEND_WHATSAPP
-envía un texto a mi papá,SEND_WHATSAPP
-envía un texto a Sofía,SEND_WHATSAPP
 envía un WhatsApp,SEND_WHATSAPP
-envía un WhatsApp a Ana,SEND_WHATSAPP
 envía un WhatsApp a Andrés,SEND_WHATSAPP
 envía un WhatsApp a Camila,SEND_WHATSAPP
-envía un WhatsApp a Carlos,SEND_WHATSAPP
-envía un WhatsApp a Daniel,SEND_WHATSAPP
 envía un WhatsApp a el contacto favorito,SEND_WHATSAPP
-envía un WhatsApp a Juan,SEND_WHATSAPP
-envía un WhatsApp a Laura,SEND_WHATSAPP
-envía un WhatsApp a María,SEND_WHATSAPP
-envía un WhatsApp a mi amigo,SEND_WHATSAPP
-envía un WhatsApp a mi esposa,SEND_WHATSAPP
 envía un WhatsApp a mi esposo,SEND_WHATSAPP
 envía un WhatsApp a mi hermana,SEND_WHATSAPP
-envía un WhatsApp a mi hermano,SEND_WHATSAPP
 envía un WhatsApp a mi jefe,SEND_WHATSAPP
-envía un WhatsApp a mi mamá,SEND_WHATSAPP
-envía un WhatsApp a mi papá,SEND_WHATSAPP
 envía un WhatsApp a Pedro,SEND_WHATSAPP
-envía un WhatsApp a Sofía,SEND_WHATSAPP
-envía un WhatsApp a Valentina,SEND_WHATSAPP
-envíale un mensaje a Ana,SEND_WHATSAPP
-envíale un mensaje a Andrés,SEND_WHATSAPP
-envíale un mensaje a Camila,SEND_WHATSAPP
-envíale un mensaje a Carlos,SEND_WHATSAPP
-envíale un mensaje a Daniel,SEND_WHATSAPP
-envíale un mensaje a el contacto favorito,SEND_WHATSAPP
 envíale un mensaje a Juan,SEND_WHATSAPP
-envíale un mensaje a Laura,SEND_WHATSAPP
-envíale un mensaje a María,SEND_WHATSAPP
-envíale un mensaje a mi amigo,SEND_WHATSAPP
-envíale un mensaje a mi esposa,SEND_WHATSAPP
-envíale un mensaje a mi esposo,SEND_WHATSAPP
-envíale un mensaje a mi hermana,SEND_WHATSAPP
 envíale un mensaje a mi hermano,SEND_WHATSAPP
-envíale un mensaje a mi jefe,SEND_WHATSAPP
-envíale un mensaje a mi mamá,SEND_WHATSAPP
+envíale un mensaje a mi mamá por WhatsApp,SEND_WHATSAPP
 envíale un mensaje a mi papá,SEND_WHATSAPP
-envíale un mensaje a Pedro,SEND_WHATSAPP
-envíale un mensaje a Sofía,SEND_WHATSAPP
 envíale un mensaje a Valentina,SEND_WHATSAPP
-escribe por WhatsApp a Ana,SEND_WHATSAPP
-escribe por WhatsApp a Andrés,SEND_WHATSAPP
-escribe por WhatsApp a Camila,SEND_WHATSAPP
-escribe por WhatsApp a Carlos,SEND_WHATSAPP
-escribe por WhatsApp a Daniel,SEND_WHATSAPP
-escribe por WhatsApp a el contacto favorito,SEND_WHATSAPP
-escribe por WhatsApp a Juan,SEND_WHATSAPP
-escribe por WhatsApp a Laura,SEND_WHATSAPP
-escribe por WhatsApp a María,SEND_WHATSAPP
-escribe por WhatsApp a mi amigo,SEND_WHATSAPP
-escribe por WhatsApp a mi esposa,SEND_WHATSAPP
-escribe por WhatsApp a mi esposo,SEND_WHATSAPP
-escribe por WhatsApp a mi hermana,SEND_WHATSAPP
-escribe por WhatsApp a mi hermano,SEND_WHATSAPP
-escribe por WhatsApp a mi jefe,SEND_WHATSAPP
-escribe por WhatsApp a mi mamá,SEND_WHATSAPP
-escribe por WhatsApp a mi papá,SEND_WHATSAPP
-escribe por WhatsApp a Pedro,SEND_WHATSAPP
 escribe por WhatsApp a Sofía,SEND_WHATSAPP
-escribe por WhatsApp a Valentina,SEND_WHATSAPP
-manda un mensaje,SEND_WHATSAPP
-manda un mensaje a Daniel,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Ana,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Andrés,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Camila,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Carlos,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Daniel,SEND_WHATSAPP
-manda un mensaje de WhatsApp a el contacto favorito,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Juan,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Laura,SEND_WHATSAPP
-manda un mensaje de WhatsApp a María,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi amigo,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi esposa,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi esposo,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi hermana,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi hermano,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi jefe,SEND_WHATSAPP
+escribe un mensaje de WhatsApp,SEND_WHATSAPP
 manda un mensaje de WhatsApp a mi mamá,SEND_WHATSAPP
-manda un mensaje de WhatsApp a mi papá,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Pedro,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Sofía,SEND_WHATSAPP
-manda un mensaje de WhatsApp a Valentina,SEND_WHATSAPP
-manda un mensaje por WhatsApp,SEND_WHATSAPP
 manda un texto a Ana por WhatsApp,SEND_WHATSAPP
-manda un texto a Andrés por WhatsApp,SEND_WHATSAPP
-manda un texto a Camila por WhatsApp,SEND_WHATSAPP
-manda un texto a Carlos por WhatsApp,SEND_WHATSAPP
-manda un texto a Daniel por WhatsApp,SEND_WHATSAPP
-manda un texto a el contacto favorito por WhatsApp,SEND_WHATSAPP
-manda un texto a Juan por WhatsApp,SEND_WHATSAPP
-manda un texto a Laura por WhatsApp,SEND_WHATSAPP
-manda un texto a María por WhatsApp,SEND_WHATSAPP
-manda un texto a mi amigo por WhatsApp,SEND_WHATSAPP
-manda un texto a mi esposa por WhatsApp,SEND_WHATSAPP
-manda un texto a mi esposo por WhatsApp,SEND_WHATSAPP
-manda un texto a mi hermana por WhatsApp,SEND_WHATSAPP
 manda un texto a mi hermano por WhatsApp,SEND_WHATSAPP
-manda un texto a mi jefe por WhatsApp,SEND_WHATSAPP
-manda un texto a mi mamá por WhatsApp,SEND_WHATSAPP
-manda un texto a mi papá por WhatsApp,SEND_WHATSAPP
-manda un texto a Pedro por WhatsApp,SEND_WHATSAPP
-manda un texto a Sofía por WhatsApp,SEND_WHATSAPP
-manda un texto a Valentina por WhatsApp,SEND_WHATSAPP
 manda un texto por WhatsApp,SEND_WHATSAPP
 manda un WhatsApp,SEND_WHATSAPP
-manda un WhatsApp a Ana,SEND_WHATSAPP
 manda un WhatsApp a Andrés,SEND_WHATSAPP
-manda un WhatsApp a Camila,SEND_WHATSAPP
-manda un WhatsApp a Carlos,SEND_WHATSAPP
-manda un WhatsApp a Daniel,SEND_WHATSAPP
-manda un WhatsApp a el contacto favorito,SEND_WHATSAPP
-manda un WhatsApp a Juan,SEND_WHATSAPP
 manda un WhatsApp a Laura,SEND_WHATSAPP
-manda un WhatsApp a María,SEND_WHATSAPP
-manda un WhatsApp a mi amigo,SEND_WHATSAPP
 manda un WhatsApp a mi esposa,SEND_WHATSAPP
 manda un WhatsApp a mi esposo,SEND_WHATSAPP
 manda un WhatsApp a mi hermana,SEND_WHATSAPP
-manda un WhatsApp a mi hermano,SEND_WHATSAPP
-manda un WhatsApp a mi jefe,SEND_WHATSAPP
 manda un WhatsApp a mi mamá,SEND_WHATSAPP
-manda un WhatsApp a mi papá,SEND_WHATSAPP
-manda un WhatsApp a Pedro,SEND_WHATSAPP
-manda un WhatsApp a Sofía,SEND_WHATSAPP
-manda un WhatsApp a Valentina,SEND_WHATSAPP
-necesito mandar un mensaje,SEND_WHATSAPP
-prepara un WhatsApp para Ana,SEND_WHATSAPP
 prepara un WhatsApp para Andrés,SEND_WHATSAPP
-prepara un WhatsApp para Camila,SEND_WHATSAPP
-prepara un WhatsApp para Carlos,SEND_WHATSAPP
-prepara un WhatsApp para Daniel,SEND_WHATSAPP
-prepara un WhatsApp para el contacto favorito,SEND_WHATSAPP
-prepara un WhatsApp para Juan,SEND_WHATSAPP
-prepara un WhatsApp para Laura,SEND_WHATSAPP
-prepara un WhatsApp para María,SEND_WHATSAPP
-prepara un WhatsApp para mi amigo,SEND_WHATSAPP
-prepara un WhatsApp para mi esposa,SEND_WHATSAPP
-prepara un WhatsApp para mi esposo,SEND_WHATSAPP
 prepara un WhatsApp para mi hermana,SEND_WHATSAPP
-prepara un WhatsApp para mi hermano,SEND_WHATSAPP
-prepara un WhatsApp para mi jefe,SEND_WHATSAPP
-prepara un WhatsApp para mi mamá,SEND_WHATSAPP
-prepara un WhatsApp para mi papá,SEND_WHATSAPP
-prepara un WhatsApp para Pedro,SEND_WHATSAPP
-prepara un WhatsApp para Sofía,SEND_WHATSAPP
-prepara un WhatsApp para Valentina,SEND_WHATSAPP
-quiero enviar un mensaje,SEND_WHATSAPP
-quiero enviar un mensaje por WhatsApp,SEND_WHATSAPP
-quiero enviar un WhatsApp,SEND_WHATSAPP
-quiero enviarle un mensaje a Juan,SEND_WHATSAPP
-quiero escribir por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Ana por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Andrés por WhatsApp,SEND_WHATSAPP
 quiero escribirle a Camila por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Carlos por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Daniel por WhatsApp,SEND_WHATSAPP
-quiero escribirle a el contacto favorito por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Juan por WhatsApp,SEND_WHATSAPP
 quiero escribirle a Laura por WhatsApp,SEND_WHATSAPP
-quiero escribirle a María por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi amigo por WhatsApp,SEND_WHATSAPP
 quiero escribirle a mi esposa por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi esposo por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi hermana por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi hermano por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi jefe por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi mamá por WhatsApp,SEND_WHATSAPP
-quiero escribirle a mi papá por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Pedro por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Sofía por WhatsApp,SEND_WHATSAPP
-quiero escribirle a Valentina por WhatsApp,SEND_WHATSAPP
-quiero mandar un mensaje,SEND_WHATSAPP
-quiero mandar un WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Ana por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Andrés por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Camila por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Carlos por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Daniel por WhatsApp,SEND_WHATSAPP
 redacta un mensaje para el contacto favorito por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Juan por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Laura por WhatsApp,SEND_WHATSAPP
 redacta un mensaje para María por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi amigo por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi esposa por WhatsApp,SEND_WHATSAPP
 redacta un mensaje para mi esposo por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi hermana por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi hermano por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi jefe por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi mamá por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para mi papá por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Pedro por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Sofía por WhatsApp,SEND_WHATSAPP
-redacta un mensaje para Valentina por WhatsApp,SEND_WHATSAPP
 consulta la hora actual,TIME
+consulta la hora por favor,TIME
 cuál es la hora,TIME
 cuál es la hora actual,TIME
 dime la hora,TIME
 dime la hora actual,TIME
-dime la hora por favor,TIME
 dime qué hora es,TIME
+dime qué hora marca ahora,TIME
 me dices la hora,TIME
 me dices qué hora es,TIME
+me puedes decir la hora actual,TIME
 me puedes decir qué hora es,TIME
 mira la hora por favor,TIME
 necesito saber la hora,TIME
-"por favor, consulta la hora actual",TIME
-"por favor, consulta la hora actual ahora",TIME
-"por favor, consulta la hora actual por favor",TIME
-"por favor, consulta la hora actual por favor ahora",TIME
-"por favor, cuál es la hora actual",TIME
-"por favor, cuál es la hora actual ahora",TIME
-"por favor, cuál es la hora actual por favor",TIME
-"por favor, cuál es la hora actual por favor ahora",TIME
-"por favor, dime la hora",TIME
-"por favor, dime la hora actual",TIME
-"por favor, dime la hora actual ahora",TIME
-"por favor, dime la hora actual por favor",TIME
-"por favor, dime la hora actual por favor ahora",TIME
-"por favor, dime la hora ahora",TIME
-"por favor, dime la hora por favor",TIME
-"por favor, dime la hora por favor ahora",TIME
-"por favor, dime qué hora es",TIME
-"por favor, dime qué hora es ahora",TIME
-"por favor, dime qué hora es por favor",TIME
-"por favor, dime qué hora es por favor ahora",TIME
-"por favor, me dices la hora",TIME
-"por favor, me dices la hora ahora",TIME
-"por favor, me dices la hora por favor",TIME
-"por favor, me dices la hora por favor ahora",TIME
-"por favor, me puedes decir qué hora es",TIME
-"por favor, me puedes decir qué hora es ahora",TIME
-"por favor, me puedes decir qué hora es por favor",TIME
-"por favor, me puedes decir qué hora es por favor ahora",TIME
-"por favor, mira la hora por favor",TIME
-"por favor, mira la hora por favor ahora",TIME
-"por favor, mira la hora por favor por favor",TIME
-"por favor, mira la hora por favor por favor ahora",TIME
-"por favor, necesito saber la hora",TIME
-"por favor, necesito saber la hora ahora",TIME
-"por favor, necesito saber la hora por favor",TIME
-"por favor, necesito saber la hora por favor ahora",TIME
-"por favor, por favor, consulta la hora actual ahora",TIME
-"por favor, por favor, consulta la hora actual ahora por favor ahora",TIME
-"por favor, por favor, consulta la hora actual por favor",TIME
-"por favor, por favor, consulta la hora actual por favor ahora",TIME
-"por favor, por favor, consulta la hora actual por favor por favor ahora",TIME
-"por favor, por favor, cuál es la hora actual ahora",TIME
-"por favor, por favor, cuál es la hora actual ahora por favor ahora",TIME
-"por favor, por favor, cuál es la hora actual por favor",TIME
-"por favor, por favor, cuál es la hora actual por favor ahora",TIME
-"por favor, por favor, cuál es la hora actual por favor por favor ahora",TIME
-"por favor, por favor, dime la hora actual ahora",TIME
-"por favor, por favor, dime la hora actual ahora por favor ahora",TIME
-"por favor, por favor, dime la hora actual por favor",TIME
-"por favor, por favor, dime la hora actual por favor ahora",TIME
-"por favor, por favor, dime la hora actual por favor por favor ahora",TIME
-"por favor, por favor, dime la hora ahora",TIME
-"por favor, por favor, dime la hora ahora por favor ahora",TIME
-"por favor, por favor, dime la hora por favor",TIME
-"por favor, por favor, dime la hora por favor ahora",TIME
-"por favor, por favor, dime la hora por favor por favor ahora",TIME
-"por favor, por favor, dime qué hora es ahora",TIME
-"por favor, por favor, dime qué hora es ahora por favor ahora",TIME
-"por favor, por favor, dime qué hora es por favor",TIME
-"por favor, por favor, dime qué hora es por favor ahora",TIME
-"por favor, por favor, dime qué hora es por favor por favor ahora",TIME
-"por favor, por favor, me dices la hora ahora",TIME
-"por favor, por favor, me dices la hora ahora por favor ahora",TIME
-"por favor, por favor, me dices la hora por favor",TIME
-"por favor, por favor, me dices la hora por favor ahora",TIME
-"por favor, por favor, me dices la hora por favor por favor ahora",TIME
-"por favor, por favor, me puedes decir qué hora es ahora",TIME
-"por favor, por favor, me puedes decir qué hora es ahora por favor ahora",TIME
-"por favor, por favor, me puedes decir qué hora es por favor",TIME
-"por favor, por favor, me puedes decir qué hora es por favor ahora",TIME
-"por favor, por favor, me puedes decir qué hora es por favor por favor ahora",TIME
-"por favor, por favor, mira la hora por favor ahora",TIME
-"por favor, por favor, mira la hora por favor ahora por favor ahora",TIME
-"por favor, por favor, mira la hora por favor por favor",TIME
-"por favor, por favor, mira la hora por favor por favor ahora",TIME
-"por favor, por favor, mira la hora por favor por favor por favor ahora",TIME
-"por favor, por favor, necesito saber la hora ahora",TIME
-"por favor, por favor, necesito saber la hora ahora por favor ahora",TIME
-"por favor, por favor, necesito saber la hora por favor",TIME
-"por favor, por favor, necesito saber la hora por favor ahora",TIME
-"por favor, por favor, necesito saber la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, consulta la hora actual por favor ahora",TIME
-"por favor, por favor, por favor, consulta la hora actual por favor por favor ahora",TIME
-"por favor, por favor, por favor, cuál es la hora actual ahora por favor ahora",TIME
-"por favor, por favor, por favor, cuál es la hora actual por favor ahora",TIME
-"por favor, por favor, por favor, cuál es la hora actual por favor por favor ahora",TIME
-"por favor, por favor, por favor, dime la hora actual por favor ahora",TIME
-"por favor, por favor, por favor, dime la hora actual por favor por favor ahora",TIME
-"por favor, por favor, por favor, dime la hora ahora por favor ahora",TIME
-"por favor, por favor, por favor, dime la hora por favor ahora",TIME
-"por favor, por favor, por favor, dime la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, dime qué hora es ahora por favor ahora",TIME
-"por favor, por favor, por favor, dime qué hora es por favor ahora",TIME
-"por favor, por favor, por favor, dime qué hora es por favor por favor ahora",TIME
-"por favor, por favor, por favor, me dices la hora ahora por favor ahora",TIME
-"por favor, por favor, por favor, me dices la hora por favor ahora",TIME
-"por favor, por favor, por favor, me dices la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, me puedes decir qué hora es por favor ahora",TIME
-"por favor, por favor, por favor, me puedes decir qué hora es por favor por favor ahora",TIME
-"por favor, por favor, por favor, mira la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, mira la hora por favor por favor por favor ahora",TIME
-"por favor, por favor, por favor, necesito saber la hora ahora por favor ahora",TIME
-"por favor, por favor, por favor, necesito saber la hora por favor ahora",TIME
-"por favor, por favor, por favor, necesito saber la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, puedes decirme la hora ahora por favor ahora",TIME
-"por favor, por favor, por favor, puedes decirme la hora por favor ahora",TIME
-"por favor, por favor, por favor, puedes decirme la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, quiero conocer la hora por favor ahora",TIME
-"por favor, por favor, por favor, quiero conocer la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, quiero saber la hora ahora por favor ahora",TIME
-"por favor, por favor, por favor, quiero saber la hora por favor ahora",TIME
-"por favor, por favor, por favor, quiero saber la hora por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora es ahora ahora por favor ahora",TIME
-"por favor, por favor, por favor, qué hora es ahora por favor ahora",TIME
-"por favor, por favor, por favor, qué hora es ahora por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora es por favor ahora",TIME
-"por favor, por favor, por favor, qué hora es por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora marca ahora por favor ahora",TIME
-"por favor, por favor, por favor, qué hora marca ahora por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora marca el teléfono ahora por favor ahora",TIME
-"por favor, por favor, por favor, qué hora marca el teléfono por favor ahora",TIME
-"por favor, por favor, por favor, qué hora marca el teléfono por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora tenemos ahora por favor ahora",TIME
-"por favor, por favor, por favor, qué hora tenemos ahora por favor por favor ahora",TIME
-"por favor, por favor, por favor, qué hora tenemos por favor ahora",TIME
-"por favor, por favor, por favor, qué hora tenemos por favor por favor ahora",TIME
-"por favor, por favor, por favor, sabes qué hora es por favor ahora",TIME
-"por favor, por favor, por favor, sabes qué hora es por favor por favor ahora",TIME
-"por favor, por favor, por favor, tienes la hora por favor ahora",TIME
-"por favor, por favor, por favor, tienes la hora por favor por favor ahora",TIME
-"por favor, por favor, puedes decirme la hora ahora",TIME
-"por favor, por favor, puedes decirme la hora ahora por favor ahora",TIME
-"por favor, por favor, puedes decirme la hora por favor",TIME
-"por favor, por favor, puedes decirme la hora por favor ahora",TIME
-"por favor, por favor, puedes decirme la hora por favor por favor ahora",TIME
-"por favor, por favor, quiero conocer la hora ahora",TIME
-"por favor, por favor, quiero conocer la hora ahora por favor ahora",TIME
-"por favor, por favor, quiero conocer la hora por favor",TIME
-"por favor, por favor, quiero conocer la hora por favor ahora",TIME
-"por favor, por favor, quiero conocer la hora por favor por favor ahora",TIME
-"por favor, por favor, quiero saber la hora ahora",TIME
-"por favor, por favor, quiero saber la hora ahora por favor ahora",TIME
-"por favor, por favor, quiero saber la hora por favor",TIME
-"por favor, por favor, quiero saber la hora por favor ahora",TIME
-"por favor, por favor, quiero saber la hora por favor por favor ahora",TIME
-"por favor, por favor, qué hora es ahora",TIME
-"por favor, por favor, qué hora es ahora ahora",TIME
-"por favor, por favor, qué hora es ahora ahora por favor ahora",TIME
-"por favor, por favor, qué hora es ahora por favor",TIME
-"por favor, por favor, qué hora es ahora por favor ahora",TIME
-"por favor, por favor, qué hora es ahora por favor por favor ahora",TIME
-"por favor, por favor, qué hora es por favor",TIME
-"por favor, por favor, qué hora es por favor ahora",TIME
-"por favor, por favor, qué hora es por favor por favor ahora",TIME
-"por favor, por favor, qué hora marca ahora ahora",TIME
-"por favor, por favor, qué hora marca ahora ahora por favor ahora",TIME
-"por favor, por favor, qué hora marca ahora por favor",TIME
-"por favor, por favor, qué hora marca ahora por favor ahora",TIME
-"por favor, por favor, qué hora marca ahora por favor por favor ahora",TIME
-"por favor, por favor, qué hora marca el teléfono ahora",TIME
-"por favor, por favor, qué hora marca el teléfono ahora por favor ahora",TIME
-"por favor, por favor, qué hora marca el teléfono por favor",TIME
-"por favor, por favor, qué hora marca el teléfono por favor ahora",TIME
-"por favor, por favor, qué hora marca el teléfono por favor por favor ahora",TIME
-"por favor, por favor, qué hora tenemos ahora",TIME
-"por favor, por favor, qué hora tenemos ahora ahora",TIME
-"por favor, por favor, qué hora tenemos ahora ahora por favor ahora",TIME
-"por favor, por favor, qué hora tenemos ahora por favor",TIME
-"por favor, por favor, qué hora tenemos ahora por favor ahora",TIME
-"por favor, por favor, qué hora tenemos ahora por favor por favor ahora",TIME
-"por favor, por favor, qué hora tenemos por favor",TIME
-"por favor, por favor, qué hora tenemos por favor ahora",TIME
-"por favor, por favor, qué hora tenemos por favor por favor ahora",TIME
-"por favor, por favor, sabes qué hora es ahora",TIME
-"por favor, por favor, sabes qué hora es ahora por favor ahora",TIME
-"por favor, por favor, sabes qué hora es por favor",TIME
-"por favor, por favor, sabes qué hora es por favor ahora",TIME
-"por favor, por favor, sabes qué hora es por favor por favor ahora",TIME
-"por favor, por favor, tienes la hora ahora",TIME
-"por favor, por favor, tienes la hora ahora por favor ahora",TIME
-"por favor, por favor, tienes la hora por favor",TIME
-"por favor, por favor, tienes la hora por favor ahora",TIME
-"por favor, por favor, tienes la hora por favor por favor ahora",TIME
-"por favor, puedes decirme la hora",TIME
-"por favor, puedes decirme la hora ahora",TIME
-"por favor, puedes decirme la hora por favor",TIME
-"por favor, puedes decirme la hora por favor ahora",TIME
-"por favor, quiero conocer la hora",TIME
-"por favor, quiero conocer la hora ahora",TIME
-"por favor, quiero conocer la hora por favor",TIME
-"por favor, quiero conocer la hora por favor ahora",TIME
-"por favor, quiero saber la hora",TIME
-"por favor, quiero saber la hora ahora",TIME
-"por favor, quiero saber la hora por favor",TIME
-"por favor, quiero saber la hora por favor ahora",TIME
-"por favor, qué hora es",TIME
-"por favor, qué hora es ahora",TIME
-"por favor, qué hora es ahora ahora",TIME
-"por favor, qué hora es ahora por favor",TIME
-"por favor, qué hora es ahora por favor ahora",TIME
-"por favor, qué hora es por favor",TIME
-"por favor, qué hora es por favor ahora",TIME
-"por favor, qué hora marca ahora",TIME
-"por favor, qué hora marca ahora ahora",TIME
-"por favor, qué hora marca ahora por favor",TIME
-"por favor, qué hora marca ahora por favor ahora",TIME
-"por favor, qué hora marca el teléfono",TIME
-"por favor, qué hora marca el teléfono ahora",TIME
-"por favor, qué hora marca el teléfono por favor",TIME
-"por favor, qué hora marca el teléfono por favor ahora",TIME
-"por favor, qué hora tenemos",TIME
-"por favor, qué hora tenemos ahora",TIME
-"por favor, qué hora tenemos ahora ahora",TIME
-"por favor, qué hora tenemos ahora por favor",TIME
-"por favor, qué hora tenemos ahora por favor ahora",TIME
-"por favor, qué hora tenemos por favor",TIME
-"por favor, qué hora tenemos por favor ahora",TIME
-"por favor, sabes qué hora es",TIME
-"por favor, sabes qué hora es ahora",TIME
-"por favor, sabes qué hora es por favor",TIME
-"por favor, sabes qué hora es por favor ahora",TIME
-"por favor, tienes la hora",TIME
-"por favor, tienes la hora ahora",TIME
-"por favor, tienes la hora por favor",TIME
-"por favor, tienes la hora por favor ahora",TIME
 puedes decirme la hora,TIME
 puedes decirme qué hora tenemos,TIME
 quiero conocer la hora,TIME
+quiero conocer qué hora es,TIME
 quiero saber la hora,TIME
 qué hora es,TIME
-qué hora es ahora,TIME
+qué hora es en este instante,TIME
 qué hora es en este momento,TIME
 qué hora marca ahora,TIME
 qué hora marca el teléfono,TIME
 qué hora tenemos,TIME
-qué hora tenemos ahora,TIME
 sabes qué hora es,TIME
 tienes la hora,TIME
+ayúdame con una receta de pasta,UNKNOWN
 busca información sobre los planetas,UNKNOWN
+cuál es el clima de hoy,UNKNOWN
 cuál es la capital de Francia,UNKNOWN
 cuéntame algo,UNKNOWN
 cuéntame un chiste,UNKNOWN
@@ -2509,234 +366,7 @@ cómo hago una torta,UNKNOWN
 cómo preparo arroz,UNKNOWN
 dime algo interesante,UNKNOWN
 dime un dato curioso,UNKNOWN
-"por favor, busca información sobre los planetas",UNKNOWN
-"por favor, busca información sobre los planetas ahora",UNKNOWN
-"por favor, busca información sobre los planetas por favor",UNKNOWN
-"por favor, busca información sobre los planetas por favor ahora",UNKNOWN
-"por favor, cuál es la capital de Francia",UNKNOWN
-"por favor, cuál es la capital de Francia ahora",UNKNOWN
-"por favor, cuál es la capital de Francia por favor",UNKNOWN
-"por favor, cuál es la capital de Francia por favor ahora",UNKNOWN
-"por favor, cuéntame algo",UNKNOWN
-"por favor, cuéntame algo ahora",UNKNOWN
-"por favor, cuéntame algo por favor",UNKNOWN
-"por favor, cuéntame algo por favor ahora",UNKNOWN
-"por favor, cuéntame un chiste",UNKNOWN
-"por favor, cuéntame un chiste ahora",UNKNOWN
-"por favor, cuéntame un chiste por favor",UNKNOWN
-"por favor, cuéntame un chiste por favor ahora",UNKNOWN
-"por favor, cuéntame una historia",UNKNOWN
-"por favor, cuéntame una historia ahora",UNKNOWN
-"por favor, cuéntame una historia por favor",UNKNOWN
-"por favor, cuéntame una historia por favor ahora",UNKNOWN
-"por favor, cómo está el clima",UNKNOWN
-"por favor, cómo está el clima ahora",UNKNOWN
-"por favor, cómo está el clima por favor",UNKNOWN
-"por favor, cómo está el clima por favor ahora",UNKNOWN
-"por favor, cómo hago una torta",UNKNOWN
-"por favor, cómo hago una torta ahora",UNKNOWN
-"por favor, cómo hago una torta por favor",UNKNOWN
-"por favor, cómo hago una torta por favor ahora",UNKNOWN
-"por favor, cómo preparo arroz",UNKNOWN
-"por favor, cómo preparo arroz ahora",UNKNOWN
-"por favor, cómo preparo arroz por favor",UNKNOWN
-"por favor, cómo preparo arroz por favor ahora",UNKNOWN
-"por favor, dime algo interesante",UNKNOWN
-"por favor, dime algo interesante ahora",UNKNOWN
-"por favor, dime algo interesante por favor",UNKNOWN
-"por favor, dime algo interesante por favor ahora",UNKNOWN
-"por favor, dime un dato curioso",UNKNOWN
-"por favor, dime un dato curioso ahora",UNKNOWN
-"por favor, dime un dato curioso por favor",UNKNOWN
-"por favor, dime un dato curioso por favor ahora",UNKNOWN
-"por favor, por favor, busca información sobre los planetas ahora",UNKNOWN
-"por favor, por favor, busca información sobre los planetas ahora por favor ahora",UNKNOWN
-"por favor, por favor, busca información sobre los planetas por favor",UNKNOWN
-"por favor, por favor, busca información sobre los planetas por favor ahora",UNKNOWN
-"por favor, por favor, busca información sobre los planetas por favor por favor ahora",UNKNOWN
-"por favor, por favor, cuál es la capital de Francia ahora",UNKNOWN
-"por favor, por favor, cuál es la capital de Francia ahora por favor ahora",UNKNOWN
-"por favor, por favor, cuál es la capital de Francia por favor",UNKNOWN
-"por favor, por favor, cuál es la capital de Francia por favor ahora",UNKNOWN
-"por favor, por favor, cuál es la capital de Francia por favor por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame algo ahora",UNKNOWN
-"por favor, por favor, cuéntame algo ahora por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame algo por favor",UNKNOWN
-"por favor, por favor, cuéntame algo por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame algo por favor por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame un chiste ahora",UNKNOWN
-"por favor, por favor, cuéntame un chiste ahora por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame un chiste por favor",UNKNOWN
-"por favor, por favor, cuéntame un chiste por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame un chiste por favor por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame una historia ahora",UNKNOWN
-"por favor, por favor, cuéntame una historia ahora por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame una historia por favor",UNKNOWN
-"por favor, por favor, cuéntame una historia por favor ahora",UNKNOWN
-"por favor, por favor, cuéntame una historia por favor por favor ahora",UNKNOWN
-"por favor, por favor, cómo está el clima ahora",UNKNOWN
-"por favor, por favor, cómo está el clima ahora por favor ahora",UNKNOWN
-"por favor, por favor, cómo está el clima por favor",UNKNOWN
-"por favor, por favor, cómo está el clima por favor ahora",UNKNOWN
-"por favor, por favor, cómo está el clima por favor por favor ahora",UNKNOWN
-"por favor, por favor, cómo hago una torta ahora",UNKNOWN
-"por favor, por favor, cómo hago una torta ahora por favor ahora",UNKNOWN
-"por favor, por favor, cómo hago una torta por favor",UNKNOWN
-"por favor, por favor, cómo hago una torta por favor ahora",UNKNOWN
-"por favor, por favor, cómo hago una torta por favor por favor ahora",UNKNOWN
-"por favor, por favor, cómo preparo arroz ahora",UNKNOWN
-"por favor, por favor, cómo preparo arroz ahora por favor ahora",UNKNOWN
-"por favor, por favor, cómo preparo arroz por favor",UNKNOWN
-"por favor, por favor, cómo preparo arroz por favor ahora",UNKNOWN
-"por favor, por favor, cómo preparo arroz por favor por favor ahora",UNKNOWN
-"por favor, por favor, dime algo interesante ahora",UNKNOWN
-"por favor, por favor, dime algo interesante ahora por favor ahora",UNKNOWN
-"por favor, por favor, dime algo interesante por favor",UNKNOWN
-"por favor, por favor, dime algo interesante por favor ahora",UNKNOWN
-"por favor, por favor, dime algo interesante por favor por favor ahora",UNKNOWN
-"por favor, por favor, dime un dato curioso ahora",UNKNOWN
-"por favor, por favor, dime un dato curioso ahora por favor ahora",UNKNOWN
-"por favor, por favor, dime un dato curioso por favor",UNKNOWN
-"por favor, por favor, dime un dato curioso por favor ahora",UNKNOWN
-"por favor, por favor, dime un dato curioso por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, busca información sobre los planetas por favor ahora",UNKNOWN
-"por favor, por favor, por favor, busca información sobre los planetas por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuál es la capital de Francia ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuál es la capital de Francia por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuál es la capital de Francia por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame algo por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame algo por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame un chiste ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame un chiste por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame un chiste por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame una historia por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cuéntame una historia por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo está el clima por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo está el clima por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo hago una torta por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo hago una torta por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo preparo arroz ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo preparo arroz por favor ahora",UNKNOWN
-"por favor, por favor, por favor, cómo preparo arroz por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, dime algo interesante ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, dime algo interesante por favor ahora",UNKNOWN
-"por favor, por favor, por favor, dime algo interesante por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, dime un dato curioso por favor ahora",UNKNOWN
-"por favor, por favor, por favor, dime un dato curioso por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quiero aprender inglés ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quiero aprender inglés por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quiero aprender inglés por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quiero cocinar pasta por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quiero cocinar pasta por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quién es el presidente por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quién es el presidente por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quién ganó el partido ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quién ganó el partido por favor ahora",UNKNOWN
-"por favor, por favor, por favor, quién ganó el partido por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué canción es esta por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué canción es esta por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué noticias hay por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué noticias hay por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué puedo hacer hoy por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué puedo hacer hoy por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué significa esta palabra por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué significa esta palabra por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué tiempo hace mañana ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué tiempo hace mañana por favor ahora",UNKNOWN
-"por favor, por favor, por favor, qué tiempo hace mañana por favor por favor ahora",UNKNOWN
-"por favor, por favor, por favor, recomiéndame una película ahora por favor ahora",UNKNOWN
-"por favor, por favor, por favor, recomiéndame una película por favor ahora",UNKNOWN
-"por favor, por favor, por favor, recomiéndame una película por favor por favor ahora",UNKNOWN
-"por favor, por favor, quiero aprender inglés ahora",UNKNOWN
-"por favor, por favor, quiero aprender inglés ahora por favor ahora",UNKNOWN
-"por favor, por favor, quiero aprender inglés por favor",UNKNOWN
-"por favor, por favor, quiero aprender inglés por favor ahora",UNKNOWN
-"por favor, por favor, quiero aprender inglés por favor por favor ahora",UNKNOWN
-"por favor, por favor, quiero cocinar pasta ahora",UNKNOWN
-"por favor, por favor, quiero cocinar pasta ahora por favor ahora",UNKNOWN
-"por favor, por favor, quiero cocinar pasta por favor",UNKNOWN
-"por favor, por favor, quiero cocinar pasta por favor ahora",UNKNOWN
-"por favor, por favor, quiero cocinar pasta por favor por favor ahora",UNKNOWN
-"por favor, por favor, quién es el presidente ahora",UNKNOWN
-"por favor, por favor, quién es el presidente ahora por favor ahora",UNKNOWN
-"por favor, por favor, quién es el presidente por favor",UNKNOWN
-"por favor, por favor, quién es el presidente por favor ahora",UNKNOWN
-"por favor, por favor, quién es el presidente por favor por favor ahora",UNKNOWN
-"por favor, por favor, quién ganó el partido ahora",UNKNOWN
-"por favor, por favor, quién ganó el partido ahora por favor ahora",UNKNOWN
-"por favor, por favor, quién ganó el partido por favor",UNKNOWN
-"por favor, por favor, quién ganó el partido por favor ahora",UNKNOWN
-"por favor, por favor, quién ganó el partido por favor por favor ahora",UNKNOWN
-"por favor, por favor, qué canción es esta ahora",UNKNOWN
-"por favor, por favor, qué canción es esta ahora por favor ahora",UNKNOWN
-"por favor, por favor, qué canción es esta por favor",UNKNOWN
-"por favor, por favor, qué canción es esta por favor ahora",UNKNOWN
-"por favor, por favor, qué canción es esta por favor por favor ahora",UNKNOWN
-"por favor, por favor, qué noticias hay ahora",UNKNOWN
-"por favor, por favor, qué noticias hay ahora por favor ahora",UNKNOWN
-"por favor, por favor, qué noticias hay por favor",UNKNOWN
-"por favor, por favor, qué noticias hay por favor ahora",UNKNOWN
-"por favor, por favor, qué noticias hay por favor por favor ahora",UNKNOWN
-"por favor, por favor, qué puedo hacer hoy ahora",UNKNOWN
-"por favor, por favor, qué puedo hacer hoy ahora por favor ahora",UNKNOWN
-"por favor, por favor, qué puedo hacer hoy por favor",UNKNOWN
-"por favor, por favor, qué puedo hacer hoy por favor ahora",UNKNOWN
-"por favor, por favor, qué puedo hacer hoy por favor por favor ahora",UNKNOWN
-"por favor, por favor, qué significa esta palabra ahora",UNKNOWN
-"por favor, por favor, qué significa esta palabra ahora por favor ahora",UNKNOWN
-"por favor, por favor, qué significa esta palabra por favor",UNKNOWN
-"por favor, por favor, qué significa esta palabra por favor ahora",UNKNOWN
-"por favor, por favor, qué significa esta palabra por favor por favor ahora",UNKNOWN
-"por favor, por favor, qué tiempo hace mañana ahora",UNKNOWN
-"por favor, por favor, qué tiempo hace mañana ahora por favor ahora",UNKNOWN
-"por favor, por favor, qué tiempo hace mañana por favor",UNKNOWN
-"por favor, por favor, qué tiempo hace mañana por favor ahora",UNKNOWN
-"por favor, por favor, qué tiempo hace mañana por favor por favor ahora",UNKNOWN
-"por favor, por favor, recomiéndame una película ahora",UNKNOWN
-"por favor, por favor, recomiéndame una película ahora por favor ahora",UNKNOWN
-"por favor, por favor, recomiéndame una película por favor",UNKNOWN
-"por favor, por favor, recomiéndame una película por favor ahora",UNKNOWN
-"por favor, por favor, recomiéndame una película por favor por favor ahora",UNKNOWN
-"por favor, quiero aprender inglés",UNKNOWN
-"por favor, quiero aprender inglés ahora",UNKNOWN
-"por favor, quiero aprender inglés por favor",UNKNOWN
-"por favor, quiero aprender inglés por favor ahora",UNKNOWN
-"por favor, quiero cocinar pasta",UNKNOWN
-"por favor, quiero cocinar pasta ahora",UNKNOWN
-"por favor, quiero cocinar pasta por favor",UNKNOWN
-"por favor, quiero cocinar pasta por favor ahora",UNKNOWN
-"por favor, quién es el presidente",UNKNOWN
-"por favor, quién es el presidente ahora",UNKNOWN
-"por favor, quién es el presidente por favor",UNKNOWN
-"por favor, quién es el presidente por favor ahora",UNKNOWN
-"por favor, quién ganó el partido",UNKNOWN
-"por favor, quién ganó el partido ahora",UNKNOWN
-"por favor, quién ganó el partido por favor",UNKNOWN
-"por favor, quién ganó el partido por favor ahora",UNKNOWN
-"por favor, qué canción es esta",UNKNOWN
-"por favor, qué canción es esta ahora",UNKNOWN
-"por favor, qué canción es esta por favor",UNKNOWN
-"por favor, qué canción es esta por favor ahora",UNKNOWN
-"por favor, qué noticias hay",UNKNOWN
-"por favor, qué noticias hay ahora",UNKNOWN
-"por favor, qué noticias hay por favor",UNKNOWN
-"por favor, qué noticias hay por favor ahora",UNKNOWN
-"por favor, qué puedo hacer hoy",UNKNOWN
-"por favor, qué puedo hacer hoy ahora",UNKNOWN
-"por favor, qué puedo hacer hoy por favor",UNKNOWN
-"por favor, qué puedo hacer hoy por favor ahora",UNKNOWN
-"por favor, qué significa esta palabra",UNKNOWN
-"por favor, qué significa esta palabra ahora",UNKNOWN
-"por favor, qué significa esta palabra por favor",UNKNOWN
-"por favor, qué significa esta palabra por favor ahora",UNKNOWN
-"por favor, qué tiempo hace mañana",UNKNOWN
-"por favor, qué tiempo hace mañana ahora",UNKNOWN
-"por favor, qué tiempo hace mañana por favor",UNKNOWN
-"por favor, qué tiempo hace mañana por favor ahora",UNKNOWN
-"por favor, recomiéndame una película",UNKNOWN
-"por favor, recomiéndame una película ahora",UNKNOWN
-"por favor, recomiéndame una película por favor",UNKNOWN
-"por favor, recomiéndame una película por favor ahora",UNKNOWN
+ponme las noticias de hoy,UNKNOWN
 quiero aprender inglés,UNKNOWN
 quiero cocinar,UNKNOWN
 quiero cocinar pasta,UNKNOWN
@@ -2749,247 +379,30 @@ qué puedo hacer hoy,UNKNOWN
 qué significa esta palabra,UNKNOWN
 qué tiempo hace mañana,UNKNOWN
 recomiéndame una película,UNKNOWN
+recuérdame una película para ver,UNKNOWN
 baja el audio,VOLUME_DOWN
 baja el nivel de volumen,VOLUME_DOWN
 baja el sonido,VOLUME_DOWN
 baja el volumen,VOLUME_DOWN
-baja el volumen por favor,VOLUME_DOWN
 baja un poco el audio,VOLUME_DOWN
 baja un poco el volumen,VOLUME_DOWN
 bájale al volumen,VOLUME_DOWN
+bájale un poco al sonido,VOLUME_DOWN
 disminuye el audio,VOLUME_DOWN
 disminuye el sonido,VOLUME_DOWN
 disminuye el volumen,VOLUME_DOWN
+disminuye un poco la música,VOLUME_DOWN
+haz que se escuche más suave,VOLUME_DOWN
 haz que suene más bajo,VOLUME_DOWN
 hazlo más bajo,VOLUME_DOWN
 hazlo más suave,VOLUME_DOWN
 menos sonido,VOLUME_DOWN
 menos volumen,VOLUME_DOWN
+pon el sonido más bajito,VOLUME_DOWN
 pon el volumen más bajo,VOLUME_DOWN
 pon menos sonido,VOLUME_DOWN
 pon menos volumen,VOLUME_DOWN
-"por favor, baja el audio",VOLUME_DOWN
-"por favor, baja el audio ahora",VOLUME_DOWN
-"por favor, baja el audio por favor",VOLUME_DOWN
-"por favor, baja el audio por favor ahora",VOLUME_DOWN
-"por favor, baja el nivel de volumen",VOLUME_DOWN
-"por favor, baja el nivel de volumen ahora",VOLUME_DOWN
-"por favor, baja el nivel de volumen por favor",VOLUME_DOWN
-"por favor, baja el nivel de volumen por favor ahora",VOLUME_DOWN
-"por favor, baja el sonido",VOLUME_DOWN
-"por favor, baja el sonido ahora",VOLUME_DOWN
-"por favor, baja el sonido por favor",VOLUME_DOWN
-"por favor, baja el sonido por favor ahora",VOLUME_DOWN
-"por favor, baja el volumen",VOLUME_DOWN
-"por favor, baja el volumen ahora",VOLUME_DOWN
-"por favor, baja el volumen por favor",VOLUME_DOWN
-"por favor, baja el volumen por favor ahora",VOLUME_DOWN
-"por favor, baja un poco el audio",VOLUME_DOWN
-"por favor, baja un poco el audio ahora",VOLUME_DOWN
-"por favor, baja un poco el audio por favor",VOLUME_DOWN
-"por favor, baja un poco el audio por favor ahora",VOLUME_DOWN
-"por favor, bájale al volumen",VOLUME_DOWN
-"por favor, bájale al volumen ahora",VOLUME_DOWN
-"por favor, bájale al volumen por favor",VOLUME_DOWN
-"por favor, bájale al volumen por favor ahora",VOLUME_DOWN
-"por favor, disminuye el audio",VOLUME_DOWN
-"por favor, disminuye el audio ahora",VOLUME_DOWN
-"por favor, disminuye el audio por favor",VOLUME_DOWN
-"por favor, disminuye el audio por favor ahora",VOLUME_DOWN
-"por favor, disminuye el sonido",VOLUME_DOWN
-"por favor, disminuye el sonido ahora",VOLUME_DOWN
-"por favor, disminuye el sonido por favor",VOLUME_DOWN
-"por favor, disminuye el sonido por favor ahora",VOLUME_DOWN
-"por favor, disminuye el volumen",VOLUME_DOWN
-"por favor, disminuye el volumen ahora",VOLUME_DOWN
-"por favor, disminuye el volumen por favor",VOLUME_DOWN
-"por favor, disminuye el volumen por favor ahora",VOLUME_DOWN
-"por favor, haz que suene más bajo",VOLUME_DOWN
-"por favor, haz que suene más bajo ahora",VOLUME_DOWN
-"por favor, haz que suene más bajo por favor",VOLUME_DOWN
-"por favor, haz que suene más bajo por favor ahora",VOLUME_DOWN
-"por favor, hazlo más suave",VOLUME_DOWN
-"por favor, hazlo más suave ahora",VOLUME_DOWN
-"por favor, hazlo más suave por favor",VOLUME_DOWN
-"por favor, hazlo más suave por favor ahora",VOLUME_DOWN
-"por favor, menos volumen",VOLUME_DOWN
-"por favor, menos volumen ahora",VOLUME_DOWN
-"por favor, menos volumen por favor",VOLUME_DOWN
-"por favor, menos volumen por favor ahora",VOLUME_DOWN
-"por favor, pon el volumen más bajo",VOLUME_DOWN
-"por favor, pon el volumen más bajo ahora",VOLUME_DOWN
-"por favor, pon el volumen más bajo por favor",VOLUME_DOWN
-"por favor, pon el volumen más bajo por favor ahora",VOLUME_DOWN
-"por favor, pon menos sonido",VOLUME_DOWN
-"por favor, pon menos sonido ahora",VOLUME_DOWN
-"por favor, pon menos sonido por favor",VOLUME_DOWN
-"por favor, pon menos sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el audio ahora",VOLUME_DOWN
-"por favor, por favor, baja el audio ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el audio por favor",VOLUME_DOWN
-"por favor, por favor, baja el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el nivel de volumen ahora",VOLUME_DOWN
-"por favor, por favor, baja el nivel de volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el nivel de volumen por favor",VOLUME_DOWN
-"por favor, por favor, baja el nivel de volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el nivel de volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el sonido ahora",VOLUME_DOWN
-"por favor, por favor, baja el sonido ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el sonido por favor",VOLUME_DOWN
-"por favor, por favor, baja el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el volumen ahora",VOLUME_DOWN
-"por favor, por favor, baja el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el volumen por favor",VOLUME_DOWN
-"por favor, por favor, baja el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja un poco el audio ahora",VOLUME_DOWN
-"por favor, por favor, baja un poco el audio ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja un poco el audio por favor",VOLUME_DOWN
-"por favor, por favor, baja un poco el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, baja un poco el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, bájale al volumen ahora",VOLUME_DOWN
-"por favor, por favor, bájale al volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, bájale al volumen por favor",VOLUME_DOWN
-"por favor, por favor, bájale al volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, bájale al volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el audio ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el audio ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el audio por favor",VOLUME_DOWN
-"por favor, por favor, disminuye el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el sonido ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el sonido ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el sonido por favor",VOLUME_DOWN
-"por favor, por favor, disminuye el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el volumen ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el volumen por favor",VOLUME_DOWN
-"por favor, por favor, disminuye el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, disminuye el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, haz que suene más bajo ahora",VOLUME_DOWN
-"por favor, por favor, haz que suene más bajo ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, haz que suene más bajo por favor",VOLUME_DOWN
-"por favor, por favor, haz que suene más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, haz que suene más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, hazlo más suave ahora",VOLUME_DOWN
-"por favor, por favor, hazlo más suave ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, hazlo más suave por favor",VOLUME_DOWN
-"por favor, por favor, hazlo más suave por favor ahora",VOLUME_DOWN
-"por favor, por favor, hazlo más suave por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, menos volumen ahora",VOLUME_DOWN
-"por favor, por favor, menos volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, menos volumen por favor",VOLUME_DOWN
-"por favor, por favor, menos volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, menos volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon el volumen más bajo ahora",VOLUME_DOWN
-"por favor, por favor, pon el volumen más bajo ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon el volumen más bajo por favor",VOLUME_DOWN
-"por favor, por favor, pon el volumen más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon el volumen más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon menos sonido ahora",VOLUME_DOWN
-"por favor, por favor, pon menos sonido ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon menos sonido por favor",VOLUME_DOWN
-"por favor, por favor, pon menos sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, pon menos sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el nivel de volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el nivel de volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja un poco el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, baja un poco el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, bájale al volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, bájale al volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el audio por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el audio por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, disminuye el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, haz que suene más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, haz que suene más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, hazlo más suave por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, hazlo más suave por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, menos volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, menos volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, pon el volumen más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, pon el volumen más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, pon menos sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, pon menos sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero bajar el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero bajar el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero escuchar más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero escuchar más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero menos volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, quiero menos volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, reduce el nivel de sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, reduce el nivel de sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, reduce el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, reduce el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, suaviza el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, por favor, suaviza el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero bajar el volumen ahora",VOLUME_DOWN
-"por favor, por favor, quiero bajar el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero bajar el volumen por favor",VOLUME_DOWN
-"por favor, por favor, quiero bajar el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero bajar el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero escuchar más bajo ahora",VOLUME_DOWN
-"por favor, por favor, quiero escuchar más bajo ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero escuchar más bajo por favor",VOLUME_DOWN
-"por favor, por favor, quiero escuchar más bajo por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero escuchar más bajo por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero menos volumen ahora",VOLUME_DOWN
-"por favor, por favor, quiero menos volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero menos volumen por favor",VOLUME_DOWN
-"por favor, por favor, quiero menos volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, quiero menos volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el nivel de sonido ahora",VOLUME_DOWN
-"por favor, por favor, reduce el nivel de sonido ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el nivel de sonido por favor",VOLUME_DOWN
-"por favor, por favor, reduce el nivel de sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el nivel de sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el volumen ahora",VOLUME_DOWN
-"por favor, por favor, reduce el volumen ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el volumen por favor",VOLUME_DOWN
-"por favor, por favor, reduce el volumen por favor ahora",VOLUME_DOWN
-"por favor, por favor, reduce el volumen por favor por favor ahora",VOLUME_DOWN
-"por favor, por favor, suaviza el sonido ahora",VOLUME_DOWN
-"por favor, por favor, suaviza el sonido ahora por favor ahora",VOLUME_DOWN
-"por favor, por favor, suaviza el sonido por favor",VOLUME_DOWN
-"por favor, por favor, suaviza el sonido por favor ahora",VOLUME_DOWN
-"por favor, por favor, suaviza el sonido por favor por favor ahora",VOLUME_DOWN
-"por favor, quiero bajar el volumen",VOLUME_DOWN
-"por favor, quiero bajar el volumen ahora",VOLUME_DOWN
-"por favor, quiero bajar el volumen por favor",VOLUME_DOWN
-"por favor, quiero bajar el volumen por favor ahora",VOLUME_DOWN
-"por favor, quiero escuchar más bajo",VOLUME_DOWN
-"por favor, quiero escuchar más bajo ahora",VOLUME_DOWN
-"por favor, quiero escuchar más bajo por favor",VOLUME_DOWN
-"por favor, quiero escuchar más bajo por favor ahora",VOLUME_DOWN
-"por favor, quiero menos volumen",VOLUME_DOWN
-"por favor, quiero menos volumen ahora",VOLUME_DOWN
-"por favor, quiero menos volumen por favor",VOLUME_DOWN
-"por favor, quiero menos volumen por favor ahora",VOLUME_DOWN
-"por favor, reduce el nivel de sonido",VOLUME_DOWN
-"por favor, reduce el nivel de sonido ahora",VOLUME_DOWN
-"por favor, reduce el nivel de sonido por favor",VOLUME_DOWN
-"por favor, reduce el nivel de sonido por favor ahora",VOLUME_DOWN
-"por favor, reduce el volumen",VOLUME_DOWN
-"por favor, reduce el volumen ahora",VOLUME_DOWN
-"por favor, reduce el volumen por favor",VOLUME_DOWN
-"por favor, reduce el volumen por favor ahora",VOLUME_DOWN
-"por favor, suaviza el sonido",VOLUME_DOWN
-"por favor, suaviza el sonido ahora",VOLUME_DOWN
-"por favor, suaviza el sonido por favor",VOLUME_DOWN
-"por favor, suaviza el sonido por favor ahora",VOLUME_DOWN
+quiero bajar el audio,VOLUME_DOWN
 quiero bajar el volumen,VOLUME_DOWN
 quiero escuchar más bajo,VOLUME_DOWN
 quiero menos sonido,VOLUME_DOWN
@@ -3004,8 +417,11 @@ aumenta el audio,VOLUME_UP
 aumenta el sonido,VOLUME_UP
 aumenta el volumen,VOLUME_UP
 aumenta el volumen un poco,VOLUME_UP
+aumenta un poco la música,VOLUME_UP
+dale más duro al volumen,VOLUME_UP
 dale más volumen,VOLUME_UP
 eleva el nivel de sonido,VOLUME_UP
+haz que se escuche más alto,VOLUME_UP
 haz que suene más alto,VOLUME_UP
 haz que suene más fuerte,VOLUME_UP
 hazlo más fuerte,VOLUME_UP
@@ -3017,235 +433,15 @@ más volumen,VOLUME_UP
 pon el volumen más alto,VOLUME_UP
 pon más sonido,VOLUME_UP
 pon más volumen,VOLUME_UP
-"por favor, amplifica el sonido",VOLUME_UP
-"por favor, amplifica el sonido ahora",VOLUME_UP
-"por favor, amplifica el sonido por favor",VOLUME_UP
-"por favor, amplifica el sonido por favor ahora",VOLUME_UP
-"por favor, aumenta el sonido",VOLUME_UP
-"por favor, aumenta el sonido ahora",VOLUME_UP
-"por favor, aumenta el sonido por favor",VOLUME_UP
-"por favor, aumenta el sonido por favor ahora",VOLUME_UP
-"por favor, aumenta el volumen",VOLUME_UP
-"por favor, aumenta el volumen ahora",VOLUME_UP
-"por favor, aumenta el volumen por favor",VOLUME_UP
-"por favor, aumenta el volumen por favor ahora",VOLUME_UP
-"por favor, dale más volumen",VOLUME_UP
-"por favor, dale más volumen ahora",VOLUME_UP
-"por favor, dale más volumen por favor",VOLUME_UP
-"por favor, dale más volumen por favor ahora",VOLUME_UP
-"por favor, eleva el nivel de sonido",VOLUME_UP
-"por favor, eleva el nivel de sonido ahora",VOLUME_UP
-"por favor, eleva el nivel de sonido por favor",VOLUME_UP
-"por favor, eleva el nivel de sonido por favor ahora",VOLUME_UP
-"por favor, haz que suene más alto",VOLUME_UP
-"por favor, haz que suene más alto ahora",VOLUME_UP
-"por favor, haz que suene más alto por favor",VOLUME_UP
-"por favor, haz que suene más alto por favor ahora",VOLUME_UP
-"por favor, hazlo más fuerte",VOLUME_UP
-"por favor, hazlo más fuerte ahora",VOLUME_UP
-"por favor, hazlo más fuerte por favor",VOLUME_UP
-"por favor, hazlo más fuerte por favor ahora",VOLUME_UP
-"por favor, incrementa el audio",VOLUME_UP
-"por favor, incrementa el audio ahora",VOLUME_UP
-"por favor, incrementa el audio por favor",VOLUME_UP
-"por favor, incrementa el audio por favor ahora",VOLUME_UP
-"por favor, incrementa el volumen",VOLUME_UP
-"por favor, incrementa el volumen ahora",VOLUME_UP
-"por favor, incrementa el volumen por favor",VOLUME_UP
-"por favor, incrementa el volumen por favor ahora",VOLUME_UP
-"por favor, más volumen",VOLUME_UP
-"por favor, más volumen ahora",VOLUME_UP
-"por favor, más volumen por favor",VOLUME_UP
-"por favor, más volumen por favor ahora",VOLUME_UP
-"por favor, pon el volumen más alto",VOLUME_UP
-"por favor, pon el volumen más alto ahora",VOLUME_UP
-"por favor, pon el volumen más alto por favor",VOLUME_UP
-"por favor, pon el volumen más alto por favor ahora",VOLUME_UP
-"por favor, pon más sonido",VOLUME_UP
-"por favor, pon más sonido ahora",VOLUME_UP
-"por favor, pon más sonido por favor",VOLUME_UP
-"por favor, pon más sonido por favor ahora",VOLUME_UP
-"por favor, por favor, amplifica el sonido ahora",VOLUME_UP
-"por favor, por favor, amplifica el sonido ahora por favor ahora",VOLUME_UP
-"por favor, por favor, amplifica el sonido por favor",VOLUME_UP
-"por favor, por favor, amplifica el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, amplifica el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el sonido ahora",VOLUME_UP
-"por favor, por favor, aumenta el sonido ahora por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el sonido por favor",VOLUME_UP
-"por favor, por favor, aumenta el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el volumen ahora",VOLUME_UP
-"por favor, por favor, aumenta el volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el volumen por favor",VOLUME_UP
-"por favor, por favor, aumenta el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, aumenta el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, dale más volumen ahora",VOLUME_UP
-"por favor, por favor, dale más volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, dale más volumen por favor",VOLUME_UP
-"por favor, por favor, dale más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, dale más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, eleva el nivel de sonido ahora",VOLUME_UP
-"por favor, por favor, eleva el nivel de sonido ahora por favor ahora",VOLUME_UP
-"por favor, por favor, eleva el nivel de sonido por favor",VOLUME_UP
-"por favor, por favor, eleva el nivel de sonido por favor ahora",VOLUME_UP
-"por favor, por favor, eleva el nivel de sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, haz que suene más alto ahora",VOLUME_UP
-"por favor, por favor, haz que suene más alto ahora por favor ahora",VOLUME_UP
-"por favor, por favor, haz que suene más alto por favor",VOLUME_UP
-"por favor, por favor, haz que suene más alto por favor ahora",VOLUME_UP
-"por favor, por favor, haz que suene más alto por favor por favor ahora",VOLUME_UP
-"por favor, por favor, hazlo más fuerte ahora",VOLUME_UP
-"por favor, por favor, hazlo más fuerte ahora por favor ahora",VOLUME_UP
-"por favor, por favor, hazlo más fuerte por favor",VOLUME_UP
-"por favor, por favor, hazlo más fuerte por favor ahora",VOLUME_UP
-"por favor, por favor, hazlo más fuerte por favor por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el audio ahora",VOLUME_UP
-"por favor, por favor, incrementa el audio ahora por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el audio por favor",VOLUME_UP
-"por favor, por favor, incrementa el audio por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el audio por favor por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el volumen ahora",VOLUME_UP
-"por favor, por favor, incrementa el volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el volumen por favor",VOLUME_UP
-"por favor, por favor, incrementa el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, incrementa el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, más volumen ahora",VOLUME_UP
-"por favor, por favor, más volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, más volumen por favor",VOLUME_UP
-"por favor, por favor, más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, pon el volumen más alto ahora",VOLUME_UP
-"por favor, por favor, pon el volumen más alto ahora por favor ahora",VOLUME_UP
-"por favor, por favor, pon el volumen más alto por favor",VOLUME_UP
-"por favor, por favor, pon el volumen más alto por favor ahora",VOLUME_UP
-"por favor, por favor, pon el volumen más alto por favor por favor ahora",VOLUME_UP
-"por favor, por favor, pon más sonido ahora",VOLUME_UP
-"por favor, por favor, pon más sonido ahora por favor ahora",VOLUME_UP
-"por favor, por favor, pon más sonido por favor",VOLUME_UP
-"por favor, por favor, pon más sonido por favor ahora",VOLUME_UP
-"por favor, por favor, pon más sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, amplifica el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, amplifica el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, aumenta el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, aumenta el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, aumenta el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, aumenta el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, dale más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, dale más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, eleva el nivel de sonido por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, eleva el nivel de sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, haz que suene más alto por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, haz que suene más alto por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, hazlo más fuerte por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, hazlo más fuerte por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, incrementa el audio por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, incrementa el audio por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, incrementa el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, incrementa el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, pon el volumen más alto por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, pon el volumen más alto por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, pon más sonido por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, pon más sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero escuchar más fuerte por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero escuchar más fuerte por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero subir el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, quiero subir el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el audio por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el audio por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el nivel de volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el nivel de volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube un poco el audio por favor ahora",VOLUME_UP
-"por favor, por favor, por favor, sube un poco el audio por favor por favor ahora",VOLUME_UP
-"por favor, por favor, quiero escuchar más fuerte ahora",VOLUME_UP
-"por favor, por favor, quiero escuchar más fuerte ahora por favor ahora",VOLUME_UP
-"por favor, por favor, quiero escuchar más fuerte por favor",VOLUME_UP
-"por favor, por favor, quiero escuchar más fuerte por favor ahora",VOLUME_UP
-"por favor, por favor, quiero escuchar más fuerte por favor por favor ahora",VOLUME_UP
-"por favor, por favor, quiero más volumen ahora",VOLUME_UP
-"por favor, por favor, quiero más volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, quiero más volumen por favor",VOLUME_UP
-"por favor, por favor, quiero más volumen por favor ahora",VOLUME_UP
-"por favor, por favor, quiero más volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, quiero subir el volumen ahora",VOLUME_UP
-"por favor, por favor, quiero subir el volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, quiero subir el volumen por favor",VOLUME_UP
-"por favor, por favor, quiero subir el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, quiero subir el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, sube el audio ahora",VOLUME_UP
-"por favor, por favor, sube el audio ahora por favor ahora",VOLUME_UP
-"por favor, por favor, sube el audio por favor",VOLUME_UP
-"por favor, por favor, sube el audio por favor ahora",VOLUME_UP
-"por favor, por favor, sube el audio por favor por favor ahora",VOLUME_UP
-"por favor, por favor, sube el nivel de volumen ahora",VOLUME_UP
-"por favor, por favor, sube el nivel de volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, sube el nivel de volumen por favor",VOLUME_UP
-"por favor, por favor, sube el nivel de volumen por favor ahora",VOLUME_UP
-"por favor, por favor, sube el nivel de volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, sube el sonido ahora",VOLUME_UP
-"por favor, por favor, sube el sonido ahora por favor ahora",VOLUME_UP
-"por favor, por favor, sube el sonido por favor",VOLUME_UP
-"por favor, por favor, sube el sonido por favor ahora",VOLUME_UP
-"por favor, por favor, sube el sonido por favor por favor ahora",VOLUME_UP
-"por favor, por favor, sube el volumen ahora",VOLUME_UP
-"por favor, por favor, sube el volumen ahora por favor ahora",VOLUME_UP
-"por favor, por favor, sube el volumen por favor",VOLUME_UP
-"por favor, por favor, sube el volumen por favor ahora",VOLUME_UP
-"por favor, por favor, sube el volumen por favor por favor ahora",VOLUME_UP
-"por favor, por favor, sube un poco el audio ahora",VOLUME_UP
-"por favor, por favor, sube un poco el audio ahora por favor ahora",VOLUME_UP
-"por favor, por favor, sube un poco el audio por favor",VOLUME_UP
-"por favor, por favor, sube un poco el audio por favor ahora",VOLUME_UP
-"por favor, por favor, sube un poco el audio por favor por favor ahora",VOLUME_UP
-"por favor, quiero escuchar más fuerte",VOLUME_UP
-"por favor, quiero escuchar más fuerte ahora",VOLUME_UP
-"por favor, quiero escuchar más fuerte por favor",VOLUME_UP
-"por favor, quiero escuchar más fuerte por favor ahora",VOLUME_UP
-"por favor, quiero más volumen",VOLUME_UP
-"por favor, quiero más volumen ahora",VOLUME_UP
-"por favor, quiero más volumen por favor",VOLUME_UP
-"por favor, quiero más volumen por favor ahora",VOLUME_UP
-"por favor, quiero subir el volumen",VOLUME_UP
-"por favor, quiero subir el volumen ahora",VOLUME_UP
-"por favor, quiero subir el volumen por favor",VOLUME_UP
-"por favor, quiero subir el volumen por favor ahora",VOLUME_UP
-"por favor, sube el audio",VOLUME_UP
-"por favor, sube el audio ahora",VOLUME_UP
-"por favor, sube el audio por favor",VOLUME_UP
-"por favor, sube el audio por favor ahora",VOLUME_UP
-"por favor, sube el nivel de volumen",VOLUME_UP
-"por favor, sube el nivel de volumen ahora",VOLUME_UP
-"por favor, sube el nivel de volumen por favor",VOLUME_UP
-"por favor, sube el nivel de volumen por favor ahora",VOLUME_UP
-"por favor, sube el sonido",VOLUME_UP
-"por favor, sube el sonido ahora",VOLUME_UP
-"por favor, sube el sonido por favor",VOLUME_UP
-"por favor, sube el sonido por favor ahora",VOLUME_UP
-"por favor, sube el volumen",VOLUME_UP
-"por favor, sube el volumen ahora",VOLUME_UP
-"por favor, sube el volumen por favor",VOLUME_UP
-"por favor, sube el volumen por favor ahora",VOLUME_UP
-"por favor, sube un poco el audio",VOLUME_UP
-"por favor, sube un poco el audio ahora",VOLUME_UP
-"por favor, sube un poco el audio por favor",VOLUME_UP
-"por favor, sube un poco el audio por favor ahora",VOLUME_UP
 quiero escuchar más fuerte,VOLUME_UP
 quiero más sonido,VOLUME_UP
 quiero más volumen,VOLUME_UP
+quiero subir el audio,VOLUME_UP
 quiero subir el volumen,VOLUME_UP
 sube el audio,VOLUME_UP
 sube el nivel de volumen,VOLUME_UP
 sube el sonido,VOLUME_UP
 sube el volumen,VOLUME_UP
-sube el volumen por favor,VOLUME_UP
 sube un poco el audio,VOLUME_UP
+sube un poco el sonido,VOLUME_UP
 sube un poco el volumen,VOLUME_UP
